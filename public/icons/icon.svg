@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#6B9A84"/>
+  <rect x="68" y="76" width="376" height="360" rx="48" fill="#FAF8F4"/>
+  <!-- Ruy băng đánh dấu -->
+  <path d="M348 76 H392 V192 L370 172 L348 192 Z" fill="#E07A5F"/>
+  <!-- 4 ô ký hiệu toán tối giản (+ - × =) -->
+  <rect x="114" y="132" width="96" height="96" rx="24" fill="#EBF3EF"/>
+  <path d="M162 154 V206 M136 180 H188" stroke="#6B9A84" stroke-width="14" stroke-linecap="round"/>
+
+  <rect x="234" y="132" width="96" height="96" rx="24" fill="#FDF0EC"/>
+  <path d="M256 180 H308" stroke="#E07A5F" stroke-width="14" stroke-linecap="round"/>
+
+  <rect x="114" y="252" width="96" height="96" rx="24" fill="#FDF0EC"/>
+  <path d="M142 280 L182 320 M182 280 L142 320" stroke="#E07A5F" stroke-width="14" stroke-linecap="round"/>
+
+  <rect x="234" y="252" width="164" height="96" rx="24" fill="#6B9A84"/>
+  <path d="M286 286 H346 M286 316 H346" stroke="#FAF8F4" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Ngôi sao nhỏ -->
+  <path d="M366 378 L374 395 L393 398 L379 411 L383 430 L366 420 L349 430 L353 411 L339 398 L358 395 Z" fill="#E07A5F"/>
+  <rect x="114" y="388" width="194" height="18" rx="9" fill="#D3CBB9"/>
+</svg>

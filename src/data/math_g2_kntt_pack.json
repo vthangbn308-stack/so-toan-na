@@ -1,0 +1,1259 @@
+{
+  "subject": "math",
+  "title": "Toán Lớp 2 — Kết nối tri thức & Tư duy nâng cao",
+  "version": "1.0.0",
+  "tracks": [
+    {
+      "id": "track-1",
+      "subject": "math",
+      "order": 1,
+      "title": "Mạch 1: Cộng, trừ qua 10 & có nhớ (100 – 1000)",
+      "shortTitle": "Cộng trừ có nhớ",
+      "subtitle": "Làm tròn 10, đặt tính thẳng cột phạm vi 100 và mở rộng số có 3 chữ số đến 1000",
+      "pages": [
+        {
+          "id": "t1-p1",
+          "pageLeft": 1,
+          "pageRight": 2,
+          "title": "Cộng, trừ qua 10 siêu nhanh bằng làm tròn 10",
+          "keywords": ["qua 10", "tách số", "khung 10 ô", "cộng nhẩm", "trừ nhẩm"],
+          "summary": "Muốn cộng qua 10 nhanh, tách số sau để ghép thành 10 trước rồi cộng phần dư. Muốn trừ qua 10, trừ bớt về 10 trước rồi trừ tiếp.",
+          "keyPoints": [
+            "8 + 7 = (8 + 2) + 5 = 10 + 5 = 15.",
+            "14 - 6 = (14 - 4) - 2 = 10 - 2 = 8.",
+            "Luôn thử kiểm tra ngược bằng phép tính đối (8 + 6 = 14)."
+          ],
+          "memoryTip": "Nhìn số lớn hơn xem thiếu mấy để tròn 10 là nhẩm ra ngay trong 2 giây!",
+          "visual": {
+            "type": "ten-frame",
+            "a": 8,
+            "b": 7,
+            "op": "+",
+            "caption": "8 + 7 = (8 + 2) + 5 = 10 + 5 = 15"
+          }
+        },
+        {
+          "id": "t1-p2",
+          "pageLeft": 3,
+          "pageRight": 4,
+          "title": "Cộng, trừ có nhớ trong phạm vi 100",
+          "keywords": ["có nhớ", "đặt tính", "thẳng cột", "phạm vi 100", "mượn 1"],
+          "summary": "Tính từ hàng đơn vị trước sang hàng chục. Khi cộng ra từ 10 trở lên phải nhớ 1 sang hàng chục; khi trừ mượn 1 chục thì phải trả 1 ở hàng chục.",
+          "keyPoints": [
+            "48 + 37: 8 + 7 = 15 viết 5 nhớ 1; 4 + 3 + 1 = 8 → 85.",
+            "72 - 28: 12 - 8 = 4 viết 4 nhớ 1; 7 - 2 - 1 = 4 → 44.",
+            "Lỗi hay gặp nhất: quên cộng hoặc quên trả số 1 đã nhớ!"
+          ],
+          "memoryTip": "Mỗi lần nhớ 1 hoặc mượn 1, gõ nhẹ ngón tay xuống bàn một nhịp để không bao giờ quên!",
+          "visual": {
+            "type": "column-card",
+            "a": 48,
+            "b": 37,
+            "op": "+",
+            "showAnswer": true,
+            "caption": "8 + 7 = 15 (viết 5 nhớ 1); 4 + 3 + 1 = 8"
+          }
+        },
+        {
+          "id": "t1-p3",
+          "pageLeft": 5,
+          "pageRight": 6,
+          "title": "Mở rộng phép cộng, trừ trong phạm vi 1000",
+          "keywords": ["1000", "3 chữ số", "hàng trăm", "tròn chục"],
+          "summary": "Với số có 3 chữ số (hàng trăm, chục, đơn vị), ta tính lần lượt từ phải sang trái: đơn vị → chục → trăm.",
+          "keyPoints": [
+            "Số tròn chục: 230 + 150 = 380 (23 chục + 15 chục = 38 chục).",
+            "Không nhớ 3 chữ số: 345 + 234 = 579 (5+4=9, 4+3=7, 3+2=5).",
+            "Cẩn thận số lớn nhất có 2 chữ số là 99, số bé nhất có 3 chữ số là 100."
+          ],
+          "memoryTip": "Cứ xếp thẳng 3 cột Trăm – Chục – Đơn vị là tính 1000 dễ như tính 100!",
+          "visual": {
+            "type": "column-card",
+            "a": 345,
+            "b": 234,
+            "op": "+",
+            "showAnswer": true,
+            "caption": "Cộng thẳng 3 cột: Trăm (3+2), Chục (4+3), Đơn vị (5+4)"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "m1-01",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Cộng qua 10",
+          "level": 1,
+          "kind": "numpad",
+          "prompt": "Tính nhẩm nhanh: 8 + 7 = ?",
+          "answer": "15",
+          "mathCheck": { "a": 8, "b": 7, "op": "+", "expected": 15 },
+          "visual": { "type": "ten-frame", "a": 8, "b": 7, "op": "+" },
+          "hints": [
+            "Số 8 cần thêm 2 chấm để lấp đầy khung 10 ô đầu tiên.",
+            "Tách 7 thành 2 và 5: 8 + 2 = 10.",
+            "Cộng thêm 5 chấm ở khung thứ hai: 10 + 5 = 15."
+          ],
+          "explanation": "8 + 7 = (8 + 2) + 5 = 10 + 5 = 15."
+        },
+        {
+          "id": "m1-02",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Trừ qua 10",
+          "level": 1,
+          "kind": "numpad",
+          "prompt": "Tính nhẩm: 14 - 6 = ?",
+          "answer": "8",
+          "mathCheck": { "a": 14, "b": 6, "op": "-", "expected": 8 },
+          "visual": { "type": "ten-frame", "a": 14, "b": 6, "op": "-" },
+          "hints": [
+            "Trừ 4 chấm ở khung dưới để lùi từ 14 về đúng 10.",
+            "Cần trừ tất cả 6 chấm, nên ta trừ tiếp 2 chấm ở khung trên.",
+            "10 - 2 = 8 chấm còn lại!"
+          ],
+          "explanation": "14 - 6 = 14 - 4 - 2 = 10 - 2 = 8."
+        },
+        {
+          "id": "m1-03",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Cộng có nhớ phạm vi 100",
+          "level": 2,
+          "kind": "numpad",
+          "prompt": "Đặt tính rồi tính: 48 + 37 = ?",
+          "answer": "85",
+          "mathCheck": { "a": 48, "b": 37, "op": "+", "expected": 85 },
+          "visual": { "type": "column-card", "a": 48, "b": 37, "op": "+", "showAnswer": false },
+          "hints": [
+            "Cộng hàng đơn vị trước: 8 + 7 = 15, viết 5 nhớ 1.",
+            "Cộng hàng chục: 4 + 3 = 7, đừng quên cộng thêm 1 nhớ!",
+            "7 + 1 = 8 → ghép với 5 ở hàng đơn vị được 85."
+          ],
+          "explanation": "8 + 7 = 15 viết 5 nhớ 1; 4 + 3 + 1 = 8. Vậy 48 + 37 = 85."
+        },
+        {
+          "id": "m1-04",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Trừ có nhớ phạm vi 100",
+          "level": 2,
+          "kind": "numpad",
+          "prompt": "Đặt tính rồi tính: 72 - 28 = ?",
+          "answer": "44",
+          "mathCheck": { "a": 72, "b": 28, "op": "-", "expected": 44 },
+          "visual": { "type": "column-card", "a": 72, "b": 28, "op": "-", "showAnswer": false },
+          "hints": [
+            "2 không trừ được 8, mượn 1 chục: 12 - 8 = 4, viết 4 nhớ 1.",
+            "Hàng chục: 2 thêm 1 bằng 3, giờ lấy 7 - 3.",
+            "7 - 3 = 4 → kết quả là 44!"
+          ],
+          "explanation": "12 - 8 = 4 viết 4 nhớ 1; 7 - 2 - 1 = 4. Vậy 72 - 28 = 44."
+        },
+        {
+          "id": "m1-05",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Cộng số tròn chục phạm vi 1000",
+          "level": 2,
+          "kind": "numpad",
+          "prompt": "Tính nhẩm số phạm vi 1000: 230 + 150 = ?",
+          "answer": "380",
+          "mathCheck": { "a": 230, "b": 150, "op": "+", "expected": 380 },
+          "hints": [
+            "230 là 23 chục, 150 là 15 chục.",
+            "Cộng 23 + 15 = 38 chục.",
+            "38 chục viết là 380!"
+          ],
+          "explanation": "230 + 150 = 380 (hàng trăm 2+1=3, hàng chục 3+5=8, đơn vị 0)."
+        },
+        {
+          "id": "m1-06",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Trừ số tròn chục phạm vi 1000",
+          "level": 2,
+          "kind": "numpad",
+          "prompt": "Tính nhẩm: 640 - 210 = ?",
+          "answer": "430",
+          "mathCheck": { "a": 640, "b": 210, "op": "-", "expected": 430 },
+          "hints": [
+            "Trừ từng hàng: hàng chục 4 - 1 = 3.",
+            "Hàng trăm: 6 - 2 = 4.",
+            "Ghép lại cùng chữ số 0 ở hàng đơn vị: 430."
+          ],
+          "explanation": "640 - 210 = 430."
+        },
+        {
+          "id": "m1-07",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Cộng có nhớ phạm vi 100",
+          "level": 2,
+          "kind": "spot-mistake",
+          "prompt": "Bạn Mèo làm phép cộng có nhớ bị nhầm 1 chỗ. Chạm đúng ô sai và sửa nhé!",
+          "mistake": {
+            "context": "Bài làm của bạn Mèo:",
+            "segments": ["56", "+", "28", "=", "74"],
+            "errorIndex": 4,
+            "correctionOptions": ["84", "82", "94"],
+            "correctFix": "84"
+          },
+          "mathCheck": { "a": 56, "b": 28, "op": "+", "expected": 84 },
+          "hints": [
+            "Tính hàng đơn vị: 6 + 8 = 14, viết 4 nhớ 1.",
+            "Bạn Mèo tính 5 + 2 = 7 nhưng quên cộng 1 nhớ!",
+            "7 + 1 = 8 → kết quả đúng phải là 84."
+          ],
+          "explanation": "56 + 28 = 84 (6+8=14 viết 4 nhớ 1; 5+2+1=8)."
+        },
+        {
+          "id": "m1-08",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Cộng phạm vi 1000",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Tính phép cộng 3 chữ số: 345 + 234 = ?",
+          "answer": "579",
+          "mathCheck": { "a": 345, "b": 234, "op": "+", "expected": 579 },
+          "visual": { "type": "column-card", "a": 345, "b": 234, "op": "+", "showAnswer": false },
+          "hints": [
+            "Cộng hàng đơn vị: 5 + 4 = 9.",
+            "Cộng hàng chục: 4 + 3 = 7.",
+            "Cộng hàng trăm: 3 + 2 = 5 → ghép lại là 579."
+          ],
+          "explanation": "345 + 234 = 579."
+        },
+        {
+          "id": "m1-09",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Trừ phạm vi 1000",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Tính phép trừ 3 chữ số: 867 - 425 = ?",
+          "answer": "442",
+          "mathCheck": { "a": 867, "b": 425, "op": "-", "expected": 442 },
+          "visual": { "type": "column-card", "a": 867, "b": 425, "op": "-", "showAnswer": false },
+          "hints": [
+            "Hàng đơn vị: 7 - 5 = 2.",
+            "Hàng chục: 6 - 2 = 4.",
+            "Hàng trăm: 8 - 4 = 4 → kết quả là 442."
+          ],
+          "explanation": "867 - 425 = 442."
+        },
+        {
+          "id": "m1-10",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Biểu thức 2 phép tính",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Tính giá trị biểu thức: 91 - 37 + 16 = ?",
+          "answer": "70",
+          "hints": [
+            "Tính từ trái sang phải: 91 - 37 trước nhé.",
+            "91 - 37 = 54 (11 - 7 = 4 nhớ 1; 9 - 3 - 1 = 5).",
+            "Sau đó cộng tiếp: 54 + 16 = 70 tròn chục!"
+          ],
+          "explanation": "91 - 37 + 16 = 54 + 16 = 70."
+        },
+        {
+          "id": "m1-11",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Trừ có nhớ phạm vi 100",
+          "level": 3,
+          "kind": "spot-mistake",
+          "prompt": "Chấm bài phép trừ giúp bạn Thỏ — tìm đúng chỗ bạn ấy quên trả 1 nhé!",
+          "mistake": {
+            "context": "Bài làm của bạn Thỏ:",
+            "segments": ["82", "-", "39", "=", "53"],
+            "errorIndex": 4,
+            "correctionOptions": ["43", "41", "33"],
+            "correctFix": "43"
+          },
+          "mathCheck": { "a": 82, "b": 39, "op": "-", "expected": 43 },
+          "hints": [
+            "12 - 9 = 3 viết 3 nhớ 1 sang hàng chục.",
+            "Hàng chục: 3 thêm 1 bằng 4, nên phải lấy 8 - 4.",
+            "8 - 4 = 4 → đáp số đúng là 43!"
+          ],
+          "explanation": "82 - 39 = 43 (kiểm tra ngược: 43 + 39 = 82)."
+        },
+        {
+          "id": "m1-12",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Tư duy cấu tạo số",
+          "level": 4,
+          "kind": "numpad",
+          "prompt": "Lấy số lớn nhất có 2 chữ số trừ đi số bé nhất có 2 chữ số thì được kết quả bằng bao nhiêu?",
+          "answer": "89",
+          "mathCheck": { "a": 99, "b": 10, "op": "-", "expected": 89 },
+          "hints": [
+            "Số lớn nhất có 2 chữ số là số mấy nhỉ? (99).",
+            "Số bé nhất có 2 chữ số là số mấy? (10).",
+            "Tính hiệu: 99 - 10 = 89!"
+          ],
+          "explanation": "Số lớn nhất có 2 chữ số là 99, số bé nhất có 2 chữ số là 10. Hiệu là 99 - 10 = 89."
+        },
+        {
+          "id": "m1-13",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Tư duy cấu tạo số",
+          "level": 4,
+          "kind": "numpad",
+          "prompt": "Tìm tổng của số liền sau số 39 và số liền trước số 60.",
+          "answer": "99",
+          "mathCheck": { "a": 40, "b": 59, "op": "+", "expected": 99 },
+          "hints": [
+            "Số liền sau của 39 là 39 + 1 = 40.",
+            "Số liền trước của 60 là 60 - 1 = 59.",
+            "Tổng hai số là: 40 + 59 = 99!"
+          ],
+          "explanation": "Số liền sau 39 là 40; số liền trước 60 là 59. Tổng: 40 + 59 = 99."
+        }
+      ]
+    },
+    {
+      "id": "track-2",
+      "subject": "math",
+      "order": 2,
+      "title": "Mạch 2: Tìm số bí ẩn (?) & Tính nhanh",
+      "shortTitle": "Tìm số & Tính nhanh",
+      "subtitle": "Đổi chiều phép tính tìm số chưa biết và ghép cặp tròn chục, tròn trăm",
+      "pages": [
+        {
+          "id": "t2-p1",
+          "pageLeft": 7,
+          "pageRight": 8,
+          "title": "Tìm số bí ẩn (?) trong phép cộng và phép trừ",
+          "keywords": ["tìm x", "tìm số", "số bí ẩn", "đổi chiều", "số bị trừ"],
+          "summary": "Thay vì chỉ tính xuôi, hãy dùng sơ đồ phần – toàn thể để tìm nhanh số hạng chưa biết, số bị trừ hoặc số trừ.",
+          "keyPoints": [
+            "? + 18 = 45 → muốn tìm số hạng, lấy tổng trừ số đã biết: 45 - 18 = 27.",
+            "72 - ? = 29 → muốn tìm số trừ, lấy số bị trừ trừ hiệu: 72 - 29 = 43.",
+            "? - 24 = 38 → muốn tìm số bị trừ (số lớn nhất), lấy hiệu CỘNG số trừ: 38 + 24 = 62."
+          ],
+          "memoryTip": "Tìm số LỚN NHẤT (số bị trừ đứng đầu) thì CỘNG; tìm phần nhỏ hơn thì TRỪ!",
+          "visual": {
+            "type": "bar-model",
+            "mode": "part-whole",
+            "wholeLabel": "Tổng = 45",
+            "parts": [
+              { "label": "?", "value": 27, "highlight": true },
+              { "label": "18", "value": 18 }
+            ],
+            "caption": "? + 18 = 45 → ? = 45 - 18 = 27"
+          }
+        },
+        {
+          "id": "t2-p2",
+          "pageLeft": 9,
+          "pageRight": 10,
+          "title": "Tính nhanh bằng cách ghép cặp tròn chục / tròn trăm",
+          "keywords": ["tính nhanh", "tròn chục", "tròn trăm", "nhóm số", "so sánh"],
+          "summary": "Trong phép cộng nhiều số, ta có thể đổi chỗ và ghép hai số có hàng đơn vị cộng lại bằng 10 (1–9, 2–8, 3–7, 4–6, 5–5) để tính siêu nhanh.",
+          "keyPoints": [
+            "18 + 27 + 12 = (18 + 12) + 27 = 30 + 27 = 57.",
+            "46 + 19 + 54 = (46 + 54) + 19 = 100 + 19 = 119.",
+            "Các cặp bạn thân làm tròn 10: (1, 9), (2, 8), (3, 7), (4, 6), (5, 5)."
+          ],
+          "memoryTip": "Săn cặp đuôi cộng bằng 10 trước — phép tính dài hóa ngắn ngay!",
+          "visual": {
+            "type": "bar-model",
+            "mode": "part-whole",
+            "wholeLabel": "18 + 27 + 12 = 57",
+            "parts": [
+              { "label": "18 + 12 = 30", "value": 30, "highlight": true },
+              { "label": "27", "value": 27 }
+            ],
+            "caption": "Ghép 18 + 12 = 30 trước, rồi 30 + 27 = 57"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "m2-01",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tìm số bí ẩn",
+          "level": 1,
+          "kind": "numpad",
+          "prompt": "Điền số bí ẩn vào dấu hỏi chấm: 9 + ? = 16",
+          "answer": "7",
+          "mathCheck": { "a": 16, "b": 9, "op": "-", "expected": 7 },
+          "visual": { "type": "ten-frame", "a": 9, "b": 7, "op": "+" },
+          "hints": [
+            "Muốn tìm số hạng chưa biết, lấy 16 - 9.",
+            "Từ 9 thêm 1 thành 10, thêm 6 nữa thành 16.",
+            "1 + 6 = 7 → đáp án là 7."
+          ],
+          "explanation": "16 - 9 = 7. Kiểm tra lại: 9 + 7 = 16."
+        },
+        {
+          "id": "m2-02",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tìm số bí ẩn",
+          "level": 1,
+          "kind": "numpad",
+          "prompt": "Tìm số bị trừ: ? - 5 = 9",
+          "answer": "14",
+          "mathCheck": { "a": 9, "b": 5, "op": "+", "expected": 14 },
+          "hints": [
+            "Số đứng trước dấu trừ là số lớn nhất.",
+            "Muốn tìm số lớn nhất, ta lấy 9 + 5.",
+            "9 + 5 = 14 (thử lại: 14 - 5 = 9, chuẩn rồi!)."
+          ],
+          "explanation": "? = 9 + 5 = 14."
+        },
+        {
+          "id": "m2-03",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tìm số bí ẩn",
+          "level": 2,
+          "kind": "numpad",
+          "prompt": "Tìm số thích hợp: ? + 18 = 45",
+          "answer": "27",
+          "mathCheck": { "a": 45, "b": 18, "op": "-", "expected": 27 },
+          "visual": {
+            "type": "bar-model",
+            "mode": "part-whole",
+            "wholeLabel": "45",
+            "parts": [
+              { "label": "?", "value": 27, "highlight": true },
+              { "label": "18", "value": 18 }
+            ]
+          },
+          "hints": [
+            "Tổng là 45, một phần là 18. Muốn tìm phần còn lại ta làm phép trừ.",
+            "Tính 45 - 18.",
+            "15 - 8 = 7 viết 7 nhớ 1; 4 - 1 - 1 = 2 → 27!"
+          ],
+          "explanation": "? = 45 - 18 = 27. Thử lại: 27 + 18 = 45."
+        },
+        {
+          "id": "m2-04",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tìm số bí ẩn",
+          "level": 2,
+          "kind": "numpad",
+          "prompt": "Tìm số trừ: 72 - ? = 29",
+          "answer": "43",
+          "mathCheck": { "a": 72, "b": 29, "op": "-", "expected": 43 },
+          "hints": [
+            "Số trừ nhỏ hơn 72. Ta lấy số bị trừ (72) trừ đi hiệu (29).",
+            "Đặt tính: 72 - 29.",
+            "12 - 9 = 3 nhớ 1; 7 - 2 - 1 = 4 → 43!"
+          ],
+          "explanation": "? = 72 - 29 = 43. Thử lại: 72 - 43 = 29."
+        },
+        {
+          "id": "m2-05",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tìm số bí ẩn",
+          "level": 2,
+          "kind": "numpad",
+          "prompt": "Tìm số bị trừ: ? - 24 = 38",
+          "answer": "62",
+          "mathCheck": { "a": 38, "b": 24, "op": "+", "expected": 62 },
+          "hints": [
+            "Số bị trừ đứng đầu phép trừ luôn là số LỚN NHẤT.",
+            "Muốn tìm nó ta lấy 38 + 24.",
+            "8 + 4 = 12 viết 2 nhớ 1; 3 + 2 + 1 = 6 → 62!"
+          ],
+          "explanation": "? = 38 + 24 = 62. Thử lại: 62 - 24 = 38."
+        },
+        {
+          "id": "m2-06",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tìm số bí ẩn",
+          "level": 2,
+          "kind": "numpad",
+          "prompt": "Tìm số hạng chưa biết: 36 + ? = 81",
+          "answer": "45",
+          "mathCheck": { "a": 81, "b": 36, "op": "-", "expected": 45 },
+          "hints": [
+            "Lấy tổng trừ đi số hạng đã biết: 81 - 36.",
+            "11 - 6 = 5 viết 5 nhớ 1.",
+            "8 - 3 - 1 = 4 → 45!"
+          ],
+          "explanation": "? = 81 - 36 = 45. Thử lại: 36 + 45 = 81."
+        },
+        {
+          "id": "m2-07",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tính nhanh nhóm tròn chục",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Tính nhanh bằng cách ghép cặp tròn chục: 18 + 27 + 12 = ?",
+          "answer": "57",
+          "hints": [
+            "Tìm hai số có chữ số hàng đơn vị cộng lại bằng 10 (8 và 2!).",
+            "Ghép (18 + 12) = 30 tròn chục.",
+            "Cộng nốt: 30 + 27 = 57!"
+          ],
+          "explanation": "18 + 27 + 12 = (18 + 12) + 27 = 30 + 27 = 57."
+        },
+        {
+          "id": "m2-08",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tính nhanh nhóm tròn chục",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Tính nhanh: 25 + 39 + 15 = ?",
+          "answer": "79",
+          "hints": [
+            "Hai số có tận cùng bằng 5 ghép nhau sẽ tròn chục!",
+            "Ghép (25 + 15) = 40.",
+            "40 + 39 = 79."
+          ],
+          "explanation": "25 + 39 + 15 = (25 + 15) + 39 = 40 + 39 = 79."
+        },
+        {
+          "id": "m2-09",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tính nhanh nhóm tròn trăm",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Tính nhanh bằng cách ghép tròn trăm: 46 + 19 + 54 = ?",
+          "answer": "119",
+          "hints": [
+            "6 và 4 là cặp bạn thân làm tròn 10! Thử ghép 46 + 54 xem.",
+            "46 + 54 = 100 tròn trăm luôn!",
+            "100 + 19 = 119."
+          ],
+          "explanation": "46 + 19 + 54 = (46 + 54) + 19 = 100 + 19 = 119."
+        },
+        {
+          "id": "m2-10",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "So sánh biểu thức",
+          "level": 3,
+          "kind": "mcq",
+          "prompt": "Điền dấu thích hợp giữa hai biểu thức: 47 + 28 ... 90 - 15",
+          "options": [">", "<", "="],
+          "answer": "=",
+          "hints": [
+            "Tính vế trái trước: 47 + 28 = 75.",
+            "Tính vế phải: 90 - 15 = 75.",
+            "Hai vế đều bằng 75 → điền dấu =!"
+          ],
+          "explanation": "47 + 28 = 75 và 90 - 15 = 75 nên hai vế bằng nhau (=)."
+        },
+        {
+          "id": "m2-11",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tính nhanh nhóm tròn chục",
+          "level": 3,
+          "kind": "spot-mistake",
+          "prompt": "Bạn Cú nhóm tròn chục để tính nhanh nhưng nhầm ở bước cuối! Bé chấm bài giúp bạn nhé.",
+          "mistake": {
+            "context": "Bài tính nhanh của bạn Cú:",
+            "segments": ["17 + 26 + 23", "=", "(17 + 23) + 26", "=", "56"],
+            "errorIndex": 4,
+            "correctionOptions": ["66", "64", "76"],
+            "correctFix": "66"
+          },
+          "hints": [
+            "Kiểm tra nhóm trong ngoặc: 17 + 23 = 40.",
+            "Tiếp theo lấy 40 + 26.",
+            "40 + 26 = 66 chứ không phải 56!"
+          ],
+          "explanation": "(17 + 23) + 26 = 40 + 26 = 66."
+        },
+        {
+          "id": "m2-12",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tư duy thay thế & Biến đổi tổng",
+          "level": 4,
+          "kind": "numpad",
+          "prompt": "Biết rằng ○ + 15 = 42. Hỏi ○ + 25 bằng bao nhiêu?",
+          "answer": "52",
+          "hints": [
+            "Cách 1 siêu nhanh: So sánh 25 với 15 thấy tăng thêm đúng 10 đơn vị!",
+            "Vậy tổng mới cũng tăng thêm 10: 42 + 10 = ?",
+            "(Cách 2: Tìm ○ = 42 - 15 = 27, rồi 27 + 25 = 52!)"
+          ],
+          "explanation": "Vì 25 nhiều hơn 15 đúng 10 đơn vị nên ○ + 25 = 42 + 10 = 52."
+        },
+        {
+          "id": "m2-13",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tư duy biến đổi tổng",
+          "level": 4,
+          "kind": "numpad",
+          "prompt": "Tổng của hai số là 64. Nếu tăng số hạng thứ nhất thêm 12 và giữ nguyên số hạng thứ hai thì tổng mới bằng bao nhiêu?",
+          "answer": "76",
+          "mathCheck": { "a": 64, "b": 12, "op": "+", "expected": 76 },
+          "hints": [
+            "Khi tăng một số hạng thêm 12 đơn vị mà số kia giữ nguyên, tổng sẽ tăng lên đúng bấy nhiêu.",
+            "Ta lấy tổng cũ cộng thêm 12: 64 + 12.",
+            "64 + 12 = 76!"
+          ],
+          "explanation": "Tổng mới tăng thêm 12 đơn vị: 64 + 12 = 76."
+        }
+      ]
+    },
+    {
+      "id": "track-3",
+      "subject": "math",
+      "order": 3,
+      "title": "Mạch 3: Bảng nhân/chia 2–5 & Lời văn 2 bước",
+      "shortTitle": "Nhân chia & Lời văn",
+      "subtitle": "Thành thạo bảng nhân/chia 2, 5 và giải toán lời văn 2 bước bằng Sơ đồ đoạn thẳng",
+      "pages": [
+        {
+          "id": "t3-p1",
+          "pageLeft": 11,
+          "pageRight": 12,
+          "title": "Bảng nhân, bảng chia 2 & 5 và biểu thức kết hợp",
+          "keywords": ["nhân 2", "nhân 5", "chia 2", "chia 5", "biểu thức"],
+          "summary": "Thuộc chắc bảng nhân/chia 2 và 5 giúp giải nhanh cả biểu thức có 2 phép tính (tính nhân/chia trước, rồi cộng/trừ sau).",
+          "keyPoints": [
+            "Bảng 2: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.",
+            "Bảng 5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50.",
+            "Biểu thức hỗn hợp: 2 × 8 + 19 = 16 + 19 = 35 (nhân trước, cộng sau)."
+          ],
+          "memoryTip": "Gặp phép nhân đi cùng phép cộng/trừ: luôn tính phép NHÂN trước rồi mới cộng/trừ!",
+          "visual": {
+            "type": "bar-model",
+            "mode": "part-whole",
+            "wholeLabel": "2 × 8 + 19 = 35",
+            "parts": [
+              { "label": "2 × 8 = 16", "value": 16, "highlight": true },
+              { "label": "19", "value": 19 }
+            ],
+            "caption": "Bước 1: 2 × 8 = 16 · Bước 2: 16 + 19 = 35"
+          }
+        },
+        {
+          "id": "t3-p2",
+          "pageLeft": 13,
+          "pageRight": 14,
+          "title": "Toán lời văn 2 bước bằng Sơ đồ đoạn thẳng",
+          "keywords": ["lời văn", "2 bước", "sơ đồ đoạn thẳng", "nhiều hơn", "ít hơn", "cả hai"],
+          "summary": "Khi đề bài hỏi 'cả hai có tất cả bao nhiêu' nhưng mới cho biết phần thứ nhất và phần chênh lệch, ta giải làm 2 bước thật rõ ràng.",
+          "keyPoints": [
+            "Bước 1: Tìm giá trị của phần thứ hai (nhiều hơn → cộng; ít hơn → trừ).",
+            "Bước 2: Lấy phần thứ nhất CỘNG phần thứ hai để ra tổng của cả hai.",
+            "Cẩn thận bẫy hay gặp: đừng dừng lại ở Bước 1 khi đề hỏi 'CẢ HAI'!"
+          ],
+          "memoryTip": "Gạch chân chữ 'CẢ HAI' để nhớ bài này luôn cần đủ 2 bước tính!",
+          "visual": {
+            "type": "bar-model",
+            "mode": "compare-total",
+            "row1": { "label": "Ngăn trên", "value": 24 },
+            "row2": { "label": "Ngăn dưới", "value": 33, "diffText": "+9" },
+            "totalQuestion": "Cả hai ngăn = ? quyển",
+            "caption": "Bước 1: 24 + 9 = 33 · Bước 2: 24 + 33 = 57"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-01",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Bảng nhân 2",
+          "level": 1,
+          "kind": "numpad",
+          "prompt": "Tính nhẩm theo bảng nhân 2: 2 × 7 = ?",
+          "answer": "14",
+          "mathCheck": { "a": 2, "b": 7, "op": "*", "expected": 14 },
+          "hints": [
+            "Đếm nhảy cách 2 bảy lần: 2, 4, 6, 8, 10, 12...",
+            "12 + 2 bằng mấy nhỉ?",
+            "2 × 7 = 14!"
+          ],
+          "explanation": "2 × 7 = 14."
+        },
+        {
+          "id": "m3-02",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Bảng chia 5",
+          "level": 1,
+          "kind": "numpad",
+          "prompt": "Tính nhẩm theo bảng chia 5: 30 : 5 = ?",
+          "answer": "6",
+          "mathCheck": { "a": 30, "b": 5, "op": "/", "expected": 6 },
+          "hints": [
+            "Nhớ bảng nhân 5: 5 nhân mấy bằng 30?",
+            "5, 10, 15, 20, 25, 30 — đúng 6 lần!",
+            "Vậy 30 : 5 = 6."
+          ],
+          "explanation": "Vì 5 × 6 = 30 nên 30 : 5 = 6."
+        },
+        {
+          "id": "m3-03",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Bảng nhân 5",
+          "level": 2,
+          "kind": "numpad",
+          "prompt": "Tính nhanh: 5 × 9 = ?",
+          "answer": "45",
+          "mathCheck": { "a": 5, "b": 9, "op": "*", "expected": 45 },
+          "hints": [
+            "5 × 10 = 50 rồi!",
+            "Vậy 5 × 9 chỉ kém 50 đúng 5 đơn vị thôi.",
+            "50 - 5 = 45!"
+          ],
+          "explanation": "5 × 9 = 45."
+        },
+        {
+          "id": "m3-04",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Bảng chia 2",
+          "level": 2,
+          "kind": "numpad",
+          "prompt": "Có 18 quả dâu tây chia đều vào 2 đĩa. Mỗi đĩa có bao nhiêu quả dâu tây?",
+          "answer": "9",
+          "unit": "quả",
+          "mathCheck": { "a": 18, "b": 2, "op": "/", "expected": 9 },
+          "hints": [
+            "Gặp 'chia đều' ta làm phép chia 18 : 2.",
+            "2 nhân mấy bằng 18 nhỉ?",
+            "Vì 2 × 9 = 18 nên mỗi đĩa có 9 quả."
+          ],
+          "explanation": "Số quả dâu ở mỗi đĩa là: 18 : 2 = 9 (quả)."
+        },
+        {
+          "id": "m3-05",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Lời văn 1 bước",
+          "level": 2,
+          "kind": "numpad",
+          "prompt": "Thùng cam có 28 quả, thùng quýt có nhiều hơn thùng cam 15 quả. Hỏi thùng quýt có bao nhiêu quả?",
+          "answer": "43",
+          "unit": "quả",
+          "mathCheck": { "a": 28, "b": 15, "op": "+", "expected": 43 },
+          "visual": {
+            "type": "bar-model",
+            "mode": "compare-one",
+            "row1": { "label": "Thùng cam", "value": 28 },
+            "row2": { "label": "Thùng quýt", "value": 43, "diffText": "+15", "ask": true }
+          },
+          "hints": [
+            "Nhìn sơ đồ: thùng quýt dài hơn thùng cam 15 quả → phép cộng.",
+            "Tính 28 + 15.",
+            "8 + 5 = 13 viết 3 nhớ 1; 2 + 1 + 1 = 4 → 43 quả!"
+          ],
+          "explanation": "Số quả quýt là: 28 + 15 = 43 (quả)."
+        },
+        {
+          "id": "m3-06",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Bảng nhân 5",
+          "level": 2,
+          "kind": "spot-mistake",
+          "prompt": "Bạn Mèo nhẩm nhầm bảng nhân 5 rồi! Chạm chỗ sai và sửa giúp bạn nhé.",
+          "mistake": {
+            "context": "Bài làm của bạn Mèo:",
+            "segments": ["5", "×", "8", "=", "45"],
+            "errorIndex": 4,
+            "correctionOptions": ["40", "35", "50"],
+            "correctFix": "40"
+          },
+          "mathCheck": { "a": 5, "b": 8, "op": "*", "expected": 40 },
+          "hints": [
+            "Đếm nhảy cách 5 tám lần: 5, 10, 15, 20, 25, 30, 35...",
+            "45 là kết quả của 5 × 9 đấy!",
+            "5 × 8 = 40."
+          ],
+          "explanation": "5 × 8 = 40 (còn 5 × 9 mới bằng 45)."
+        },
+        {
+          "id": "m3-07",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Lời văn 2 bước",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Ngăn trên có 24 quyển truyện, ngăn dưới có nhiều hơn ngăn trên 9 quyển. Hỏi CẢ HAI ngăn có tất cả bao nhiêu quyển truyện?",
+          "answer": "57",
+          "unit": "quyển",
+          "visual": {
+            "type": "bar-model",
+            "mode": "compare-total",
+            "row1": { "label": "Ngăn trên", "value": 24 },
+            "row2": { "label": "Ngăn dưới", "value": 33, "diffText": "+9" },
+            "totalQuestion": "Cả hai ngăn = ?"
+          },
+          "hints": [
+            "Bước 1 — Tìm số truyện ngăn dưới: 24 + 9 = 33 (quyển).",
+            "Bước 2 — Đề hỏi CẢ HAI ngăn, nên cộng ngăn trên và ngăn dưới: 24 + 33.",
+            "24 + 33 = 57 quyển truyện!"
+          ],
+          "explanation": "Ngăn dưới có: 24 + 9 = 33 (quyển). Cả hai ngăn có: 24 + 33 = 57 (quyển)."
+        },
+        {
+          "id": "m3-08",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Lời văn 2 bước",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Na hái được 32 bông hoa, chị hái được ít hơn Na 8 bông. Hỏi cả hai chị em hái được bao nhiêu bông hoa?",
+          "answer": "56",
+          "unit": "bông",
+          "visual": {
+            "type": "bar-model",
+            "mode": "compare-total",
+            "row1": { "label": "Na", "value": 32 },
+            "row2": { "label": "Chị", "value": 24, "diffText": "-8" },
+            "totalQuestion": "Cả hai chị em = ?"
+          },
+          "hints": [
+            "Bước 1 — Chị hái ít hơn Na 8 bông: 32 - 8 = 24 (bông).",
+            "Bước 2 — Tính tổng cả hai chị em: 32 + 24.",
+            "32 + 24 = 56 bông hoa!"
+          ],
+          "explanation": "Chị hái được: 32 - 8 = 24 (bông). Cả hai chị em hái: 32 + 24 = 56 (bông)."
+        },
+        {
+          "id": "m3-09",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Biểu thức kết hợp",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Tính giá trị biểu thức: 2 × 8 + 19 = ?",
+          "answer": "35",
+          "hints": [
+            "Thực hiện phép nhân 2 × 8 trước nhé.",
+            "2 × 8 = 16.",
+            "Lấy 16 + 19 = 35!"
+          ],
+          "explanation": "2 × 8 + 19 = 16 + 19 = 35."
+        },
+        {
+          "id": "m3-10",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Biểu thức kết hợp",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Tính giá trị biểu thức: 5 × 7 - 16 = ?",
+          "answer": "19",
+          "hints": [
+            "Tính phép nhân 5 × 7 trước: bằng 35.",
+            "Sau đó lấy 35 - 16.",
+            "15 - 6 = 9 nhớ 1; 3 - 1 - 1 = 1 → 19!"
+          ],
+          "explanation": "5 × 7 - 16 = 35 - 16 = 19."
+        },
+        {
+          "id": "m3-11",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Lời văn 2 bước",
+          "level": 3,
+          "kind": "spot-mistake",
+          "prompt": "Đề bài: 'An có 18 viên bi, Bình có nhiều hơn An 5 viên bi. Hỏi CẢ HAI bạn có bao nhiêu viên bi?' — Bạn Thỏ quên mất Bước 2! Chạm chỗ sai và sửa nhé.",
+          "mistake": {
+            "context": "Bài giải của bạn Thỏ:",
+            "segments": ["Bình có:", "18 + 5 = 23 bi.", "Vậy cả hai bạn có:", "23 bi"],
+            "errorIndex": 3,
+            "correctionOptions": ["41 bi", "36 bi", "28 bi"],
+            "correctFix": "41 bi"
+          },
+          "hints": [
+            "23 viên bi mới chỉ là số bi của riêng bạn Bình thôi!",
+            "Muốn tìm CẢ HAI bạn phải cộng thêm 18 viên bi của An.",
+            "18 + 23 = 41 viên bi!"
+          ],
+          "explanation": "Bình có 18 + 5 = 23 bi. Cả hai bạn có 18 + 23 = 41 bi."
+        },
+        {
+          "id": "m3-12",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Tư duy trồng cây / khoảng cách",
+          "level": 4,
+          "kind": "numpad",
+          "prompt": "Có 5 bạn đứng thẳng hàng cách đều nhau. Hai bạn đứng cạnh nhau cách nhau 2 m. Hỏi khoảng cách từ bạn đầu tiên đến bạn cuối cùng dài bao nhiêu mét?",
+          "answer": "8",
+          "unit": "m",
+          "mathCheck": { "a": 4, "b": 2, "op": "*", "expected": 8 },
+          "hints": [
+            "Cẩn thận bẫy nhé! Giữa 5 bạn đứng thẳng hàng có bao nhiêu KHOẢNG TRỐNG ở giữa?",
+            "Vẽ thử 5 chấm tròn: ● — ● — ● — ● — ● → chỉ có 4 khoảng (5 - 1 = 4)!",
+            "Mỗi khoảng dài 2 m nên tổng chiều dài là: 2 × 4 = 8 m!"
+          ],
+          "explanation": "Giữa 5 bạn có 5 - 1 = 4 khoảng cách. Độ dài là: 2 × 4 = 8 (m)."
+        },
+        {
+          "id": "m3-13",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Tư duy suy luận số chân",
+          "level": 4,
+          "kind": "numpad",
+          "prompt": "Trong sân có một đàn gà đang ăn thóc. Na đếm được tất cả 16 cái chân gà. Hỏi trong sân có bao nhiêu con gà?",
+          "answer": "8",
+          "unit": "con",
+          "mathCheck": { "a": 16, "b": 2, "op": "/", "expected": 8 },
+          "hints": [
+            "Mỗi con gà có mấy cái chân nhỉ? (2 chân!).",
+            "Để tìm số con gà, ta lấy tổng số chân chia cho 2: 16 : 2.",
+            "16 : 2 = 8 con gà!"
+          ],
+          "explanation": "Mỗi con gà có 2 chân, nên số con gà là: 16 : 2 = 8 (con)."
+        }
+      ]
+    },
+    {
+      "id": "track-4",
+      "subject": "math",
+      "order": 4,
+      "title": "Mạch 4: Đo lường, Thời gian & Tư duy Thám tử ⭐",
+      "shortTitle": "Đo lường & Thám tử",
+      "subtitle": "Xem đồng hồ, đường gấp khúc, đổi đơn vị và các bài toán Thám tử bậc 4",
+      "pages": [
+        {
+          "id": "t4-p1",
+          "pageLeft": 15,
+          "pageRight": 16,
+          "title": "Xem đồng hồ (:15, :30) & Đo đường gấp khúc",
+          "keywords": ["đồng hồ", "giờ", "phút", "đường gấp khúc", "cm", "dm", "m", "lít"],
+          "summary": "Kim dài chỉ số 12 là giờ đúng, số 3 là 15 phút, số 6 là 30 phút. Độ dài đường gấp khúc bằng tổng độ dài các đoạn thẳng cùng đơn vị.",
+          "keyPoints": [
+            "1 dm = 10 cm; 1 m = 10 dm = 100 cm.",
+            "Khi cộng/trừ khác đơn vị (vd: 2 dm + 15 cm), BẮT BUỘC đổi về cùng đơn vị cm trước!",
+            "Độ dài đường gấp khúc ABCD = AB + BC + CD."
+          ],
+          "memoryTip": "Khác đơn vị không được cộng ngay — phải đổi cho giống nhau trước đã!",
+          "visual": {
+            "type": "clock",
+            "hour": 9,
+            "minute": 15,
+            "caption": "Kim ngắn qua số 9, kim dài chỉ số 3 → 9 giờ 15 phút"
+          }
+        },
+        {
+          "id": "t4-p2",
+          "pageLeft": 17,
+          "pageRight": 18,
+          "title": "Thám tử Dãy số & Bài toán Xếp hàng",
+          "keywords": ["thám tử", "dãy số", "quy luật", "xếp hàng", "tư duy"],
+          "summary": "Để phá án bài toán dãy số, hãy tính hiệu giữa hai số liền kề. Với bài toán xếp hàng, đừng bao giờ quên đếm cả chính bản thân nhân vật đứng giữa!",
+          "keyPoints": [
+            "Dãy 2, 5, 9, 14, 20, ? → khoảng cách tăng dần: +3, +4, +5, +6, nên tiếp theo là +7!",
+            "Trước Na có 4 bạn, sau Na có 6 bạn → Cả hàng có: 4 + 1 (Na) + 6 = 11 bạn.",
+            "Luôn tự kiểm tra lại bằng cách vẽ sơ đồ đơn giản trong đầu."
+          ],
+          "memoryTip": "Bài toán xếp hàng: Trước + 1 (chính mình) + Sau!",
+          "visual": {
+            "type": "bar-model",
+            "mode": "part-whole",
+            "wholeLabel": "Cả hàng = 4 + 1 + 6 = 11 bạn",
+            "parts": [
+              { "label": "Trước: 4", "value": 4 },
+              { "label": "Na (1)", "value": 2, "highlight": true },
+              { "label": "Sau: 6", "value": 6 }
+            ],
+            "caption": "Đừng quên cộng thêm 1 cho chính bạn Na nhé!"
+          }
+        },
+        {
+          "id": "t4-p3",
+          "pageLeft": 19,
+          "pageRight": 20,
+          "title": "Thám tử Cân thăng bằng & Đếm hình ghép",
+          "keywords": ["cân thăng bằng", "thay thế", "đếm hình", "tam giác", "tư duy"],
+          "summary": "Khi hai đĩa cân thăng bằng nhau, ta tìm giá trị 1 vật giống nhau trước rồi thay vào cân thứ hai. Khi đếm hình, hãy đếm theo thứ tự: hình đơn → ghép 2 → ghép 3.",
+          "keyPoints": [
+            "Cân 1 có 2 quả táo = 10 → 1 quả táo = 10 : 2 = 5.",
+            "Thay 1 quả táo = 5 vào Cân 2 (1 táo + 1 cam = 12) → 1 cam = 12 - 5 = 7.",
+            "Đếm hình có thứ tự: đánh số 1, 2, 3 cho các mảnh nhỏ để không bị sót hay đếm trùng!"
+          ],
+          "memoryTip": "Đếm hình thông minh: Hình 1 mảnh + Hình 2 mảnh + Hình 3 mảnh!",
+          "visual": {
+            "type": "balance-scale",
+            "leftItems": ["apple", "apple"],
+            "rightValue": 10,
+            "caption": "2 quả táo nặng bằng 10 → 1 quả táo = 5"
+          }
+        }
+      ],
+      "questions": [
+        {
+          "id": "m4-01",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Xem đồng hồ",
+          "level": 1,
+          "kind": "mcq",
+          "prompt": "Chiếc đồng hồ bên dưới đang chỉ mấy giờ?",
+          "options": ["7 giờ", "8 giờ", "9 giờ", "12 giờ"],
+          "answer": "8 giờ",
+          "visual": { "type": "clock", "hour": 8, "minute": 0 },
+          "hints": [
+            "Kim dài chỉ đúng số 12 là giờ đúng.",
+            "Kim ngắn chỉ thẳng vào số nào nhỉ?",
+            "Kim ngắn chỉ số 8 → 8 giờ!"
+          ],
+          "explanation": "Kim ngắn chỉ số 8, kim dài chỉ số 12 nên đồng hồ chỉ 8 giờ."
+        },
+        {
+          "id": "m4-02",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Xem đồng hồ",
+          "level": 2,
+          "kind": "mcq",
+          "prompt": "Quan sát kỹ hai kim đồng hồ và chọn giờ đúng:",
+          "options": ["7 giờ đúng", "7 giờ 15 phút", "7 giờ 30 phút", "6 giờ 30 phút"],
+          "answer": "7 giờ 30 phút",
+          "visual": { "type": "clock", "hour": 7, "minute": 30 },
+          "hints": [
+            "Kim dài chỉ thẳng xuống số 6 là 30 phút (giờ rưỡi).",
+            "Kim ngắn nằm giữa số 7 và số 8 → đã qua 7 giờ.",
+            "Đáp án là 7 giờ 30 phút!"
+          ],
+          "explanation": "Kim ngắn qua số 7, kim dài chỉ số 6 là 7 giờ 30 phút."
+        },
+        {
+          "id": "m4-03",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Xem đồng hồ",
+          "level": 2,
+          "kind": "mcq",
+          "prompt": "Chiếc đồng hồ dưới đây đang chỉ mấy giờ?",
+          "options": ["9 giờ đúng", "9 giờ 15 phút", "9 giờ 30 phút", "3 giờ 45 phút"],
+          "answer": "9 giờ 15 phút",
+          "visual": { "type": "clock", "hour": 9, "minute": 15 },
+          "hints": [
+            "Kim ngắn chỉ nhích qua số 9 một chút.",
+            "Kim dài chỉ đúng số 3 là bao nhiêu phút nhỉ?",
+            "Số 3 tương ứng 15 phút → 9 giờ 15 phút!"
+          ],
+          "explanation": "Kim ngắn qua số 9, kim dài chỉ số 3 là 9 giờ 15 phút."
+        },
+        {
+          "id": "m4-04",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Đổi đơn vị đo độ dài",
+          "level": 2,
+          "kind": "numpad",
+          "prompt": "Đổi đơn vị độ dài: 3 dm = ? cm",
+          "answer": "30",
+          "unit": "cm",
+          "mathCheck": { "a": 3, "b": 10, "op": "*", "expected": 30 },
+          "hints": [
+            "1 dm bằng 10 cm.",
+            "Vậy 3 dm bằng 10 + 10 + 10 cm.",
+            "3 dm = 30 cm!"
+          ],
+          "explanation": "Vì 1 dm = 10 cm nên 3 dm = 30 cm."
+        },
+        {
+          "id": "m4-05",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Đường gấp khúc",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Tính độ dài đường gấp khúc ABCD biết AB = 14 cm, BC = 25 cm, CD = 16 cm.",
+          "answer": "55",
+          "unit": "cm",
+          "visual": {
+            "type": "polyline",
+            "points": ["A", "B", "C", "D"],
+            "lengths": [14, 25, 16],
+            "unit": "cm"
+          },
+          "hints": [
+            "Độ dài đường gấp khúc bằng tổng 3 đoạn: 14 + 25 + 16.",
+            "Mẹo tính nhanh: ghép (14 + 16) = 30 trước!",
+            "30 + 25 = 55 cm!"
+          ],
+          "explanation": "Độ dài đường gấp khúc ABCD là: 14 + 25 + 16 = (14 + 16) + 25 = 55 (cm)."
+        },
+        {
+          "id": "m4-06",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Đổi đơn vị đo độ dài",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Đổi rồi tính: 2 dm + 15 cm = ? cm",
+          "answer": "35",
+          "unit": "cm",
+          "mathCheck": { "a": 20, "b": 15, "op": "+", "expected": 35 },
+          "hints": [
+            "Đừng cộng 2 + 15 nhé vì hai số đang khác đơn vị!",
+            "Đổi 2 dm = 20 cm trước.",
+            "Sau đó tính 20 cm + 15 cm = 35 cm!"
+          ],
+          "explanation": "2 dm = 20 cm. Vậy 20 cm + 15 cm = 35 cm."
+        },
+        {
+          "id": "m4-07",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Đo lường dung tích (lít)",
+          "level": 3,
+          "kind": "numpad",
+          "prompt": "Can lớn đựng 25 lít nước. Mẹ rót sang can nhỏ 8 lít rồi lại đổ thêm 6 lít vào can lớn. Hỏi lúc này can lớn có bao nhiêu lít nước?",
+          "answer": "23",
+          "unit": "lít",
+          "hints": [
+            "Bước 1 — Sau khi rót ra 8 lít, can lớn còn: 25 - 8 = 17 (lít).",
+            "Bước 2 — Đổ thêm 6 lít vào can lớn: 17 + 6.",
+            "17 + 6 = 23 lít nước!"
+          ],
+          "explanation": "25 - 8 + 6 = 17 + 6 = 23 (lít)."
+        },
+        {
+          "id": "m4-08",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Đổi đơn vị đo độ dài",
+          "level": 3,
+          "kind": "spot-mistake",
+          "prompt": "Bạn Cú cộng hai số khác đơn vị mà quên đổi sang cm! Chạm chỗ sai và sửa nhé.",
+          "mistake": {
+            "context": "Bài làm của bạn Cú:",
+            "segments": ["3 dm", "+", "5 cm", "=", "8 cm"],
+            "errorIndex": 4,
+            "correctionOptions": ["35 cm", "18 cm", "30 cm"],
+            "correctFix": "35 cm"
+          },
+          "hints": [
+            "3 dm không phải là 3 cm đâu!",
+            "Đổi 3 dm = 30 cm trước khi cộng.",
+            "30 cm + 5 cm = 35 cm!"
+          ],
+          "explanation": "3 dm = 30 cm, nên 3 dm + 5 cm = 30 cm + 5 cm = 35 cm."
+        },
+        {
+          "id": "m4-09",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Dãy số quy luật",
+          "level": 4,
+          "kind": "numpad",
+          "prompt": "Tìm số tiếp theo của dãy số có quy luật: 2, 5, 9, 14, 20, ?",
+          "answer": "27",
+          "hints": [
+            "Tìm khoảng cách giữa hai số cạnh nhau: 2→5 (+3), 5→9 (+4), 9→14 (+5).",
+            "Tiếp theo: 14→20 (+6). Khoảng cách mỗi bước tăng thêm 1!",
+            "Vậy từ 20 cần cộng thêm 7: 20 + 7 = 27!"
+          ],
+          "explanation": "Quy luật khoảng cách tăng dần +3, +4, +5, +6, +7. Số cần tìm là 20 + 7 = 27."
+        },
+        {
+          "id": "m4-10",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Dãy số quy luật",
+          "level": 4,
+          "kind": "numpad",
+          "prompt": "Phá án dãy số sau: 1, 3, 6, 10, 15, ?",
+          "answer": "21",
+          "hints": [
+            "Tính phần tăng thêm từng bước: +2, +3, +4, +5...",
+            "Bước kế tiếp sau +5 sẽ là +6!",
+            "15 + 6 = 21."
+          ],
+          "explanation": "Khoảng cách tăng dần +2, +3, +4, +5, +6. Số tiếp theo là 15 + 6 = 21."
+        },
+        {
+          "id": "m4-11",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Bài toán xếp hàng",
+          "level": 4,
+          "kind": "numpad",
+          "prompt": "Trong hàng chào cờ, đứng trước Na có 4 bạn và đứng sau Na có 6 bạn. Hỏi cả hàng đó có tất cả bao nhiêu bạn?",
+          "answer": "11",
+          "unit": "bạn",
+          "visual": {
+            "type": "bar-model",
+            "mode": "part-whole",
+            "wholeLabel": "Cả hàng = ? bạn",
+            "parts": [
+              { "label": "Trước: 4", "value": 4 },
+              { "label": "Na (1)", "value": 2, "highlight": true },
+              { "label": "Sau: 6", "value": 6 }
+            ]
+          },
+          "hints": [
+            "Nếu chỉ lấy 4 + 6 = 10 thì thiếu mất ai nhỉ?",
+            "Đừng quên cộng thêm 1 cho chính bạn Na đang đứng ở giữa!",
+            "4 + 1 + 6 = 11 bạn!"
+          ],
+          "explanation": "Cả hàng gồm 4 bạn đứng trước, bạn Na (1 bạn) và 6 bạn đứng sau: 4 + 1 + 6 = 11 (bạn)."
+        },
+        {
+          "id": "m4-12",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Cân thăng bằng",
+          "level": 4,
+          "kind": "numpad",
+          "prompt": "Quan sát cân thăng bằng: 2 quả táo nặng bằng 10; 1 quả táo và 1 quả cam nặng bằng 12. Hỏi 1 quả cam nặng bằng mấy?",
+          "answer": "7",
+          "visual": {
+            "type": "balance-scale",
+            "leftItems": ["apple", "apple"],
+            "rightValue": 10,
+            "secondLeftItems": ["apple", "orange"],
+            "secondRightValue": 12
+          },
+          "hints": [
+            "Nhìn cân thứ nhất: 2 quả táo = 10 → 1 quả táo nặng 10 : 2 = 5.",
+            "Thay 1 quả táo = 5 vào cân thứ hai: 5 + 1 quả cam = 12.",
+            "Suy ra 1 quả cam = 12 - 5 = 7!"
+          ],
+          "explanation": "1 quả táo = 10 : 2 = 5. Do đó 1 quả cam = 12 - 5 = 7."
+        },
+        {
+          "id": "m4-13",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Đếm hình ghép",
+          "level": 4,
+          "kind": "numpad",
+          "prompt": "Quan sát hình tam giác lớn bên dưới (được chia thành 3 mảnh nhỏ 1, 2, 3). Đếm xem có TẤT CẢ bao nhiêu hình tam giác?",
+          "answer": "6",
+          "unit": "hình",
+          "visual": {
+            "type": "shape-count",
+            "shape": "triangles-3",
+            "caption": "Đếm lần lượt: 1 mảnh → ghép 2 mảnh → ghép cả 3 mảnh"
+          },
+          "hints": [
+            "Tam giác đơn (1 mảnh): mảnh (1), mảnh (2), mảnh (3) → có 3 hình.",
+            "Tam giác ghép 2 mảnh liền nhau: (1+2) và (2+3) → thêm 2 hình.",
+            "Tam giác lớn ghép cả 3 mảnh (1+2+3) → thêm 1 hình. Tổng: 3 + 2 + 1 = 6 hình!"
+          ],
+          "explanation": "Có 3 hình đơn + 2 hình ghép đôi + 1 hình lớn = 6 hình tam giác."
+        }
+      ]
+    }
+  ]
+}

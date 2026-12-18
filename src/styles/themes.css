@@ -1,0 +1,145 @@
+/* =========================================================
+   SỔ TOÁN CỦA NA — 4 BẢNG MÀU DỊU MẮT (CSS Variables)
+   1. Giấy Kem & Xanh Xô Thơm (Mặc định)
+   2. Sữa Nhạt & Xanh Trời
+   3. Vân Giấy & Hồng Đất Dịu
+   4. Đêm Sepia (Chế độ đọc buổi tối bảo vệ mắt)
+   ========================================================= */
+
+:root,
+[data-theme='cream-sage'] {
+  --bg-paper: #FAF8F4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3EFE7;
+  --bg-muted: #EAE4D8;
+  --border-soft: #E6E1D6;
+  --border-strong: #D3CBB9;
+
+  --primary: #6B9A84;
+  --primary-hover: #5A8772;
+  --primary-soft: #EBF3EF;
+  --primary-ink: #2C5040;
+
+  --accent: #E07A5F;
+  --accent-hover: #CE684C;
+  --accent-soft: #FDF0EC;
+  --accent-ink: #8C3D28;
+
+  --text-main: #2B303A;
+  --text-secondary: #5C6370;
+  --text-muted: #868E9B;
+
+  --success: #4E9A6F;
+  --success-soft: #E9F6EE;
+  --warning: #D69635;
+  --warning-soft: #FCF5E6;
+  --danger: #D66767;
+  --danger-soft: #FDEEEE;
+
+  --card-shadow: 0 6px 20px rgba(43, 48, 58, 0.05);
+  --book-shadow: 0 12px 32px rgba(72, 64, 48, 0.08), 0 2px 6px rgba(72, 64, 48, 0.04);
+  --spine-shadow: rgba(120, 108, 86, 0.14);
+}
+
+[data-theme='milk-sky'] {
+  --bg-paper: #F6F9FC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #ECF2F8;
+  --bg-muted: #E0EBF5;
+  --border-soft: #DCE6F0;
+  --border-strong: #C3D4E6;
+
+  --primary: #5B8FB9;
+  --primary-hover: #4A7DA6;
+  --primary-soft: #EAF2F9;
+  --primary-ink: #264B6A;
+
+  --accent: #E8985E;
+  --accent-hover: #D68449;
+  --accent-soft: #FEF3EB;
+  --accent-ink: #8E4F20;
+
+  --text-main: #24303C;
+  --text-secondary: #566575;
+  --text-muted: #8494A5;
+
+  --success: #4B9876;
+  --success-soft: #E8F6EF;
+  --warning: #D89A3B;
+  --warning-soft: #FCF5E6;
+  --danger: #D86A6A;
+  --danger-soft: #FDEEEE;
+
+  --card-shadow: 0 6px 20px rgba(36, 48, 60, 0.05);
+  --book-shadow: 0 12px 32px rgba(44, 72, 102, 0.08), 0 2px 6px rgba(44, 72, 102, 0.04);
+  --spine-shadow: rgba(56, 86, 118, 0.13);
+}
+
+[data-theme='paper-rose'] {
+  --bg-paper: #FBF7F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4ECE9;
+  --bg-muted: #EADFD9;
+  --border-soft: #E7DCD7;
+  --border-strong: #D5C3BC;
+
+  --primary: #C97B73;
+  --primary-hover: #B76860;
+  --primary-soft: #F9ECEA;
+  --primary-ink: #6D342F;
+
+  --accent: #7A9E9F;
+  --accent-hover: #678B8C;
+  --accent-soft: #EDF4F4;
+  --accent-ink: #345455;
+
+  --text-main: #332B2A;
+  --text-secondary: #685B59;
+  --text-muted: #968785;
+
+  --success: #569A76;
+  --success-soft: #EBF6F0;
+  --warning: #D4963D;
+  --warning-soft: #FCF4E6;
+  --danger: #D16464;
+  --danger-soft: #FCECEC;
+
+  --card-shadow: 0 6px 20px rgba(51, 43, 42, 0.05);
+  --book-shadow: 0 12px 32px rgba(96, 68, 64, 0.08), 0 2px 6px rgba(96, 68, 64, 0.04);
+  --spine-shadow: rgba(112, 82, 76, 0.13);
+}
+
+/* Chế độ Đêm Sepia — bảo vệ mắt khi học buổi tối trong phòng ánh đèn dịu */
+[data-theme='warm-sepia'] {
+  --bg-paper: #2A2520;
+  --bg-surface: #352F29;
+  --bg-subtle: #3F3831;
+  --bg-muted: #4A423A;
+  --border-soft: #4B433B;
+  --border-strong: #63584D;
+
+  --primary: #82B39C;
+  --primary-hover: #71A38B;
+  --primary-soft: #31423A;
+  --primary-ink: #CDE5D9;
+
+  --accent: #E69378;
+  --accent-hover: #D88267;
+  --accent-soft: #473630;
+  --accent-ink: #FAD5C8;
+
+  --text-main: #EFE6D5;
+  --text-secondary: #C7BBA8;
+  --text-muted: #9B8F7E;
+
+  --success: #79BE96;
+  --success-soft: #2D4236;
+  --warning: #E5B25C;
+  --warning-soft: #473D2B;
+  --danger: #E58585;
+  --danger-soft: #4A3131;
+
+  --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  --book-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --spine-shadow: rgba(0, 0, 0, 0.25);
+}
