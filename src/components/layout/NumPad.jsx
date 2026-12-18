@@ -4,13 +4,14 @@ import { playTap } from '../../engines/soundEngine.js';
 
 /**
  * Bàn phím số tích hợp lớn đẹp cho iPad (tránh bàn phím ảo iPadOS bật lên che mất đề bài).
- * Đồng thời hỗ trợ gõ phím số từ bàn phím vật lý khi kiểm tra trên Windows.
+ * Hỗ trợ chế độ `compact` cho bố cục 2 cột trên iPad ngang (1180×700 / 1180×820) — vẫn đạt chuẩn cảm ứng ≥ 44px.
  */
 export default function NumPad({
   value = '',
   unit = '',
   maxLength = 4,
   disabled = false,
+  compact = false,
   status = 'idle', // 'idle' | 'correct' | 'wrong'
   onChange,
   onSubmit,
@@ -63,33 +64,35 @@ export default function NumPad({
         ? 'border-[var(--warning)] bg-[var(--warning-soft)]'
         : 'border-[var(--primary)]/50 bg-[var(--bg-surface)]';
 
+  const keyHeight = compact ? 'min-h-[45px]' : 'min-h-[50px]';
+
   return (
-    <div className="w-full max-w-sm mx-auto space-y-3 select-none">
+    <div className={`w-full max-w-sm mx-auto select-none ${compact ? 'space-y-2' : 'space-y-2.5'}`}>
       {/* Ô hiển thị đáp án Na vừa nhập */}
       <div
-        className={`h-14 px-5 rounded-2xl border-2 flex items-center justify-center gap-2 transition ${boxBorder}`}
+        className={`${compact ? 'h-12 px-4' : 'h-13 px-5'} rounded-2xl border-2 flex items-center justify-center gap-2 ${boxBorder}`}
       >
         <span
-          className={`text-3xl font-extrabold tabular-nums tracking-wide ${
+          className={`${compact ? 'text-2xl' : 'text-3xl'} font-extrabold tabular-nums tracking-wide ${
             value ? 'text-[var(--text-main)]' : 'text-[var(--text-muted)]'
           }`}
         >
           {value || '?'}
         </span>
         {unit && (
-          <span className="text-base font-bold text-[var(--text-secondary)]">{unit}</span>
+          <span className="text-sm sm:text-base font-bold text-[var(--text-secondary)]">{unit}</span>
         )}
       </div>
 
-      {/* Lưới phím số lớn thân thiện ngón tay iPad */}
-      <div className="grid grid-cols-3 gap-2">
+      {/* Lưới phím số lớn thân thiện ngón tay iPad (>= 45px) */}
+      <div className={`grid grid-cols-3 ${compact ? 'gap-1.5' : 'gap-2'}`}>
         {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
           <button
             key={n}
             type="button"
             disabled={disabled}
             onClick={() => appendDigit(n)}
-            className="min-h-[52px] rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-soft)] hover:border-[var(--primary)] active:scale-95 text-xl font-extrabold text-[var(--text-main)] tabular-nums shadow-2xs transition disabled:opacity-50"
+            className={`${keyHeight} rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-soft)] hover:border-[var(--primary)] active:scale-95 text-xl font-extrabold text-[var(--text-main)] tabular-nums shadow-2xs transition-transform disabled:opacity-50`}
           >
             {n}
           </button>
@@ -99,7 +102,7 @@ export default function NumPad({
           type="button"
           disabled={disabled || !value}
           onClick={handleClear}
-          className="min-h-[52px] rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-soft)] text-[var(--text-secondary)] active:scale-95 flex items-center justify-center transition disabled:opacity-40"
+          className={`${keyHeight} rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-soft)] text-[var(--text-secondary)] active:scale-95 flex items-center justify-center transition-transform disabled:opacity-40`}
           aria-label="Xóa hết số"
           title="Xóa hết"
         >
@@ -110,7 +113,7 @@ export default function NumPad({
           type="button"
           disabled={disabled}
           onClick={() => appendDigit(0)}
-          className="min-h-[52px] rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-soft)] hover:border-[var(--primary)] active:scale-95 text-xl font-extrabold text-[var(--text-main)] tabular-nums shadow-2xs transition disabled:opacity-50"
+          className={`${keyHeight} rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-soft)] hover:border-[var(--primary)] active:scale-95 text-xl font-extrabold text-[var(--text-main)] tabular-nums shadow-2xs transition-transform disabled:opacity-50`}
         >
           0
         </button>
@@ -119,7 +122,7 @@ export default function NumPad({
           type="button"
           disabled={disabled || !value}
           onClick={handleBackspace}
-          className="min-h-[52px] rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/30 text-[var(--accent-ink)] active:scale-95 flex items-center justify-center transition disabled:opacity-40"
+          className={`${keyHeight} rounded-2xl bg-[var(--accent-soft)] border border-[var(--accent)]/30 text-[var(--accent-ink)] active:scale-95 flex items-center justify-center transition-transform disabled:opacity-40`}
           aria-label="Xóa 1 chữ số"
           title="Xóa 1 số"
         >

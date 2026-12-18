@@ -203,18 +203,32 @@ export default function VisualModelGame({
     if (status === 'correct') return;
     if (current.mode === 'ten-frame') {
       if (!tfInput.trim()) return;
-      if (Number(tfInput) === current.target) {
+      const numOk = Number(tfInput) === current.target;
+      const dotsOk = activeDots === current.target;
+
+      if (numOk && dotsOk) {
         playCorrect();
         setStatus('correct');
         const award = onAnswerEvaluated?.(current, true);
         setEarnedSum((s) => s + (award?.stars || 0));
         setStarNote(award?.note || '');
         setFeedback(current.explanation);
+      } else if (numOk && !dotsOk) {
+        playTryAgain();
+        setStatus('wrong');
+        const actionWord = current.op === '+' ? 'đặt thêm' : 'bớt đi';
+        setFeedback(
+          `Số nhập đúng rồi, nhưng trên khung 10 ô đang có ${activeDots} chấm! ${settings.childName} chạm ${actionWord} chấm cho đủ đúng ${current.target} chấm trên khung rồi bấm Kiểm tra nhé!`
+        );
       } else {
         playTryAgain();
         setStatus('wrong');
         onAnswerEvaluated?.(current, false);
-        setFeedback(`Đếm kỹ lại số chấm đang có trên khung 10 ô rồi nhập lại nhé!`);
+        setFeedback(
+          dotsOk
+            ? `Số chấm trên khung chuẩn (${activeDots} chấm) rồi! Đếm kỹ rồi nhập lại kết quả nhé.`
+            : `Đặt đúng số chấm lên khung 10 ô và kiểm tra lại kết quả nhé!`
+        );
       }
       return;
     }
@@ -260,8 +274,8 @@ export default function VisualModelGame({
       : step1Val.trim().length > 0 && step2Val.trim().length > 0;
 
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-4">
-      <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-soft)] p-5 sm:p-6 space-y-5">
+    <div className="w-full max-w-4xl mx-auto">
+      <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-soft)] p-4 sm:p-5 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div>
             <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[var(--primary-soft)] text-[var(--primary-ink)]">
@@ -276,221 +290,231 @@ export default function VisualModelGame({
             type={settings.mascot}
             mood={status === 'correct' ? 'happy' : status === 'wrong' ? 'thinking' : 'normal'}
             accessory={equippedAccessory}
-            size={52}
+            size={48}
             className="shrink-0"
           />
         </div>
 
-        {/* CHẾ ĐỘ 1: TEN-FRAME TƯƠNG TÁC */}
-        {current.mode === 'ten-frame' ? (
-          <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-paper)] rounded-2xl px-4 py-2.5 border border-[var(--border-soft)]">
-              <span className="text-xl font-extrabold text-[var(--text-main)] tabular-nums">
-                {current.a} {current.op} {current.b} = ?
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => stepDot(-1)}
-                  className="touch-target px-3 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] text-xs font-bold flex items-center gap-1"
-                >
-                  <Minus className="w-3.5 h-3.5 text-[var(--accent)]" /> Bớt 1
-                </button>
-                <span className="px-3 py-1 rounded-full bg-[var(--primary-soft)] text-[var(--primary-ink)] text-xs font-extrabold tabular-nums">
-                  Đang có: {activeDots}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => stepDot(1)}
-                  className="touch-target px-3 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] text-xs font-bold flex items-center gap-1"
-                >
-                  <Plus className="w-3.5 h-3.5 text-[var(--primary)]" /> Thêm 1
-                </button>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap justify-center gap-3">
-              {[0, 1].map((frameIdx) => (
-                <div
-                  key={frameIdx}
-                  className="grid grid-cols-5 gap-1.5 p-2.5 rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--bg-paper)]"
-                >
-                  {Array.from({ length: 10 }).map((_, local) => {
-                    const g = frameIdx * 10 + local;
-                    const st = cells[g];
-                    return (
-                      <button
-                        key={g}
-                        type="button"
-                        onClick={() => toggleCell(g)}
-                        className="w-11 h-11 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] flex items-center justify-center active:scale-90 transition"
-                        aria-label={`Ô ${g + 1}`}
-                      >
-                        {st === 'a' && <span className="w-7 h-7 rounded-full bg-[var(--primary)]" />}
-                        {st === 'b' && <span className="w-7 h-7 rounded-full bg-[var(--accent)]" />}
-                        {st === 'removed' && (
-                          <span className="w-7 h-7 rounded-full border-2 border-dashed border-[var(--accent)] bg-[var(--accent-soft)] opacity-60" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
-
-            <NumPad
-              value={tfInput}
-              disabled={status === 'correct'}
-              status={status}
-              onChange={(v) => {
-                setTfInput(v);
-                if (status === 'wrong') setStatus('idle');
-              }}
-              onSubmit={handleCheck}
-            />
-          </div>
-        ) : (
-          /* CHẾ ĐỘ 2: SƠ ĐỒ ĐOẠN THẲNG 2 BƯỚC TƯƠNG TÁC */
-          <div className="space-y-4">
-            <div className="rounded-2xl bg-[var(--bg-paper)] border border-[var(--border-soft)] p-4 space-y-3">
-              {/* Hàng 1 (đã biết) */}
-              <div className="flex items-center gap-3">
-                <span className="w-20 text-xs font-extrabold text-[var(--text-main)] text-right shrink-0">
-                  {current.row1Label}
-                </span>
-                <div
-                  className="h-11 rounded-xl bg-[var(--primary-soft)] border-2 border-[var(--primary)] flex items-center justify-center font-extrabold text-base text-[var(--primary-ink)] tabular-nums"
-                  style={{ width: `${current.diffOp === '+' ? 58 : 74}%` }}
-                >
-                  {current.row1Val} {current.unit}
-                </div>
-              </div>
-
-              {/* Hàng 2 (Bước 1: Ô chạm điền số!) */}
-              <div className="flex items-center gap-3">
-                <span className="w-20 text-xs font-extrabold text-[var(--text-main)] text-right shrink-0">
-                  {current.row2Label}
-                </span>
-                <button
-                  type="button"
-                  disabled={status === 'correct'}
-                  onClick={() => {
-                    playTap();
-                    setActiveSlot('step1');
-                  }}
-                  style={{ width: `${current.diffOp === '+' ? 76 : 54}%` }}
-                  className={`h-12 rounded-xl border-2 font-extrabold text-base flex items-center justify-center gap-2 transition tabular-nums ${
-                    activeSlot === 'step1' && status !== 'correct'
-                      ? 'bg-[var(--bg-surface)] border-[var(--accent)] ring-2 ring-[var(--accent-soft)] text-[var(--accent-ink)]'
-                      : 'bg-[var(--accent-soft)] border-[var(--accent)]/60 text-[var(--accent-ink)]'
-                  }`}
-                >
-                  <span>Bước 1: {step1Val || '?'}</span>
-                  <span className="text-[11px] px-1.5 py-0.5 rounded-md bg-[var(--bg-surface)] text-[var(--text-secondary)]">
-                    {current.diffOp}
-                    {current.diff}
+        {/* Bố cục 2 cột song song trên iPad ngang (>= 960px) */}
+        <div className="grid grid-cols-1 min-[960px]:grid-cols-[1.15fr_0.85fr] gap-4 min-[960px]:gap-5 items-start">
+          {/* Cột trái: Khung tương tác trực quan + phản hồi */}
+          <div className="space-y-3">
+            {current.mode === 'ten-frame' ? (
+              <div className="space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-paper)] rounded-2xl px-3.5 py-2 border border-[var(--border-soft)]">
+                  <span className="text-lg font-extrabold text-[var(--text-main)] tabular-nums">
+                    {current.a} {current.op} {current.b} = ?
                   </span>
-                </button>
-              </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => stepDot(-1)}
+                      className="touch-target px-2.5 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] text-xs font-bold flex items-center gap-1"
+                    >
+                      <Minus className="w-3.5 h-3.5 text-[var(--accent)]" /> Bớt 1
+                    </button>
+                    <span className="px-2.5 py-1 rounded-full bg-[var(--primary-soft)] text-[var(--primary-ink)] text-xs font-extrabold tabular-nums">
+                      Đang có: {activeDots}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => stepDot(1)}
+                      className="touch-target px-2.5 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] text-xs font-bold flex items-center gap-1"
+                    >
+                      <Plus className="w-3.5 h-3.5 text-[var(--primary)]" /> Thêm 1
+                    </button>
+                  </div>
+                </div>
 
-              {/* Bước 2: Tổng cả hai */}
-              <div className="pt-2 border-t border-dashed border-[var(--border-strong)] flex items-center justify-between gap-3">
-                <span className="text-xs font-extrabold text-[var(--primary-ink)]">
-                  Bước 2 — Tổng CẢ HAI:
-                </span>
+                <div className="flex flex-wrap justify-center gap-2.5">
+                  {[0, 1].map((frameIdx) => (
+                    <div
+                      key={frameIdx}
+                      className="grid grid-cols-5 gap-1 p-2 rounded-2xl border-2 border-[var(--border-strong)] bg-[var(--bg-paper)]"
+                    >
+                      {Array.from({ length: 10 }).map((_, local) => {
+                        const g = frameIdx * 10 + local;
+                        const st = cells[g];
+                        return (
+                          <button
+                            key={g}
+                            type="button"
+                            onClick={() => toggleCell(g)}
+                            className="w-11 h-11 rounded-xl border border-[var(--border-soft)] bg-[var(--bg-surface)] flex items-center justify-center active:scale-90 transition"
+                            aria-label={`Ô ${g + 1}`}
+                          >
+                            {st === 'a' && <span className="w-6.5 h-6.5 rounded-full bg-[var(--primary)]" />}
+                            {st === 'b' && <span className="w-6.5 h-6.5 rounded-full bg-[var(--accent)]" />}
+                            {st === 'removed' && (
+                              <span className="w-6.5 h-6.5 rounded-full border-2 border-dashed border-[var(--accent)] bg-[var(--accent-soft)] opacity-60" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <div className="rounded-2xl bg-[var(--bg-paper)] border border-[var(--border-soft)] p-4 space-y-3">
+                  <div className="flex items-center gap-3">
+                    <span className="w-20 text-xs font-extrabold text-[var(--text-main)] text-right shrink-0">
+                      {current.row1Label}
+                    </span>
+                    <div
+                      className="h-11 rounded-xl bg-[var(--primary-soft)] border-2 border-[var(--primary)] flex items-center justify-center font-extrabold text-base text-[var(--primary-ink)] tabular-nums"
+                      style={{ width: `${current.diffOp === '+' ? 58 : 74}%` }}
+                    >
+                      {current.row1Val} {current.unit}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <span className="w-20 text-xs font-extrabold text-[var(--text-main)] text-right shrink-0">
+                      {current.row2Label}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={status === 'correct'}
+                      onClick={() => {
+                        playTap();
+                        setActiveSlot('step1');
+                      }}
+                      style={{ width: `${current.diffOp === '+' ? 76 : 54}%` }}
+                      className={`h-12 rounded-xl border-2 font-extrabold text-base flex items-center justify-center gap-2 transition tabular-nums ${
+                        activeSlot === 'step1' && status !== 'correct'
+                          ? 'bg-[var(--bg-surface)] border-[var(--accent)] ring-2 ring-[var(--accent-soft)] text-[var(--accent-ink)]'
+                          : 'bg-[var(--accent-soft)] border-[var(--accent)]/60 text-[var(--accent-ink)]'
+                      }`}
+                    >
+                      <span>Bước 1: {step1Val || '?'}</span>
+                      <span className="text-[11px] px-1.5 py-0.5 rounded-md bg-[var(--bg-surface)] text-[var(--text-secondary)]">
+                        {current.diffOp}
+                        {current.diff}
+                      </span>
+                    </button>
+                  </div>
+
+                  <div className="pt-2 border-t border-dashed border-[var(--border-strong)] flex items-center justify-between gap-3">
+                    <span className="text-xs font-extrabold text-[var(--primary-ink)]">
+                      Bước 2 — Tổng CẢ HAI:
+                    </span>
+                    <button
+                      type="button"
+                      disabled={status === 'correct'}
+                      onClick={() => {
+                        playTap();
+                        setActiveSlot('step2');
+                      }}
+                      className={`min-h-[46px] px-5 rounded-xl border-2 font-extrabold text-base tabular-nums transition ${
+                        activeSlot === 'step2' && status !== 'correct'
+                          ? 'bg-[var(--bg-surface)] border-[var(--primary)] ring-2 ring-[var(--primary-soft)] text-[var(--primary-ink)]'
+                          : 'bg-[var(--primary-soft)] border-[var(--primary)]/50 text-[var(--primary-ink)]'
+                      }`}
+                    >
+                      {step2Val || '?'} {current.unit}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="text-center text-xs font-bold text-[var(--text-secondary)]">
+                  Đang nhập cho:{' '}
+                  <strong className="text-[var(--primary-ink)]">
+                    {activeSlot === 'step1' ? `Bước 1 (${current.row2Label})` : 'Bước 2 (Tổng cả hai)'}
+                  </strong>{' '}
+                  — Chạm ô trên sơ đồ để đổi ô
+                </div>
+              </div>
+            )}
+
+            {feedback && (
+              <div
+                className={`rounded-2xl p-3 text-sm border animate-gentle-pop ${
+                  status === 'correct'
+                    ? 'bg-[var(--success-soft)] border-[var(--success)]/40 text-[var(--text-main)]'
+                    : 'bg-[var(--warning-bg)] border-[var(--warning-border)] text-[var(--text-main)]'
+                }`}
+              >
+                {starNote && (
+                  <div className="font-extrabold text-[var(--primary-ink)] mb-0.5">{starNote}</div>
+                )}
+                <p>{feedback}</p>
+              </div>
+            )}
+          </div>
+
+          {/* Cột phải: NumPad gọn + 2 nút hành động */}
+          <div className="space-y-3">
+            {current.mode === 'ten-frame' ? (
+              <NumPad
+                value={tfInput}
+                compact
+                disabled={status === 'correct'}
+                status={status}
+                onChange={(v) => {
+                  setTfInput(v);
+                  if (status === 'wrong') setStatus('idle');
+                }}
+                onSubmit={handleCheck}
+              />
+            ) : (
+              <NumPad
+                value={activeSlot === 'step1' ? step1Val : step2Val}
+                unit={current.unit}
+                compact
+                disabled={status === 'correct'}
+                status={status}
+                onChange={(v) => {
+                  if (activeSlot === 'step1') setStep1Val(v);
+                  else setStep2Val(v);
+                  if (status === 'wrong') setStatus('idle');
+                }}
+                onSubmit={() => {
+                  if (activeSlot === 'step1' && step1Val && !step2Val) {
+                    setActiveSlot('step2');
+                  } else {
+                    handleCheck();
+                  }
+                }}
+              />
+            )}
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  onOpenHint?.();
+                }}
+                className="touch-target rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-paper)] text-sm font-bold text-[var(--text-main)] flex items-center justify-center gap-1.5"
+              >
+                <Lightbulb className="w-4 h-4 text-[var(--accent)]" />
+                Gợi ý
+              </button>
+
+              {status === 'correct' ? (
                 <button
                   type="button"
-                  disabled={status === 'correct'}
-                  onClick={() => {
-                    playTap();
-                    setActiveSlot('step2');
-                  }}
-                  className={`min-h-[46px] px-5 rounded-xl border-2 font-extrabold text-base tabular-nums transition ${
-                    activeSlot === 'step2' && status !== 'correct'
-                      ? 'bg-[var(--bg-surface)] border-[var(--primary)] ring-2 ring-[var(--primary-soft)] text-[var(--primary-ink)]'
-                      : 'bg-[var(--primary-soft)] border-[var(--primary)]/50 text-[var(--primary-ink)]'
-                  }`}
+                  onClick={handleNext}
+                  className="touch-target rounded-2xl bg-[var(--primary)] text-white text-sm font-bold flex items-center justify-center gap-1.5"
                 >
-                  {step2Val || '?'} {current.unit}
+                  <span>{idx + 1 >= VISUAL_ROUNDS.length ? 'Hoàn thành' : 'Tiếp tục'}</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
-              </div>
+              ) : (
+                <button
+                  type="button"
+                  disabled={!canCheck}
+                  onClick={handleCheck}
+                  className="touch-target rounded-2xl bg-[var(--primary)] disabled:opacity-45 text-white text-sm font-bold flex items-center justify-center gap-1.5"
+                >
+                  <Check className="w-4 h-4" />
+                  Kiểm tra
+                </button>
+              )}
             </div>
-
-            <div className="text-center text-xs font-bold text-[var(--text-secondary)]">
-              Đang nhập cho:{' '}
-              <strong className="text-[var(--primary-ink)]">
-                {activeSlot === 'step1' ? `Bước 1 (${current.row2Label})` : 'Bước 2 (Tổng cả hai)'}
-              </strong>{' '}
-              — Chạm vào ô trên sơ đồ để chuyển qua lại
-            </div>
-
-            <NumPad
-              value={activeSlot === 'step1' ? step1Val : step2Val}
-              unit={current.unit}
-              disabled={status === 'correct'}
-              status={status}
-              onChange={(v) => {
-                if (activeSlot === 'step1') setStep1Val(v);
-                else setStep2Val(v);
-                if (status === 'wrong') setStatus('idle');
-              }}
-              onSubmit={() => {
-                if (activeSlot === 'step1' && step1Val && !step2Val) {
-                  setActiveSlot('step2');
-                } else {
-                  handleCheck();
-                }
-              }}
-            />
           </div>
-        )}
-
-        {feedback && (
-          <div
-            className={`rounded-2xl p-3.5 text-sm border animate-gentle-pop ${
-              status === 'correct'
-                ? 'bg-[var(--success-soft)] border-[var(--success)]/40 text-[var(--text-main)]'
-                : 'bg-[var(--warning-soft)] border-[var(--warning)]/40 text-[var(--text-main)]'
-            }`}
-          >
-            {starNote && <div className="font-extrabold text-[var(--primary-ink)] mb-0.5">{starNote}</div>}
-            <p>{feedback}</p>
-          </div>
-        )}
-
-        <div className="grid grid-cols-2 gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              playTap();
-              onOpenHint?.();
-            }}
-            className="touch-target rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-paper)] text-sm font-bold text-[var(--text-main)] flex items-center justify-center gap-1.5"
-          >
-            <Lightbulb className="w-4 h-4 text-[var(--accent)]" />
-            Gợi ý
-          </button>
-
-          {status === 'correct' ? (
-            <button
-              type="button"
-              onClick={handleNext}
-              className="touch-target rounded-2xl bg-[var(--primary)] text-white text-sm font-bold flex items-center justify-center gap-1.5"
-            >
-              <span>{idx + 1 >= VISUAL_ROUNDS.length ? 'Hoàn thành' : 'Tiếp tục'}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              disabled={!canCheck}
-              onClick={handleCheck}
-              className="touch-target rounded-2xl bg-[var(--primary)] disabled:opacity-45 text-white text-sm font-bold flex items-center justify-center gap-1.5"
-            >
-              <Check className="w-4 h-4" />
-              Kiểm tra
-            </button>
-          )}
         </div>
       </div>
     </div>

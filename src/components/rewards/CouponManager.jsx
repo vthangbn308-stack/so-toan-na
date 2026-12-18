@@ -62,7 +62,7 @@ export default function CouponManager({
                   <h4 className="text-base font-extrabold text-[var(--text-main)] leading-snug">
                     {c.title}
                   </h4>
-                  <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--warning-soft)] text-[#8A5A12] text-xs font-extrabold tabular-nums">
+                  <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--warning-bg)] text-[var(--warning-ink)] border border-[var(--warning-border)] text-xs font-extrabold tabular-nums">
                     <Star className="w-3.5 h-3.5 text-[var(--warning)] fill-[var(--warning)]" />
                     {c.cost}
                   </span>
@@ -75,7 +75,7 @@ export default function CouponManager({
                 )}
 
                 {isPending && (
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-xl bg-[var(--warning-soft)] text-[#8A5A12]">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-xl bg-[var(--warning-bg)] text-[var(--warning-ink)] border border-[var(--warning-border)]">
                     <Clock className="w-3.5 h-3.5" />
                     Đang chờ anh/ba mẹ duyệt (chưa trừ sao)
                   </div>

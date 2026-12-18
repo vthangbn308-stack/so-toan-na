@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   ArrowRight,
   Target,
+  Clock,
 } from 'lucide-react';
 import MascotSVG from '../visuals/MascotSVG.jsx';
 import { resolveGoalTarget } from '../../store/appStore.js';
@@ -21,14 +22,15 @@ import { playTap } from '../../engines/soundEngine.js';
 
 /**
  * Trang chủ cực thoáng mắt ("Một màn hình — Một việc chính"):
- * - Lời chào + nhân vật + Streak & Sao
+ * - Lời chào + nhân vật + Streak & Sao (không lặp icon sao)
  * - 1 thanh Hũ Sao Mục Tiêu
- * - Đúng 4 thẻ lớn (lưới 2x2 trên iPad ngang)
+ * - Đúng 4 thẻ lớn (lưới 2x2 trên iPad ngang & dọc)
  * - Góc trên phải chỉ gồm Chế độ Đêm Sepia & Khóa Góc phụ huynh.
  */
 export default function HomeHub({
   settings,
   progress,
+  allQuestions = [],
   currentTrack,
   currentPage,
   onStartStudy,
@@ -40,13 +42,16 @@ export default function HomeHub({
 }) {
   const goal = resolveGoalTarget(progress);
   const goalPct = Math.min(100, Math.round((progress.stars / Math.max(1, goal.cost)) * 100));
-  const errorSummary = getErrorBookSummary(progress.errorBook);
+  const errorSummary = getErrorBookSummary(progress.errorBook, allQuestions);
   const pendingCouponsCount = (progress.coupons || []).filter((c) => c.status === 'pending').length;
   const defaultLvMeta = LEVEL_META[settings.defaultLevel] || LEVEL_META[2];
 
+  const errorBadgeState =
+    errorSummary.dueCount > 0 ? 'due' : errorSummary.totalCount > 0 ? 'waiting' : 'clean';
+
   return (
     <div className="h-[100dvh] w-full flex flex-col bg-[var(--bg-paper)] text-[var(--text-main)] overflow-hidden">
-      {/* Thanh trên cực tối giản: chỉ tên sổ bên trái + 2 nút (Đêm Sepia & Khóa Phụ huynh) bên phải */}
+      {/* Thanh trên cực tối giản */}
       <header className="safe-top safe-x shrink-0">
         <div className="max-w-5xl mx-auto h-14 flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -63,7 +68,7 @@ export default function HomeHub({
                 playTap();
                 onToggleWarmSepia();
               }}
-              className={`touch-target px-3 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition ${
+              className={`touch-target px-3 rounded-xl border text-xs font-bold flex items-center gap-1.5 ${
                 settings.warmSepia
                   ? 'bg-[var(--primary-soft)] border-[var(--primary)] text-[var(--primary-ink)]'
                   : 'bg-[var(--bg-surface)] border-[var(--border-soft)] text-[var(--text-secondary)] hover:border-[var(--primary)]'
@@ -83,7 +88,7 @@ export default function HomeHub({
                 playTap();
                 onOpenParent();
               }}
-              className="touch-target px-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-soft)] text-[var(--text-secondary)] hover:border-[var(--primary)] flex items-center gap-1.5 text-xs font-bold transition"
+              className="touch-target px-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-soft)] text-[var(--text-secondary)] hover:border-[var(--primary)] flex items-center gap-1.5 text-xs font-bold"
               title="Mở Góc phụ huynh (khóa PIN)"
               aria-label="Mở Góc phụ huynh"
             >
@@ -99,7 +104,7 @@ export default function HomeHub({
 
       {/* Thân trang chủ thoáng rộng (>= 30% khoảng trắng) */}
       <main className="flex-1 soft-scroll safe-x safe-bottom py-4 sm:py-6 flex flex-col justify-center">
-        <div className="w-full max-w-4xl mx-auto space-y-6">
+        <div className="w-full max-w-4xl mx-auto space-y-5 sm:space-y-6">
           {/* Lời chào + Nhân vật + Streak & Sao */}
           <section className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 px-1">
             <div className="flex items-center gap-4">
@@ -134,10 +139,11 @@ export default function HomeHub({
                   playTap();
                   onOpenRewards();
                 }}
-                className="touch-target px-4 rounded-2xl bg-[var(--warning-soft)] text-[#8A5A12] dark:text-[var(--warning)] flex items-center gap-1.5 font-extrabold text-sm tabular-nums"
+                className="touch-target px-4 rounded-2xl bg-[var(--warning-bg)] text-[var(--warning-ink)] border border-[var(--warning-border)] flex items-center gap-1.5 font-extrabold text-sm tabular-nums"
+                aria-label={`Đang có ${progress.stars} sao`}
               >
                 <Star className="w-4 h-4 text-[var(--warning)] fill-[var(--warning)]" />
-                <span>{progress.stars} ⭐</span>
+                <span>{progress.stars}</span>
               </button>
             </div>
           </section>
@@ -149,7 +155,7 @@ export default function HomeHub({
               playTap();
               onOpenRewards();
             }}
-            className="w-full rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-soft)] hover:border-[var(--primary)] p-4 sm:px-5 flex flex-col gap-2.5 text-left transition active:scale-[0.99]"
+            className="w-full rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-soft)] hover:border-[var(--primary)] p-4 sm:px-5 flex flex-col gap-2.5 text-left transition-transform active:scale-[0.99]"
             style={{ boxShadow: 'var(--card-shadow)' }}
           >
             <div className="flex items-center justify-between gap-2">
@@ -161,8 +167,11 @@ export default function HomeHub({
                   Hũ Sao Mục Tiêu: <span className="text-[var(--primary-ink)]">{goal.title}</span>
                 </span>
               </div>
-              <span className="text-xs sm:text-sm font-extrabold text-[var(--accent-ink)] shrink-0 tabular-nums">
-                {progress.stars} / {goal.cost} ⭐
+              <span className="text-xs sm:text-sm font-extrabold text-[var(--warning-ink)] shrink-0 tabular-nums inline-flex items-center gap-1">
+                <span>
+                  {progress.stars} / {goal.cost}
+                </span>
+                <Star className="w-3.5 h-3.5 text-[var(--warning)] fill-[var(--warning)]" />
               </span>
             </div>
             <div className="h-2.5 w-full rounded-full bg-[var(--bg-subtle)] overflow-hidden">
@@ -173,7 +182,7 @@ export default function HomeHub({
             </div>
           </button>
 
-          {/* ĐÚNG 4 THẺ LỚN, RỘNG, RÕ RÀNG (Lưới 2x2 trên iPad ngang) */}
+          {/* ĐÚNG 4 THẺ LỚN, RỘNG, RÕ RÀNG (Lưới 2x2 trên iPad ngang & dọc) */}
           <section className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {/* Thẻ 1: Học tiếp bài mới */}
             <button
@@ -182,11 +191,11 @@ export default function HomeHub({
                 playTap();
                 onStartStudy();
               }}
-              className="rounded-3xl bg-[var(--bg-surface)] border-2 border-[var(--primary)]/35 hover:border-[var(--primary)] p-6 text-left flex flex-col justify-between gap-5 min-h-[156px] transition active:scale-[0.98]"
+              className="rounded-3xl bg-[var(--bg-surface)] border-2 border-[var(--primary)]/35 hover:border-[var(--primary)] p-5 sm:p-6 text-left flex flex-col justify-between gap-4 min-h-[156px] transition-transform active:scale-[0.98]"
               style={{ boxShadow: 'var(--card-shadow)' }}
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0">
                   <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--primary-soft)] text-[var(--primary-ink)]">
                     Đang học dở
                   </span>
@@ -208,41 +217,50 @@ export default function HomeHub({
               </div>
             </button>
 
-            {/* Thẻ 2: Ôn nhanh 3 phút (Sổ lỗi sai) */}
+            {/* Thẻ 2: Ôn nhanh 3 phút (Sổ lỗi sai — tách rõ dueCount và totalCount) */}
             <button
               type="button"
               onClick={() => {
                 playTap();
                 onStartQuickReview();
               }}
-              className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-soft)] hover:border-[var(--accent)] p-6 text-left flex flex-col justify-between gap-5 min-h-[156px] transition active:scale-[0.98]"
+              className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-soft)] hover:border-[var(--accent)] p-5 sm:p-6 text-left flex flex-col justify-between gap-4 min-h-[156px] transition-transform active:scale-[0.98]"
               style={{ boxShadow: 'var(--card-shadow)' }}
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0">
                   <span
                     className={`inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                      errorSummary.total === 0
+                      errorBadgeState === 'clean'
                         ? 'bg-[var(--success-soft)] text-[var(--success)]'
-                        : 'bg-[var(--accent-soft)] text-[var(--accent-ink)]'
+                        : errorBadgeState === 'waiting'
+                          ? 'bg-[var(--primary-soft)] text-[var(--primary-ink)]'
+                          : 'bg-[var(--accent-soft)] text-[var(--accent-ink)]'
                     }`}
                   >
-                    {errorSummary.total === 0 ? (
+                    {errorBadgeState === 'clean' ? (
                       <>
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        Sổ lỗi sạch bong!
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>Sổ lỗi sạch bong!</span>
+                      </>
+                    ) : errorBadgeState === 'waiting' ? (
+                      <>
+                        <Clock className="w-3.5 h-3.5 shrink-0" />
+                        <span>Chưa đến lịch · {errorSummary.totalCount} câu chờ</span>
                       </>
                     ) : (
-                      `${errorSummary.total} câu đang chờ · +3 ⭐/câu`
+                      <span>{errorSummary.dueCount} câu đến hạn · +3 sao/câu</span>
                     )}
                   </span>
                   <h2 className="text-xl font-extrabold text-[var(--text-main)]">
                     Ôn nhanh 3 phút
                   </h2>
                   <p className="text-sm text-[var(--text-secondary)] leading-snug">
-                    {errorSummary.total === 0
-                      ? 'Tuyệt vời! Chưa có câu nào trong Sổ lỗi sai. Khi gặp câu khó, máy sẽ tự lưu vào đây.'
-                      : `Sửa gọn tối đa 5 câu hay nhầm để nhớ sâu và nhận thưởng đậm +3 sao mỗi câu.`}
+                    {errorBadgeState === 'clean'
+                      ? 'Chưa có câu nào trong Sổ lỗi sai. Khi gặp câu khó, máy sẽ tự lưu vào đây.'
+                      : errorBadgeState === 'waiting'
+                        ? `Chưa đến lịch ôn · ${errorSummary.totalCount} câu chờ ngày ôn tiếp theo chu kỳ 1 → 3 → 7 ngày.`
+                        : `Sửa gọn tối đa 5 câu đến hạn hôm nay để nhớ sâu và nhận thưởng +3 sao mỗi câu.`}
                   </p>
                 </div>
                 <span className="w-12 h-12 rounded-2xl bg-[var(--accent-soft)] text-[var(--accent)] flex items-center justify-center shrink-0">
@@ -250,39 +268,41 @@ export default function HomeHub({
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-sm font-extrabold text-[var(--accent-ink)]">
-                <span>{errorSummary.total === 0 ? 'Xem Sổ lỗi sai' : 'Bắt đầu ôn ngay'}</span>
+                <span>
+                  {errorBadgeState === 'due' ? 'Bắt đầu ôn ngay' : 'Xem lịch Sổ lỗi sai'}
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </div>
             </button>
 
-            {/* Thẻ 3: Thử thách nâng cao (Bậc 3 & 4) */}
+            {/* Thẻ 3: Thử thách & Thi thử (giữ nguyên lưới 2x2 gọn mắt, nâng cấp cho Pha 3) */}
             <button
               type="button"
               onClick={() => {
                 playTap();
                 onStartAdvanced();
               }}
-              className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-soft)] hover:border-[var(--warning)] p-6 text-left flex flex-col justify-between gap-5 min-h-[156px] transition active:scale-[0.98]"
+              className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-soft)] hover:border-[var(--warning)] p-5 sm:p-6 text-left flex flex-col justify-between gap-4 min-h-[156px] transition-transform active:scale-[0.98]"
               style={{ boxShadow: 'var(--card-shadow)' }}
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1.5">
-                  <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--warning-soft)] text-[#8A5A12]">
-                    Bậc 3 &amp; Bậc 4 Thám tử · +3 đến +5 ⭐
+                <div className="space-y-1.5 min-w-0">
+                  <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--warning-bg)] text-[var(--warning-ink)] border border-[var(--warning-border)]">
+                    Bậc 3–4 · Đề thi 4 kỳ
                   </span>
                   <h2 className="text-xl font-extrabold text-[var(--text-main)]">
-                    Thử thách nâng cao
+                    Thử thách &amp; Thi thử
                   </h2>
                   <p className="text-sm text-[var(--text-secondary)] leading-snug">
-                    Toán lời văn 2 bước, tính nhanh tròn trăm, quy luật dãy số, cân thăng bằng &amp; đếm hình.
+                    Phòng Thám tử tư duy nâng cao và Phòng Thi Thử giữa/cuối học kỳ 1 &amp; 2 chuẩn 10 điểm.
                   </p>
                 </div>
-                <span className="w-12 h-12 rounded-2xl bg-[var(--warning-soft)] text-[var(--warning)] flex items-center justify-center shrink-0">
+                <span className="w-12 h-12 rounded-2xl bg-[var(--warning-bg)] text-[var(--warning)] flex items-center justify-center shrink-0">
                   <Compass className="w-6 h-6" />
                 </span>
               </div>
               <div className="flex items-center gap-1.5 text-sm font-extrabold text-[var(--primary-ink)]">
-                <span>Vào phòng Thám tử</span>
+                <span>Vào phòng Thử thách</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
             </button>
@@ -294,13 +314,13 @@ export default function HomeHub({
                 playTap();
                 onOpenRewards();
               }}
-              className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-soft)] hover:border-[var(--primary)] p-6 text-left flex flex-col justify-between gap-5 min-h-[156px] transition active:scale-[0.98]"
+              className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-soft)] hover:border-[var(--primary)] p-5 sm:p-6 text-left flex flex-col justify-between gap-4 min-h-[156px] transition-transform active:scale-[0.98]"
               style={{ boxShadow: 'var(--card-shadow)' }}
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0">
                   <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--primary-soft)] text-[var(--primary-ink)]">
-                    Phòng đọc · Phiếu quà · Hộ chiếu Tem
+                    Phòng đọc · Phiếu quà · Tem
                   </span>
                   <h2 className="text-xl font-extrabold text-[var(--text-main)]">
                     Cửa hàng &amp; Quà

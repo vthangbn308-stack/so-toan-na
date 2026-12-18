@@ -1,0 +1,2057 @@
+{
+  "subject": "math",
+  "version": 1,
+  "exams": [
+    {
+      "id": "gk1-de-1",
+      "term": "gk1",
+      "title": "Đề Tuyển Chọn số 1 — Chuẩn nâng cao",
+      "subtitle": "Giữa HK1 · Cộng/trừ qua 10, thước lệch, dm–cm, lời văn 2 bước không nhớ & đếm tam giác",
+      "isCurated": true,
+      "durationMinutes": 40,
+      "totalPoints": 10,
+      "questions": [
+        {
+          "id": "ex-gk1-1-q1",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Cộng qua 10",
+          "level": 1,
+          "termTag": "gk1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 1,
+          "kind": "mcq",
+          "prompt": "Tổng của hai số hạng 8 và 7 là bao nhiêu?",
+          "options": ["14", "15", "16", "17"],
+          "answer": "15",
+          "mathCheck": { "a": 8, "b": 7, "op": "+", "expected": 15 },
+          "hints": [
+            "Tách 7 thành 2 và 5 để làm tròn 10 với 8.",
+            "8 + 2 = 10, cộng thêm phần còn lại là 5.",
+            "Tính nhẩm 10 + 5 để chọn đáp án nhé!"
+          ],
+          "explanation": "8 + 7 = (8 + 2) + 5 = 10 + 5 = 15."
+        },
+        {
+          "id": "ex-gk1-1-q2",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Đo thước kẻ lệch vạch 0",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 2,
+          "kind": "mcq",
+          "prompt": "Quan sát chiếc bút chì đặt từ vạch 3 cm đến vạch 11 cm trên thước kẻ. Bút chì dài bao nhiêu xăng-ti-mét?",
+          "options": ["11 cm", "9 cm", "8 cm", "7 cm"],
+          "answer": "8 cm",
+          "mathCheck": { "a": 11, "b": 3, "op": "-", "expected": 8 },
+          "visual": {
+            "type": "ruler",
+            "startCm": 3,
+            "endCm": 11,
+            "maxCm": 15,
+            "objectLabel": "Bút chì màu",
+            "objectKind": "pencil"
+          },
+          "hints": [
+            "Đầu trái của bút chì không đặt ở vạch 0 mà đặt ở vạch 3 cm.",
+            "Muốn biết chiều dài thật phải lấy vạch cuối trừ vạch đầu.",
+            "Tính 11 - 3 để chọn đáp án đúng nhé!"
+          ],
+          "explanation": "Chiều dài bút chì là: 11 - 3 = 8 (cm)."
+        },
+        {
+          "id": "ex-gk1-1-q3",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Số tròn chục & số liền trước",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 3,
+          "kind": "mcq",
+          "prompt": "Số liền trước của số tròn chục nhỏ nhất lớn hơn 56 là số nào?",
+          "options": ["55", "57", "59", "61"],
+          "answer": "59",
+          "mathCheck": { "a": 60, "b": 1, "op": "-", "expected": 59 },
+          "hints": [
+            "Tìm số tròn chục nhỏ nhất mà lớn hơn 56 trước: đó là số 60.",
+            "Số liền trước của một số thì kém số đó 1 đơn vị.",
+            "Lấy 60 bớt đi 1 để chọn kết quả nhé!"
+          ],
+          "explanation": "Số tròn chục nhỏ nhất lớn hơn 56 là 60. Số liền trước của 60 là 60 - 1 = 59."
+        },
+        {
+          "id": "ex-gk1-1-q4",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Trừ qua 10",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 4,
+          "kind": "mcq",
+          "prompt": "Phép trừ nào dưới đây có kết quả bằng 9?",
+          "options": ["15 - 8", "14 - 6", "16 - 7", "17 - 9"],
+          "answer": "16 - 7",
+          "hints": [
+            "Nhẩm từng phép trừ một bằng cách lùi về 10.",
+            "15 - 8 = 7; 14 - 6 = 8; 17 - 9 = 8.",
+            "Kiểm tra nốt phép tính 16 - 7 xem có bằng 9 không nhé!"
+          ],
+          "explanation": "16 - 7 = (16 - 6) - 1 = 10 - 1 = 9."
+        },
+        {
+          "id": "ex-gk1-1-q5",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Đặt tính cộng (không nhớ)",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 5,
+          "kind": "column-math",
+          "prompt": "Đặt tính rồi tính theo từng hàng: 34 + 52 = ?",
+          "answer": "86",
+          "mathCheck": { "a": 34, "b": 52, "op": "+", "expected": 86 },
+          "columnProblem": { "a": 34, "b": 52, "op": "+", "carry": false, "answer": 86 },
+          "hints": [
+            "Cộng hàng đơn vị trước: 4 + 2.",
+            "Cộng tiếp hàng chục: 3 + 5.",
+            "Ghép chữ số hàng chục và hàng đơn vị lại."
+          ],
+          "explanation": "4 + 2 = 6; 3 + 5 = 8. Vậy 34 + 52 = 86."
+        },
+        {
+          "id": "ex-gk1-1-q6",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Đổi đơn vị dm, cm",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 6,
+          "kind": "numpad",
+          "prompt": "Đổi đơn vị đo độ dài: 4 dm 6 cm = ? cm",
+          "answer": "46",
+          "unit": "cm",
+          "mathCheck": { "a": 40, "b": 6, "op": "+", "expected": 46 },
+          "hints": [
+            "Ghi nhớ: 1 dm = 10 cm, nên 4 dm = 40 cm.",
+            "Cộng thêm phần lẻ 6 cm.",
+            "Tính 40 + 6 để ra số xăng-ti-mét!"
+          ],
+          "explanation": "4 dm 6 cm = 40 cm + 6 cm = 46 cm."
+        },
+        {
+          "id": "ex-gk1-1-q7",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tìm số bí ẩn phạm vi 20",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 7,
+          "kind": "numpad",
+          "prompt": "Tìm số thích hợp điền vào dấu hỏi chấm: 7 + ? = 15",
+          "answer": "8",
+          "mathCheck": { "a": 15, "b": 7, "op": "-", "expected": 8 },
+          "visual": {
+            "type": "ten-frame",
+            "a": 7,
+            "b": 8,
+            "op": "+",
+            "mode": "missing",
+            "hideSecondGroup": true,
+            "targetTotal": 15
+          },
+          "hints": [
+            "Đã có 7 chấm, cần thêm mấy chấm nữa để đủ 15 chấm?",
+            "Lấy tổng trừ đi số hạng đã biết: 15 - 7.",
+            "Lùi từ 15 về 10 rồi trừ tiếp 2 nữa nhé!"
+          ],
+          "explanation": "? = 15 - 7 = 8 (thử lại: 7 + 8 = 15)."
+        },
+        {
+          "id": "ex-gk1-1-q8",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Lời văn 2 bước",
+          "level": 3,
+          "termTag": "gk1",
+          "part": 2,
+          "points": 2.0,
+          "examNumber": 8,
+          "kind": "two-step",
+          "prompt": "Ngăn trên có 23 quyển truyện. Ngăn dưới có nhiều hơn ngăn trên 12 quyển truyện. Hỏi cả hai ngăn có tất cả bao nhiêu quyển truyện?",
+          "answer": "58",
+          "unit": "quyển",
+          "visual": {
+            "type": "bar-model",
+            "mode": "compare-total",
+            "row1": { "label": "Ngăn trên", "value": 23 },
+            "row2": { "label": "Ngăn dưới", "value": 35, "diffText": "+12" },
+            "totalQuestion": "Cả hai = ? quyển"
+          },
+          "steps": [
+            {
+              "label": "Bước 1 — Số quyển truyện ở ngăn dưới là",
+              "answer": "35",
+              "unit": "quyển",
+              "points": 1.0,
+              "mathCheck": { "a": 23, "b": 12, "op": "+", "expected": 35 }
+            },
+            {
+              "label": "Bước 2 — Cả hai ngăn có tất cả",
+              "answer": "58",
+              "unit": "quyển",
+              "points": 1.0,
+              "mathCheck": { "a": 23, "b": 35, "op": "+", "expected": 58 }
+            }
+          ],
+          "hints": [
+            "Bước 1 tìm số truyện ngăn dưới: 23 + 12.",
+            "Bước 2 cộng số truyện ngăn trên với ngăn dưới.",
+            "Kiểm tra lại phép cộng ở cả 2 bước!"
+          ],
+          "explanation": "Bước 1: Ngăn dưới có 23 + 12 = 35 (quyển). Bước 2: Cả hai ngăn có 23 + 35 = 58 (quyển)."
+        },
+        {
+          "id": "ex-gk1-1-q9",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Đếm hình tam giác ghép",
+          "level": 4,
+          "termTag": "gk1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 9,
+          "kind": "numpad",
+          "prompt": "Quan sát kỹ hình vẽ (kể cả các hình tam giác ghép đôi, ghép ba, ghép bốn). Hỏi có tất cả bao nhiêu hình tam giác?",
+          "answer": "10",
+          "unit": "hình",
+          "visual": { "type": "triangle-count", "parts": 4, "showNumbers": true },
+          "hints": [
+            "Có 4 tam giác đơn (1 phần) và 3 tam giác ghép đôi.",
+            "Có thêm 2 tam giác ghép 3 phần và 1 tam giác lớn nhất.",
+            "Cộng 4 + 3 + 2 + 1 để chốt tổng số tam giác!"
+          ],
+          "explanation": "Tổng số hình tam giác là: 4 + 3 + 2 + 1 = 10 (hình)."
+        },
+        {
+          "id": "ex-gk1-1-q10",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Xếp hàng",
+          "level": 4,
+          "termTag": "gk1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 10,
+          "kind": "numpad",
+          "prompt": "Trong hàng xếp vào thư viện, đứng trước bạn Vy có 5 bạn và đứng sau bạn Vy có 8 bạn. Hỏi cả hàng đó có tất cả bao nhiêu bạn?",
+          "answer": "14",
+          "unit": "bạn",
+          "hints": [
+            "Đừng chỉ cộng 5 + 8 nhé — nhớ còn bạn Vy đứng ở giữa nữa!",
+            "Phải cộng thêm 1 cho chính bạn Vy.",
+            "Tính tổng 5 + 1 + 8 để tìm số bạn cả hàng!"
+          ],
+          "explanation": "Cả hàng có: 5 + 1 (Vy) + 8 = 14 (bạn)."
+        }
+      ]
+    },
+    {
+      "id": "gk1-de-2",
+      "term": "gk1",
+      "title": "Đề Tuyển Chọn số 2 — Luyện bẫy hay gặp",
+      "subtitle": "Giữa HK1 · Bẫy đổi đơn vị, thước kẻ lệch 0, xếp hàng 2 chiều & lập số",
+      "isCurated": true,
+      "durationMinutes": 40,
+      "totalPoints": 10,
+      "questions": [
+        {
+          "id": "ex-gk1-2-q1",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Hiệu số lớn nhất có 2 chữ số",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 1,
+          "kind": "mcq",
+          "prompt": "Hiệu của số lớn nhất có hai chữ số và số 34 là bao nhiêu?",
+          "options": ["55", "64", "65", "75"],
+          "answer": "65",
+          "mathCheck": { "a": 99, "b": 34, "op": "-", "expected": 65 },
+          "hints": [
+            "Số lớn nhất có hai chữ số là 99.",
+            "Tính hiệu bằng phép trừ: 99 - 34.",
+            "Trừ từng hàng đơn vị (9 - 4) và hàng chục (9 - 3)!"
+          ],
+          "explanation": "Số lớn nhất có hai chữ số là 99. Hiệu là: 99 - 34 = 65."
+        },
+        {
+          "id": "ex-gk1-2-q2",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "So sánh tổng qua 10",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 2,
+          "kind": "mcq",
+          "prompt": "Phép cộng nào dưới đây có tổng LỚN NHẤT?",
+          "options": ["8 + 7", "9 + 7", "7 + 7", "6 + 9"],
+          "answer": "9 + 7",
+          "hints": [
+            "Nhẩm từng tổng qua 10 một nhé.",
+            "8 + 7 = 15; 7 + 7 = 14; 6 + 9 = 15.",
+            "So sánh với kết quả của 9 + 7 để chọn tổng lớn nhất!"
+          ],
+          "explanation": "8 + 7 = 15; 9 + 7 = 16; 7 + 7 = 14; 6 + 9 = 15. Tổng lớn nhất là 9 + 7 = 16."
+        },
+        {
+          "id": "ex-gk1-2-q3",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Đo thước kẻ lệch vạch 0",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 3,
+          "kind": "mcq",
+          "prompt": "Đoạn ruy-băng đặt từ vạch 4 cm đến vạch 13 cm trên thước kẻ. Độ dài thật của đoạn ruy-băng là:",
+          "options": ["13 cm", "10 cm", "9 cm", "8 cm"],
+          "answer": "9 cm",
+          "mathCheck": { "a": 13, "b": 4, "op": "-", "expected": 9 },
+          "visual": {
+            "type": "ruler",
+            "startCm": 4,
+            "endCm": 13,
+            "maxCm": 16,
+            "objectLabel": "Đoạn ruy-băng",
+            "objectKind": "ribbon"
+          },
+          "hints": [
+            "Đầu trái ở vạch 4 cm chứ không phải vạch 0!",
+            "Lấy vạch cuối trừ vạch đầu: 13 - 4.",
+            "Tính nhẩm 13 - 4 để chọn đáp án!"
+          ],
+          "explanation": "Độ dài đoạn ruy-băng là: 13 - 4 = 9 (cm)."
+        },
+        {
+          "id": "ex-gk1-2-q4",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Tính độ dài khác đơn vị",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 4,
+          "kind": "mcq",
+          "prompt": "Tính theo đơn vị xăng-ti-mét: 50 cm + 3 dm = ?",
+          "options": ["53 cm", "80 cm", "8 cm", "35 cm"],
+          "answer": "80 cm",
+          "mathCheck": { "a": 50, "b": 30, "op": "+", "expected": 80 },
+          "hints": [
+            "Hai số đang khác đơn vị (cm và dm), không được cộng vội 50 + 3!",
+            "Đổi 3 dm = 30 cm trước.",
+            "Cộng 50 cm với 30 cm để chọn đáp án!"
+          ],
+          "explanation": "3 dm = 30 cm. Vậy 50 cm + 30 cm = 80 cm."
+        },
+        {
+          "id": "ex-gk1-2-q5",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Đặt tính trừ (không nhớ)",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 5,
+          "kind": "column-math",
+          "prompt": "Đặt tính rồi tính theo từng hàng: 87 - 35 = ?",
+          "answer": "52",
+          "mathCheck": { "a": 87, "b": 35, "op": "-", "expected": 52 },
+          "columnProblem": { "a": 87, "b": 35, "op": "-", "carry": false, "answer": 52 },
+          "hints": [
+            "Trừ hàng đơn vị trước: 7 - 5.",
+            "Trừ hàng chục: 8 - 3.",
+            "Ghép chữ số hàng chục và hàng đơn vị lại."
+          ],
+          "explanation": "7 - 5 = 2; 8 - 3 = 5. Vậy 87 - 35 = 52."
+        },
+        {
+          "id": "ex-gk1-2-q6",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Bài toán đo độ dài dm, cm",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 6,
+          "kind": "numpad",
+          "prompt": "Một sợi dây dài 7 dm, bạn Lan cắt bớt đi 20 cm. Hỏi sợi dây còn lại dài bao nhiêu xăng-ti-mét?",
+          "answer": "50",
+          "unit": "cm",
+          "mathCheck": { "a": 70, "b": 20, "op": "-", "expected": 50 },
+          "hints": [
+            "Đổi 7 dm sang đơn vị cm trước: 7 dm = 70 cm.",
+            "Cắt bớt 20 cm thì làm phép trừ.",
+            "Tính 70 - 20 để tìm chiều dài còn lại!"
+          ],
+          "explanation": "7 dm = 70 cm. Sợi dây còn lại: 70 - 20 = 50 (cm)."
+        },
+        {
+          "id": "ex-gk1-2-q7",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tìm số bị trừ phạm vi 20",
+          "level": 2,
+          "termTag": "gk1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 7,
+          "kind": "numpad",
+          "prompt": "Tìm số thích hợp điền vào dấu hỏi chấm: ? - 6 = 9",
+          "answer": "15",
+          "mathCheck": { "a": 9, "b": 6, "op": "+", "expected": 15 },
+          "hints": [
+            "Số đứng đầu phép trừ là số lớn nhất.",
+            "Muốn tìm số bị trừ, lấy hiệu cộng với số trừ.",
+            "Tính nhẩm 9 + 6 nhé!"
+          ],
+          "explanation": "? = 9 + 6 = 15."
+        },
+        {
+          "id": "ex-gk1-2-q8",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Lời văn 2 bước",
+          "level": 3,
+          "termTag": "gk1",
+          "part": 2,
+          "points": 2.0,
+          "examNumber": 8,
+          "kind": "two-step",
+          "prompt": "Giỏ đỏ có 36 quả cam. Giỏ xanh có ít hơn giỏ đỏ 14 quả cam. Hỏi cả hai giỏ có tất cả bao nhiêu quả cam?",
+          "answer": "58",
+          "unit": "quả",
+          "visual": {
+            "type": "bar-model",
+            "mode": "compare-total",
+            "row1": { "label": "Giỏ đỏ", "value": 36 },
+            "row2": { "label": "Giỏ xanh", "value": 22, "diffText": "-14" },
+            "totalQuestion": "Cả hai = ? quả"
+          },
+          "steps": [
+            {
+              "label": "Bước 1 — Số quả cam ở giỏ xanh là",
+              "answer": "22",
+              "unit": "quả",
+              "points": 1.0,
+              "mathCheck": { "a": 36, "b": 14, "op": "-", "expected": 22 }
+            },
+            {
+              "label": "Bước 2 — Cả hai giỏ có tất cả",
+              "answer": "58",
+              "unit": "quả",
+              "points": 1.0,
+              "mathCheck": { "a": 36, "b": 22, "op": "+", "expected": 58 }
+            }
+          ],
+          "hints": [
+            "Bước 1 tìm số cam giỏ xanh (ít hơn nên dùng phép trừ 36 - 14).",
+            "Bước 2 cộng số cam giỏ đỏ với giỏ xanh.",
+            "Kiểm tra lại cả hai phép tính nhé!"
+          ],
+          "explanation": "Bước 1: Giỏ xanh có 36 - 14 = 22 (quả). Bước 2: Cả hai giỏ có 36 + 22 = 58 (quả)."
+        },
+        {
+          "id": "ex-gk1-2-q9",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Xếp hàng hai chiều",
+          "level": 4,
+          "termTag": "gk1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 9,
+          "kind": "numpad",
+          "prompt": "Trong hàng thể dục, tính từ đầu hàng Khoa đứng thứ 6; còn tính từ cuối hàng lên Khoa đứng thứ 9. Hỏi cả hàng có bao nhiêu bạn?",
+          "answer": "14",
+          "unit": "bạn",
+          "mathCheck": { "a": 15, "b": 1, "op": "-", "expected": 14 },
+          "hints": [
+            "Cẩn thận nhé: bạn Khoa đã được đếm từ đầu hàng 1 lần, lại đếm từ cuối hàng thêm 1 lần nữa!",
+            "Vì Khoa bị đếm trùng 2 lần nên cộng 6 + 9 xong phải bớt đi 1.",
+            "Tính 6 + 9 - 1 để ra số bạn thật trong hàng!"
+          ],
+          "explanation": "Cả hàng có: 6 + 9 - 1 = 14 (bạn)."
+        },
+        {
+          "id": "ex-gk1-2-q10",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Thám tử: Lập số & tính hiệu",
+          "level": 4,
+          "termTag": "gk1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 10,
+          "kind": "numpad",
+          "prompt": "Từ ba chữ số 2, 5, 7, hãy lập số LỚN NHẤT có 2 chữ số khác nhau và số BÉ NHẤT có 2 chữ số khác nhau. Hiệu của hai số đó là bao nhiêu?",
+          "answer": "50",
+          "mathCheck": { "a": 75, "b": 25, "op": "-", "expected": 50 },
+          "hints": [
+            "Số lớn nhất có 2 chữ số khác nhau lập từ 2, 5, 7 là 75.",
+            "Số bé nhất có 2 chữ số khác nhau là 25.",
+            "Tính hiệu 75 - 25 để chốt đáp án nhé!"
+          ],
+          "explanation": "Số lớn nhất là 75, số bé nhất là 25. Hiệu là: 75 - 25 = 50."
+        }
+      ]
+    },
+    {
+      "id": "ck1-de-1",
+      "term": "ck1",
+      "title": "Đề Tuyển Chọn số 1 — Chuẩn nâng cao",
+      "subtitle": "Cuối HK1 · Cộng/trừ có nhớ 100, đồng hồ, đường gấp khúc, cân đối trọng & chữ số bị che",
+      "isCurated": true,
+      "durationMinutes": 40,
+      "totalPoints": 10,
+      "questions": [
+        {
+          "id": "ex-ck1-1-q1",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Cộng có nhớ phạm vi 100",
+          "level": 2,
+          "termTag": "ck1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 1,
+          "kind": "mcq",
+          "prompt": "Kết quả của phép cộng 47 + 38 là bao nhiêu?",
+          "options": ["75", "84", "85", "95"],
+          "answer": "85",
+          "mathCheck": { "a": 47, "b": 38, "op": "+", "expected": 85 },
+          "hints": [
+            "Hàng đơn vị: 7 + 8 = 15, viết 5 nhớ 1.",
+            "Hàng chục: 4 + 3 rồi nhớ cộng thêm 1 nhớ!",
+            "Ghép hàng chục và hàng đơn vị để chọn đáp án!"
+          ],
+          "explanation": "7 + 8 = 15 viết 5 nhớ 1; 4 + 3 + 1 = 8 → 47 + 38 = 85."
+        },
+        {
+          "id": "ex-ck1-1-q2",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Xem đồng hồ",
+          "level": 2,
+          "termTag": "ck1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 2,
+          "kind": "mcq",
+          "prompt": "Quan sát mặt đồng hồ bên dưới. Đồng hồ đang chỉ mấy giờ?",
+          "options": ["4 giờ đúng", "4 giờ 30 phút", "5 giờ 30 phút", "6 giờ 20 phút"],
+          "answer": "4 giờ 30 phút",
+          "visual": { "type": "clock", "hour": 4, "minute": 30 },
+          "hints": [
+            "Kim dài chỉ thẳng xuống số 6 là 30 phút (giờ rưỡi).",
+            "Kim ngắn nằm giữa số 4 và số 5 nghĩa là đã qua 4 giờ nhưng chưa tới 5 giờ.",
+            "Ghép giờ và phút để chọn đáp án đúng!"
+          ],
+          "explanation": "Kim ngắn qua số 4, kim dài chỉ số 6 → 4 giờ 30 phút."
+        },
+        {
+          "id": "ex-ck1-1-q3",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Độ dài đường gấp khúc",
+          "level": 3,
+          "termTag": "ck1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 3,
+          "kind": "mcq",
+          "prompt": "Đường gấp khúc MNPQ có MN = 16 cm, NP = 28 cm và PQ = 24 cm. Độ dài đường gấp khúc MNPQ là:",
+          "options": ["58 cm", "64 cm", "68 cm", "78 cm"],
+          "answer": "68 cm",
+          "visual": {
+            "type": "polyline",
+            "points": ["M", "N", "P", "Q"],
+            "lengths": [16, 28, 24],
+            "unit": "cm"
+          },
+          "hints": [
+            "Độ dài đường gấp khúc là tổng 3 đoạn: 16 + 28 + 24.",
+            "Ghép cặp tròn chục (16 + 24) = 40 trước.",
+            "Cộng 40 với 28 để chọn đáp án!"
+          ],
+          "explanation": "(16 + 24) + 28 = 40 + 28 = 68 (cm)."
+        },
+        {
+          "id": "ex-ck1-1-q4",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Xem lịch cùng tháng",
+          "level": 2,
+          "termTag": "ck1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 4,
+          "kind": "mcq",
+          "prompt": "Tháng này, Thứ Tư tuần này là ngày 14. Hỏi Thứ Tư tuần sau là ngày mấy?",
+          "options": ["Ngày 20", "Ngày 21", "Ngày 22", "Ngày 24"],
+          "answer": "Ngày 21",
+          "mathCheck": { "a": 14, "b": 7, "op": "+", "expected": 21 },
+          "hints": [
+            "Một tuần lễ có 7 ngày.",
+            "Thứ Tư tuần sau cách Thứ Tư tuần này đúng 7 ngày.",
+            "Tính 14 + 7 để chọn đáp án!"
+          ],
+          "explanation": "14 + 7 = 21 → Thứ Tư tuần sau là ngày 21."
+        },
+        {
+          "id": "ex-ck1-1-q5",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Đặt tính cộng có nhớ",
+          "level": 2,
+          "termTag": "ck1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 5,
+          "kind": "column-math",
+          "prompt": "Đặt tính rồi tính phép cộng có nhớ: 58 + 36 = ?",
+          "answer": "94",
+          "mathCheck": { "a": 58, "b": 36, "op": "+", "expected": 94 },
+          "columnProblem": { "a": 58, "b": 36, "op": "+", "carry": true, "answer": 94 },
+          "hints": [
+            "Hàng đơn vị: 8 + 6 = 14, viết 4 nhớ 1.",
+            "Đừng quên bấm nút Nhớ 1 sang hàng chục.",
+            "Tính 5 + 3 + 1 nhớ ở hàng chục!"
+          ],
+          "explanation": "8 + 6 = 14 viết 4 nhớ 1; 5 + 3 + 1 = 9 → 58 + 36 = 94."
+        },
+        {
+          "id": "ex-ck1-1-q6",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Cân đối trọng (kg)",
+          "level": 3,
+          "termTag": "ck1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 6,
+          "kind": "numpad",
+          "prompt": "Quan sát chiếc cân đang thăng bằng: Đĩa trái có túi gạo và quả cân 2 kg; đĩa phải có hai quả cân 5 kg. Hỏi túi gạo nặng bao nhiêu ki-lô-gam?",
+          "answer": "8",
+          "unit": "kg",
+          "mathCheck": { "a": 10, "b": 2, "op": "-", "expected": 8 },
+          "visual": {
+            "type": "balance-scale",
+            "mode": "counterweight",
+            "leftItems": [
+              { "kind": "bag", "label": "Gạo ?" },
+              { "kind": "weight", "label": "2 kg" }
+            ],
+            "rightItems": [
+              { "kind": "weight", "label": "5 kg" },
+              { "kind": "weight", "label": "5 kg" }
+            ]
+          },
+          "hints": [
+            "Tính tổng cân nặng đĩa phải trước: 5 + 5 = 10 kg.",
+            "Cân thăng bằng nên đĩa trái cũng nặng 10 kg.",
+            "Lấy 10 trừ đi quả cân 2 kg ở cùng đĩa trái!"
+          ],
+          "explanation": "Đĩa phải nặng 5 + 5 = 10 (kg). Túi gạo nặng 10 - 2 = 8 (kg)."
+        },
+        {
+          "id": "ex-ck1-1-q7",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tính nhanh nhóm tròn chục",
+          "level": 3,
+          "termTag": "ck1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 7,
+          "kind": "numpad",
+          "prompt": "Tính nhanh bằng cách ghép cặp tròn chục: 29 + 17 + 31 = ?",
+          "answer": "77",
+          "hints": [
+            "Nhìn đuôi 9 và 1 ghép lại thành 10!",
+            "Tính (29 + 31) = 60 trước cho thật tròn.",
+            "Cộng tiếp 60 với 17 nhé!"
+          ],
+          "explanation": "(29 + 31) + 17 = 60 + 17 = 77."
+        },
+        {
+          "id": "ex-ck1-1-q8",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Lời văn 2 bước",
+          "level": 3,
+          "termTag": "ck1",
+          "part": 2,
+          "points": 2.0,
+          "examNumber": 8,
+          "kind": "two-step",
+          "prompt": "Lớp 2A gấp được 28 bông hoa giấy. Lớp 2B gấp được nhiều hơn lớp 2A 15 bông hoa giấy. Hỏi cả hai lớp gấp được tất cả bao nhiêu bông hoa giấy?",
+          "answer": "71",
+          "unit": "bông",
+          "visual": {
+            "type": "bar-model",
+            "mode": "compare-total",
+            "row1": { "label": "Lớp 2A", "value": 28 },
+            "row2": { "label": "Lớp 2B", "value": 43, "diffText": "+15" },
+            "totalQuestion": "Cả hai lớp = ? bông"
+          },
+          "steps": [
+            {
+              "label": "Bước 1 — Số bông hoa giấy lớp 2B gấp được là",
+              "answer": "43",
+              "unit": "bông",
+              "points": 1.0,
+              "mathCheck": { "a": 28, "b": 15, "op": "+", "expected": 43 }
+            },
+            {
+              "label": "Bước 2 — Cả hai lớp gấp được tất cả",
+              "answer": "71",
+              "unit": "bông",
+              "points": 1.0,
+              "mathCheck": { "a": 28, "b": 43, "op": "+", "expected": 71 }
+            }
+          ],
+          "hints": [
+            "Bước 1 tìm số bông của lớp 2B: 28 + 15.",
+            "Bước 2 cộng số bông lớp 2A và lớp 2B.",
+            "Kiểm tra lại phép cộng có nhớ ở cả 2 bước!"
+          ],
+          "explanation": "Bước 1: Lớp 2B gấp được 28 + 15 = 43 (bông). Bước 2: Cả hai lớp gấp được 28 + 43 = 71 (bông)."
+        },
+        {
+          "id": "ex-ck1-1-q9",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Thám tử: Chữ số bị che ⭐",
+          "level": 4,
+          "termTag": "ck1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 9,
+          "kind": "numpad",
+          "prompt": "Hai dấu ⭐ đại diện cho CÙNG MỘT chữ số. Tìm chữ số ⭐ biết: 3⭐ + ⭐4 = 78",
+          "answer": "4",
+          "hints": [
+            "Nhìn hàng đơn vị trước: ⭐ + 4 = 8.",
+            "Kiểm tra lại hàng chục: 3 + ⭐ có bằng 7 không?",
+            "Lấy 8 - 4 để tìm ra chữ số ⭐ nhé!"
+          ],
+          "explanation": "Với ⭐ = 4: 34 + 44 = 78 (nghiệm duy nhất)."
+        },
+        {
+          "id": "ex-ck1-1-q10",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Thám tử: Chuyển đồ cho bằng nhau",
+          "level": 4,
+          "termTag": "ck1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 10,
+          "kind": "numpad",
+          "prompt": "An có 34 viên bi, Bảo có 22 viên bi. Hỏi An phải cho Bảo bao nhiêu viên bi để số bi của hai bạn bằng nhau?",
+          "answer": "6",
+          "unit": "viên",
+          "hints": [
+            "Tìm xem An đang nhiều hơn Bảo mấy viên bi: 34 - 22 = 12 viên.",
+            "Nếu An cho hết 12 viên thì Bảo lại nhiều hơn An mất rồi!",
+            "Tách 12 thành hai phần bằng nhau để chia đều cho mỗi bạn nhé!"
+          ],
+          "explanation": "An nhiều hơn Bảo 34 - 22 = 12 (viên). Vì 12 = 6 + 6 nên An cho Bảo 6 viên thì cả hai đều có 28 viên."
+        }
+      ]
+    },
+    {
+      "id": "ck1-de-2",
+      "term": "ck1",
+      "title": "Đề Tuyển Chọn số 2 — Luyện bẫy hay gặp",
+      "subtitle": "Cuối HK1 · Bẫy tìm số bị trừ, hiệu tuổi không đổi, làm ngược dấu & chuyển đồ",
+      "isCurated": true,
+      "durationMinutes": 40,
+      "totalPoints": 10,
+      "questions": [
+        {
+          "id": "ex-ck1-2-q1",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tìm số bị trừ",
+          "level": 2,
+          "termTag": "ck1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 1,
+          "kind": "mcq",
+          "prompt": "Tìm số bị trừ biết hiệu là 27 và số trừ là 38:",
+          "options": ["11", "55", "65", "75"],
+          "answer": "65",
+          "mathCheck": { "a": 27, "b": 38, "op": "+", "expected": 65 },
+          "hints": [
+            "Số bị trừ đứng đầu phép trừ nên là số LỚN NHẤT.",
+            "Muốn tìm số bị trừ, lấy hiệu cộng số trừ: 27 + 38.",
+            "Đặt tính cộng có nhớ 27 + 38 rồi chọn đáp án!"
+          ],
+          "explanation": "Số bị trừ = 27 + 38 = 65."
+        },
+        {
+          "id": "ex-ck1-2-q2",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "So sánh giá trị biểu thức",
+          "level": 2,
+          "termTag": "ck1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 2,
+          "kind": "mcq",
+          "prompt": "Biểu thức nào dưới đây có giá trị NHỎ NHẤT?",
+          "options": ["72 - 38", "19 + 17", "81 - 45", "60 - 25"],
+          "answer": "72 - 38",
+          "hints": [
+            "Tính cẩn thận giá trị của cả 4 biểu thức ra giấy nháp.",
+            "19 + 17 = 36; 81 - 45 = 36; 60 - 25 = 35.",
+            "Tính nốt 72 - 38 rồi so sánh xem biểu thức nào nhỏ nhất!"
+          ],
+          "explanation": "72 - 38 = 34; 19 + 17 = 36; 81 - 45 = 36; 60 - 25 = 35. Nhỏ nhất là 72 - 38 = 34."
+        },
+        {
+          "id": "ex-ck1-2-q3",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thước kẻ lệch vạch 0 kết hợp cắt bớt",
+          "level": 3,
+          "termTag": "ck1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 3,
+          "kind": "mcq",
+          "prompt": "Đoạn ruy-băng đặt từ vạch 5 cm đến vạch 14 cm như hình vẽ. Nếu cắt bớt đi 2 cm thì đoạn ruy-băng còn dài mấy xăng-ti-mét?",
+          "options": ["12 cm", "9 cm", "7 cm", "6 cm"],
+          "answer": "7 cm",
+          "mathCheck": { "a": 9, "b": 2, "op": "-", "expected": 7 },
+          "visual": {
+            "type": "ruler",
+            "startCm": 5,
+            "endCm": 14,
+            "maxCm": 16,
+            "objectLabel": "Đoạn ruy-băng",
+            "objectKind": "ribbon"
+          },
+          "hints": [
+            "Bước 1: Tìm độ dài ban đầu bằng cách trừ vạch đầu: 14 - 5 = 9 cm.",
+            "Bước 2: Đọc kỹ câu hỏi — đề bảo cắt bớt đi 2 cm!",
+            "Lấy 9 trừ đi 2 để chọn đáp án!"
+          ],
+          "explanation": "Độ dài ban đầu: 14 - 5 = 9 (cm). Sau khi cắt bớt 2 cm còn lại: 9 - 2 = 7 (cm)."
+        },
+        {
+          "id": "ex-ck1-2-q4",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Hiệu tuổi không đổi",
+          "level": 3,
+          "termTag": "ck1",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 4,
+          "kind": "mcq",
+          "prompt": "Năm nay chị Hà 14 tuổi, em Minh 7 tuổi. Hỏi 5 năm nữa chị Hà vẫn hơn em Minh bao nhiêu tuổi?",
+          "options": ["5 tuổi", "7 tuổi", "12 tuổi", "19 tuổi"],
+          "answer": "7 tuổi",
+          "mathCheck": { "a": 14, "b": 7, "op": "-", "expected": 7 },
+          "hints": [
+            "Sau 5 năm nữa, cả hai chị em cùng tăng thêm 5 tuổi.",
+            "Vì vậy hiệu số tuổi giữa hai chị em không bao giờ thay đổi!",
+            "Chỉ cần tính 14 - 7 thôi nhé!"
+          ],
+          "explanation": "Hiệu số tuổi không đổi qua các năm: 14 - 7 = 7 (tuổi)."
+        },
+        {
+          "id": "ex-ck1-2-q5",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Đặt tính trừ có nhớ",
+          "level": 2,
+          "termTag": "ck1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 5,
+          "kind": "column-math",
+          "prompt": "Đặt tính rồi tính phép trừ có nhớ: 83 - 47 = ?",
+          "answer": "36",
+          "mathCheck": { "a": 83, "b": 47, "op": "-", "expected": 36 },
+          "columnProblem": { "a": 83, "b": 47, "op": "-", "carry": true, "answer": 36 },
+          "hints": [
+            "Hàng đơn vị: 3 không trừ được 7, lấy 13 - 7 = 6, nhớ mượn 1.",
+            "Nhớ bấm nút Mượn 1 ở trên đầu hàng chục.",
+            "Hàng chục: 8 trừ (4 + 1) để ra kết quả!"
+          ],
+          "explanation": "13 - 7 = 6 nhớ 1; 8 - 5 = 3 → 83 - 47 = 36."
+        },
+        {
+          "id": "ex-ck1-2-q6",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Đường gấp khúc (tìm đoạn thiếu)",
+          "level": 3,
+          "termTag": "ck1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 6,
+          "kind": "numpad",
+          "prompt": "Đường gấp khúc ABCD có tổng độ dài là 75 cm. Biết AB = 18 cm và CD = 22 cm. Hỏi đoạn BC dài bao nhiêu xăng-ti-mét?",
+          "answer": "35",
+          "unit": "cm",
+          "mathCheck": { "a": 75, "b": 40, "op": "-", "expected": 35 },
+          "visual": {
+            "type": "polyline",
+            "points": ["A", "B", "C", "D"],
+            "lengths": [18, "?", 22],
+            "unit": "cm"
+          },
+          "hints": [
+            "Cộng hai đoạn đã biết trước: AB + CD = 18 + 22 = 40 cm.",
+            "Muốn tìm đoạn BC, lấy tổng độ dài trừ đi 40 cm.",
+            "Tính 75 - 40 nhé!"
+          ],
+          "explanation": "AB + CD = 18 + 22 = 40 (cm). Đoạn BC = 75 - 40 = 35 (cm)."
+        },
+        {
+          "id": "ex-ck1-2-q7",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Hai vế cân bằng",
+          "level": 3,
+          "termTag": "ck1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 7,
+          "kind": "numpad",
+          "prompt": "Tìm số thích hợp điền vào dấu ? để hai vế bằng nhau: 26 + 19 = 70 - ?",
+          "answer": "25",
+          "mathCheck": { "a": 70, "b": 45, "op": "-", "expected": 25 },
+          "hints": [
+            "Tính gọn vế trái trước: 26 + 19 = 45.",
+            "Phép tính trở thành: 70 - ? = 45.",
+            "Muốn tìm số trừ ?, lấy 70 - 45 nhé!"
+          ],
+          "explanation": "26 + 19 = 45. Do đó 70 - ? = 45 → ? = 70 - 45 = 25."
+        },
+        {
+          "id": "ex-ck1-2-q8",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Lời văn 2 bước",
+          "level": 3,
+          "termTag": "ck1",
+          "part": 2,
+          "points": 2.0,
+          "examNumber": 8,
+          "kind": "two-step",
+          "prompt": "Cửa hàng buổi sáng bán được 42 quyển vở. Buổi chiều bán ít hơn buổi sáng 16 quyển vở. Hỏi cả hai buổi cửa hàng bán được bao nhiêu quyển vở?",
+          "answer": "68",
+          "unit": "quyển",
+          "visual": {
+            "type": "bar-model",
+            "mode": "compare-total",
+            "row1": { "label": "Buổi sáng", "value": 42 },
+            "row2": { "label": "Buổi chiều", "value": 26, "diffText": "-16" },
+            "totalQuestion": "Cả hai buổi = ? quyển"
+          },
+          "steps": [
+            {
+              "label": "Bước 1 — Số quyển vở buổi chiều bán được là",
+              "answer": "26",
+              "unit": "quyển",
+              "points": 1.0,
+              "mathCheck": { "a": 42, "b": 16, "op": "-", "expected": 26 }
+            },
+            {
+              "label": "Bước 2 — Cả hai buổi bán được tất cả",
+              "answer": "68",
+              "unit": "quyển",
+              "points": 1.0,
+              "mathCheck": { "a": 42, "b": 26, "op": "+", "expected": 68 }
+            }
+          ],
+          "hints": [
+            "Bước 1 tìm buổi chiều: 42 - 16.",
+            "Bước 2 cộng buổi sáng với buổi chiều.",
+            "Kiểm tra kỹ phép trừ có nhớ 42 - 16 nhé!"
+          ],
+          "explanation": "Bước 1: Buổi chiều bán được 42 - 16 = 26 (quyển). Bước 2: Cả hai buổi bán được 42 + 26 = 68 (quyển)."
+        },
+        {
+          "id": "ex-ck1-2-q9",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Thám tử: Làm ngược nhìn nhầm dấu",
+          "level": 4,
+          "termTag": "ck1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 9,
+          "kind": "numpad",
+          "prompt": "Lẽ ra lấy một số CỘNG thêm 18, nhưng Chi nhìn nhầm thành TRỪ đi 18 nên được 26. Hỏi kết quả ĐÚNG phải là bao nhiêu?",
+          "answer": "62",
+          "mathCheck": { "a": 44, "b": 18, "op": "+", "expected": 62 },
+          "hints": [
+            "Bước 1: Tìm lại số ban đầu trước khi Chi trừ nhầm 18: 26 + 18 = 44.",
+            "Bước 2: Lấy số ban đầu đó CỘNG thêm 18 đúng yêu cầu đề bài.",
+            "Đặt tính 44 + 18 để chốt kết quả nhé!"
+          ],
+          "explanation": "Số ban đầu là 26 + 18 = 44. Kết quả đúng là 44 + 18 = 62."
+        },
+        {
+          "id": "ex-ck1-2-q10",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Thám tử: Chuyển đồ tính hiệu mới",
+          "level": 4,
+          "termTag": "ck1",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 10,
+          "kind": "numpad",
+          "prompt": "Lúc đầu Lan và Dũng có số nhãn vở bằng nhau. Sau đó Lan tặng Dũng 7 nhãn vở. Hỏi lúc này Dũng nhiều hơn Lan bao nhiêu nhãn vở?",
+          "answer": "14",
+          "unit": "nhãn",
+          "mathCheck": { "a": 7, "b": 7, "op": "+", "expected": 14 },
+          "hints": [
+            "Cẩn thận bẫy 7 nhãn nhé! Lan bị giảm 7, còn Dũng lại tăng thêm 7.",
+            "Sự chênh lệch mở ra ở cả hai bạn: 7 + 7.",
+            "Cộng 7 với 7 để chốt đáp án!"
+          ],
+          "explanation": "Lan giảm 7 và Dũng tăng 7 nên Dũng nhiều hơn Lan: 7 + 7 = 14 (nhãn)."
+        }
+      ]
+    },
+    {
+      "id": "gk2-de-1",
+      "term": "gk2",
+      "title": "Đề Tuyển Chọn số 1 — Chuẩn nâng cao",
+      "subtitle": "Giữa HK2 · Bảng nhân/chia 2–5, đồng hồ +30 phút, can lít, cưa gỗ & chia túi dư",
+      "isCurated": true,
+      "durationMinutes": 40,
+      "totalPoints": 10,
+      "questions": [
+        {
+          "id": "ex-gk2-1-q1",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Đổi tổng thành phép nhân",
+          "level": 1,
+          "termTag": "gk2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 1,
+          "kind": "mcq",
+          "prompt": "Tổng 5 + 5 + 5 + 5 + 5 + 5 được viết gọn thành phép nhân nào?",
+          "options": ["5 × 5", "5 × 6", "6 × 6", "5 + 6"],
+          "answer": "5 × 6",
+          "hints": [
+            "Mỗi số hạng đều bằng 5.",
+            "Đếm kỹ xem có bao nhiêu số 5 được cộng với nhau.",
+            "Số 5 lấy 6 lần viết thành phép nhân nào?"
+          ],
+          "explanation": "Có 6 số 5 cộng với nhau nên viết thành 5 × 6."
+        },
+        {
+          "id": "ex-gk2-1-q2",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Xem đồng hồ & cộng thêm phút",
+          "level": 2,
+          "termTag": "gk2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 2,
+          "kind": "mcq",
+          "prompt": "Đồng hồ đang chỉ 2 giờ 15 phút như hình vẽ. Hỏi 30 phút nữa đồng hồ sẽ chỉ mấy giờ?",
+          "options": ["2 giờ 30 phút", "2 giờ 45 phút", "3 giờ 15 phút", "3 giờ đúng"],
+          "answer": "2 giờ 45 phút",
+          "visual": { "type": "clock", "hour": 2, "minute": 15 },
+          "hints": [
+            "Giờ hiện tại là 2 giờ 15 phút.",
+            "Cộng thêm 30 phút vào 15 phút: 15 + 30.",
+            "Ghép 2 giờ với số phút vừa tính!"
+          ],
+          "explanation": "15 phút + 30 phút = 45 phút → 2 giờ 45 phút."
+        },
+        {
+          "id": "ex-gk2-1-q3",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Biểu thức nhân và trừ",
+          "level": 3,
+          "termTag": "gk2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 3,
+          "kind": "mcq",
+          "prompt": "Giá trị của biểu thức 5 × 7 - 16 là bao nhiêu?",
+          "options": ["19", "21", "29", "51"],
+          "answer": "19",
+          "mathCheck": { "a": 35, "b": 16, "op": "-", "expected": 19 },
+          "hints": [
+            "Nhớ quy tắc: tính phép NHÂN trước, trừ sau.",
+            "5 × 7 = 35.",
+            "Đặt tính trừ có nhớ 35 - 16 rồi chọn đáp án!"
+          ],
+          "explanation": "5 × 7 - 16 = 35 - 16 = 19."
+        },
+        {
+          "id": "ex-gk2-1-q4",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Bảng chia 2",
+          "level": 1,
+          "termTag": "gk2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 4,
+          "kind": "mcq",
+          "prompt": "Chia đều 18 bông hoa vào 2 bình. Hỏi mỗi bình có mấy bông hoa?",
+          "options": ["8 bông", "9 bông", "10 bông", "16 bông"],
+          "answer": "9 bông",
+          "mathCheck": { "a": 18, "b": 2, "op": "/", "expected": 9 },
+          "hints": [
+            "Chia đều vào 2 bình thì dùng phép chia 18 : 2.",
+            "Nhẩm bảng nhân 2: 2 nhân mấy bằng 18?",
+            "Chọn số bông hoa khớp với phép chia 18 : 2!"
+          ],
+          "explanation": "Mỗi bình có: 18 : 2 = 9 (bông hoa)."
+        },
+        {
+          "id": "ex-gk2-1-q5",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Đặt tính cộng có nhớ",
+          "level": 2,
+          "termTag": "gk2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 5,
+          "kind": "column-math",
+          "prompt": "Đặt tính rồi tính phép cộng có nhớ: 49 + 37 = ?",
+          "answer": "86",
+          "mathCheck": { "a": 49, "b": 37, "op": "+", "expected": 86 },
+          "columnProblem": { "a": 49, "b": 37, "op": "+", "carry": true, "answer": 86 },
+          "hints": [
+            "Hàng đơn vị: 9 + 7 = 16, viết 6 nhớ 1.",
+            "Bấm đánh dấu Nhớ 1 ở hàng chục.",
+            "Tính 4 + 3 + 1 nhớ ở hàng chục!"
+          ],
+          "explanation": "9 + 7 = 16 viết 6 nhớ 1; 4 + 3 + 1 = 8 → 49 + 37 = 86."
+        },
+        {
+          "id": "ex-gk2-1-q6",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Đo dung tích (lít)",
+          "level": 3,
+          "termTag": "gk2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 6,
+          "kind": "numpad",
+          "prompt": "Trong thùng sẵn có 14 lít nước. Mẹ dùng can 5 lít múc thêm 6 can đầy đổ vào thùng. Hỏi trong thùng có tất cả bao nhiêu lít nước?",
+          "answer": "44",
+          "unit": "lít",
+          "mathCheck": { "a": 30, "b": 14, "op": "+", "expected": 44 },
+          "hints": [
+            "Bước 1: Tính số lít nước của 6 can 5 lít: 5 × 6 = 30 lít.",
+            "Bước 2: Cộng thêm 14 lít nước có sẵn trong thùng.",
+            "Tính 30 + 14 nhé!"
+          ],
+          "explanation": "6 can chứa 5 × 6 = 30 (lít). Trong thùng có tất cả 30 + 14 = 44 (lít)."
+        },
+        {
+          "id": "ex-gk2-1-q7",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Tìm số bị chia",
+          "level": 2,
+          "termTag": "gk2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 7,
+          "kind": "numpad",
+          "prompt": "Tìm số thích hợp điền vào dấu hỏi chấm: ? : 5 = 8",
+          "answer": "40",
+          "mathCheck": { "a": 8, "b": 5, "op": "*", "expected": 40 },
+          "hints": [
+            "Số đứng đầu phép chia là số bị chia (số lớn nhất).",
+            "Muốn tìm số bị chia, lấy thương nhân với số chia.",
+            "Nhẩm bảng nhân 5 × 8 để chốt đáp án!"
+          ],
+          "explanation": "? = 8 × 5 = 40."
+        },
+        {
+          "id": "ex-gk2-1-q8",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Lời văn 2 bước (nhân & trừ)",
+          "level": 3,
+          "termTag": "gk2",
+          "part": 2,
+          "points": 2.0,
+          "examNumber": 8,
+          "kind": "two-step",
+          "prompt": "Cô Lan xếp đều 8 hộp bánh, mỗi hộp có 5 chiếc bánh. Sau đó cô mang biếu hàng xóm 14 chiếc bánh. Hỏi cô Lan còn lại bao nhiêu chiếc bánh?",
+          "answer": "26",
+          "unit": "chiếc",
+          "steps": [
+            {
+              "label": "Bước 1 — Tổng số chiếc bánh trong 8 hộp là",
+              "answer": "40",
+              "unit": "chiếc",
+              "points": 1.0,
+              "mathCheck": { "a": 5, "b": 8, "op": "*", "expected": 40 }
+            },
+            {
+              "label": "Bước 2 — Số chiếc bánh cô Lan còn lại là",
+              "answer": "26",
+              "unit": "chiếc",
+              "points": 1.0,
+              "mathCheck": { "a": 40, "b": 14, "op": "-", "expected": 26 }
+            }
+          ],
+          "hints": [
+            "Bước 1 tìm tổng số bánh trong 8 hộp: 5 × 8.",
+            "Bước 2 trừ đi 14 chiếc đã mang biếu.",
+            "Kiểm tra lại phép trừ có nhớ 40 - 14!"
+          ],
+          "explanation": "Bước 1: Có tất cả 5 × 8 = 40 (chiếc). Bước 2: Còn lại 40 - 14 = 26 (chiếc)."
+        },
+        {
+          "id": "ex-gk2-1-q9",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Bài toán cưa gỗ",
+          "level": 4,
+          "termTag": "gk2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 9,
+          "kind": "numpad",
+          "prompt": "Bác thợ mộc cưa một khúc gỗ dài thành 6 đoạn bằng nhau. Mỗi nhát cưa hết 5 phút. Hỏi bác cần bao nhiêu phút để cưa xong khúc gỗ?",
+          "answer": "25",
+          "unit": "phút",
+          "mathCheck": { "a": 5, "b": 5, "op": "*", "expected": 25 },
+          "hints": [
+            "Cưa thành 6 đoạn thì chỉ cần mấy nhát cưa thôi nhỉ?",
+            "Số nhát cưa ít hơn số đoạn 1 đơn vị: 6 - 1 = 5 nhát.",
+            "Nhân 5 phút với 5 nhát cưa nhé!"
+          ],
+          "explanation": "Cưa thành 6 đoạn cần 6 - 1 = 5 nhát. Thời gian: 5 × 5 = 25 (phút)."
+        },
+        {
+          "id": "ex-gk2-1-q10",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Thám tử: Chia túi có dư",
+          "level": 4,
+          "termTag": "gk2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 10,
+          "kind": "numpad",
+          "prompt": "Na có 27 quả dâu tây cần xếp hết vào túi nhỏ, mỗi túi đựng được nhiều nhất 5 quả. Hỏi Na cần ít nhất bao nhiêu túi để đựng hết số dâu tây đó?",
+          "answer": "6",
+          "unit": "túi",
+          "mathCheck": { "a": 5, "b": 1, "op": "+", "expected": 6 },
+          "hints": [
+            "5 túi đầy đựng được 5 × 5 = 25 quả dâu tây.",
+            "Vẫn còn dư 2 quả dâu tây chưa có chỗ đựng!",
+            "Lấy thêm 1 túi nữa cho 2 quả dư đó nhé!"
+          ],
+          "explanation": "5 túi đựng 25 quả, còn dư 2 quả cần thêm 1 túi nữa → cần ít nhất 5 + 1 = 6 (túi)."
+        }
+      ]
+    },
+    {
+      "id": "gk2-de-2",
+      "term": "gk2",
+      "title": "Đề Tuyển Chọn số 2 — Luyện bẫy hay gặp",
+      "subtitle": "Giữa HK2 · Tên thành phần phép chia, đồng hồ :45, trồng cây hai đầu & tính ngược một nửa",
+      "isCurated": true,
+      "durationMinutes": 40,
+      "totalPoints": 10,
+      "questions": [
+        {
+          "id": "ex-gk2-2-q1",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Thành phần phép chia",
+          "level": 1,
+          "termTag": "gk2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 1,
+          "kind": "mcq",
+          "prompt": "Trong phép chia 35 : 5 = 7, số 35 được gọi là gì?",
+          "options": ["Số bị chia", "Số chia", "Thương", "Tích"],
+          "answer": "Số bị chia",
+          "hints": [
+            "Thứ tự tên gọi trong phép chia là: Số bị chia : Số chia = Thương.",
+            "Số 35 đứng đầu tiên trước dấu chia.",
+            "Chọn đúng tên gọi của số đứng đầu phép chia nhé!"
+          ],
+          "explanation": "Trong 35 : 5 = 7: 35 là số bị chia, 5 là số chia, 7 là thương."
+        },
+        {
+          "id": "ex-gk2-2-q2",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Xem đồng hồ (:45)",
+          "level": 2,
+          "termTag": "gk2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 2,
+          "kind": "mcq",
+          "prompt": "Quan sát cẩn thận hai kim đồng hồ (kim ngắn gần tới số 8 nhưng chưa chạm!). Đồng hồ chỉ mấy giờ?",
+          "options": ["7 giờ 15 phút", "7 giờ 45 phút", "8 giờ 45 phút", "9 giờ 35 phút"],
+          "answer": "7 giờ 45 phút",
+          "visual": { "type": "clock", "hour": 7, "minute": 45 },
+          "hints": [
+            "Kim dài chỉ số 9 là 45 phút.",
+            "Cẩn thận bẫy đọc thành 8 giờ! Kim ngắn chưa chạm số 8 nên vẫn là 7 giờ.",
+            "Ghép 7 giờ với 45 phút nhé!"
+          ],
+          "explanation": "Kim ngắn ở giữa số 7 và 8 (gần số 8), kim dài chỉ số 9 → 7 giờ 45 phút."
+        },
+        {
+          "id": "ex-gk2-2-q3",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "So sánh biểu thức bằng tích",
+          "level": 2,
+          "termTag": "gk2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 3,
+          "kind": "mcq",
+          "prompt": "Phép tính nào dưới đây có kết quả bằng tích 2 × 9?",
+          "options": ["35 - 17", "5 × 4", "20 : 2", "40 - 24"],
+          "answer": "35 - 17",
+          "hints": [
+            "Tính trước: 2 × 9 = 18.",
+            "Nhẩm các phương án: 5 × 4 = 20; 20 : 2 = 10; 40 - 24 = 16.",
+            "Kiểm tra phép trừ 35 - 17 xem có đúng bằng 18 không!"
+          ],
+          "explanation": "2 × 9 = 18 và 35 - 17 = 18."
+        },
+        {
+          "id": "ex-gk2-2-q4",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Chia đều rồi bớt",
+          "level": 3,
+          "termTag": "gk2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 4,
+          "kind": "mcq",
+          "prompt": "Chia đều 30 quả cam vào 5 rổ, sau đó lấy bớt 2 quả ở một rổ. Hỏi rổ đó còn lại mấy quả cam?",
+          "options": ["4 quả", "5 quả", "6 quả", "8 quả"],
+          "answer": "4 quả",
+          "mathCheck": { "a": 6, "b": 2, "op": "-", "expected": 4 },
+          "hints": [
+            "Bước 1: Mỗi rổ ban đầu có 30 : 5 = 6 quả.",
+            "Bước 2: Lấy bớt 2 quả ở một rổ.",
+            "Tính 6 - 2 rồi chọn đáp án!"
+          ],
+          "explanation": "Mỗi rổ có 30 : 5 = 6 (quả). Lấy bớt 2 quả còn 6 - 2 = 4 (quả)."
+        },
+        {
+          "id": "ex-gk2-2-q5",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Đặt tính trừ có nhớ",
+          "level": 2,
+          "termTag": "gk2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 5,
+          "kind": "column-math",
+          "prompt": "Đặt tính rồi tính phép trừ có nhớ: 92 - 58 = ?",
+          "answer": "34",
+          "mathCheck": { "a": 92, "b": 58, "op": "-", "expected": 34 },
+          "columnProblem": { "a": 92, "b": 58, "op": "-", "carry": true, "answer": 34 },
+          "hints": [
+            "Hàng đơn vị: 12 - 8 = 4, viết 4 nhớ mượn 1.",
+            "Bấm đánh dấu Mượn 1 sang hàng chục.",
+            "Hàng chục: 9 trừ (5 + 1)!"
+          ],
+          "explanation": "12 - 8 = 4 nhớ 1; 9 - 6 = 3 → 92 - 58 = 34."
+        },
+        {
+          "id": "ex-gk2-2-q6",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Trồng cây cả hai đầu",
+          "level": 3,
+          "termTag": "gk2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 6,
+          "kind": "numpad",
+          "prompt": "Dọc con đường dài 30 m, người ta trồng cây cách đều nhau 5 m và CẢ HAI ĐẦU đường đều có cây. Hỏi có tất cả bao nhiêu cây?",
+          "answer": "7",
+          "unit": "cây",
+          "mathCheck": { "a": 6, "b": 1, "op": "+", "expected": 7 },
+          "hints": [
+            "Bước 1: Tìm số khoảng cách: 30 : 5 = 6 khoảng.",
+            "Đừng quên CẢ HAI ĐẦU đường đều có cây!",
+            "Số cây = số khoảng + 1."
+          ],
+          "explanation": "Có 30 : 5 = 6 khoảng cách. Trồng cả hai đầu nên có 6 + 1 = 7 (cây)."
+        },
+        {
+          "id": "ex-gk2-2-q7",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Biểu thức hai phép nhân",
+          "level": 3,
+          "termTag": "gk2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 7,
+          "kind": "numpad",
+          "prompt": "Tính giá trị biểu thức: 2 × 8 + 5 × 6 = ?",
+          "answer": "46",
+          "mathCheck": { "a": 16, "b": 30, "op": "+", "expected": 46 },
+          "hints": [
+            "Tính hai phép nhân trước: 2 × 8 = 16 và 5 × 6 = 30.",
+            "Sau đó mới cộng hai kết quả lại với nhau.",
+            "Tính 16 + 30 nhé!"
+          ],
+          "explanation": "2 × 8 + 5 × 6 = 16 + 30 = 46."
+        },
+        {
+          "id": "ex-gk2-2-q8",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Lời văn 2 bước",
+          "level": 3,
+          "termTag": "gk2",
+          "part": 2,
+          "points": 2.0,
+          "examNumber": 8,
+          "kind": "two-step",
+          "prompt": "Hộp bút xanh có 26 cây bút màu. Hộp bút đỏ có nhiều hơn hộp bút xanh 9 cây bút màu. Hỏi cả hai hộp có tất cả bao nhiêu cây bút màu?",
+          "answer": "61",
+          "unit": "cây",
+          "visual": {
+            "type": "bar-model",
+            "mode": "compare-total",
+            "row1": { "label": "Hộp xanh", "value": 26 },
+            "row2": { "label": "Hộp đỏ", "value": 35, "diffText": "+9" },
+            "totalQuestion": "Cả hai hộp = ? cây"
+          },
+          "steps": [
+            {
+              "label": "Bước 1 — Số cây bút màu ở hộp đỏ là",
+              "answer": "35",
+              "unit": "cây",
+              "points": 1.0,
+              "mathCheck": { "a": 26, "b": 9, "op": "+", "expected": 35 }
+            },
+            {
+              "label": "Bước 2 — Cả hai hộp có tất cả",
+              "answer": "61",
+              "unit": "cây",
+              "points": 1.0,
+              "mathCheck": { "a": 26, "b": 35, "op": "+", "expected": 61 }
+            }
+          ],
+          "hints": [
+            "Bước 1 tìm hộp đỏ: 26 + 9.",
+            "Bước 2 cộng hộp xanh và hộp đỏ.",
+            "Nhớ kiểm tra kỹ phép cộng có nhớ ở cả 2 bước!"
+          ],
+          "explanation": "Bước 1: Hộp đỏ có 26 + 9 = 35 (cây). Bước 2: Cả hai hộp có 26 + 35 = 61 (cây)."
+        },
+        {
+          "id": "ex-gk2-2-q9",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Thám tử: Tính ngược một nửa",
+          "level": 4,
+          "termTag": "gk2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 9,
+          "kind": "numpad",
+          "prompt": "Minh có một túi kẹo. Minh chia cho em một nửa số kẹo, rồi ăn thêm 4 chiếc nữa thì trong túi còn lại đúng 7 chiếc. Hỏi lúc đầu Minh có bao nhiêu chiếc kẹo?",
+          "answer": "22",
+          "unit": "chiếc",
+          "mathCheck": { "a": 11, "b": 2, "op": "*", "expected": 22 },
+          "hints": [
+            "Tính ngược từ cuối: trước khi ăn 4 chiếc, Minh có 7 + 4 = 11 chiếc.",
+            "11 chiếc chính là một nửa số kẹo ban đầu.",
+            "Cả túi lúc đầu gấp đôi lên: 11 + 11 nhé!"
+          ],
+          "explanation": "Một nửa túi kẹo là 7 + 4 = 11 (chiếc). Lúc đầu có 11 × 2 = 22 (chiếc)."
+        },
+        {
+          "id": "ex-gk2-2-q10",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Thám tử: Giải mã số 2 chữ số",
+          "level": 4,
+          "termTag": "gk2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 10,
+          "kind": "numpad",
+          "prompt": "Tìm số có 2 chữ số biết rằng chữ số hàng chục là thương của 20 : 5, còn chữ số hàng đơn vị là tích của 2 × 4:",
+          "answer": "48",
+          "hints": [
+            "Tìm chữ số hàng chục trước: 20 : 5.",
+            "Tìm chữ số hàng đơn vị: 2 × 4.",
+            "Ghép chữ số hàng chục và hàng đơn vị thành số có 2 chữ số!"
+          ],
+          "explanation": "Hàng chục = 20 : 5 = 4; hàng đơn vị = 2 × 4 = 8 → số cần tìm là 48."
+        }
+      ]
+    },
+    {
+      "id": "ck2-de-1",
+      "term": "ck2",
+      "title": "Đề Tuyển Chọn số 1 — Chuẩn nâng cao",
+      "subtitle": "Cuối HK2 · Số phạm vi 1000, đặt tính 3 chữ số, lịch vắt tháng, dãy số & cân bắc cầu",
+      "isCurated": true,
+      "durationMinutes": 40,
+      "totalPoints": 10,
+      "questions": [
+        {
+          "id": "ex-ck2-1-q1",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Cấu tạo số 3 chữ số",
+          "level": 2,
+          "termTag": "ck2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 1,
+          "kind": "mcq",
+          "prompt": "Số gồm 7 trăm và 5 đơn vị (không có chục nào) được viết là:",
+          "options": ["75", "750", "705", "507"],
+          "answer": "705",
+          "hints": [
+            "Số có 3 hàng: Trăm – Chục – Đơn vị.",
+            "Không có chục nào phải viết số 0 ở hàng chục giữ chỗ.",
+            "Ghép 7 trăm, 0 chục, 5 đơn vị!"
+          ],
+          "explanation": "7 trăm, 0 chục và 5 đơn vị viết là 705."
+        },
+        {
+          "id": "ex-ck2-1-q2",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Lập số 3 chữ số có chữ số 0",
+          "level": 2,
+          "termTag": "ck2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 2,
+          "kind": "mcq",
+          "prompt": "Từ ba thẻ số [0], [4], [9], số BÉ NHẤT có 3 chữ số khác nhau lập được là:",
+          "options": ["049", "409", "490", "904"],
+          "answer": "409",
+          "hints": [
+            "Chữ số 0 KHÔNG thể đứng ở hàng trăm của số có 3 chữ số!",
+            "Chọn chữ số nhỏ nhất khác 0 là 4 đứng hàng trăm.",
+            "Đặt tiếp 0 ở hàng chục rồi đến 9 ở hàng đơn vị!"
+          ],
+          "explanation": "Số bé nhất có 3 chữ số khác nhau từ [0, 4, 9] là 409."
+        },
+        {
+          "id": "ex-ck2-1-q3",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Tính độ dài (1 m = 100 cm)",
+          "level": 2,
+          "termTag": "ck2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 3,
+          "kind": "mcq",
+          "prompt": "Tính theo đơn vị xăng-ti-mét: 1 m - 36 cm = ?",
+          "options": ["64 cm", "74 cm", "35 cm", "136 cm"],
+          "answer": "64 cm",
+          "mathCheck": { "a": 100, "b": 36, "op": "-", "expected": 64 },
+          "hints": [
+            "Đổi 1 m = 100 cm trước khi trừ.",
+            "Đặt tính trừ có nhớ: 100 - 36.",
+            "Kiểm tra bằng cách cộng ngược đáp án với 36 xem có tròn 100 không!"
+          ],
+          "explanation": "1 m - 36 cm = 100 cm - 36 cm = 64 cm."
+        },
+        {
+          "id": "ex-ck2-1-q4",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Xem lịch vắt cuối tháng",
+          "level": 3,
+          "termTag": "ck2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 4,
+          "kind": "mcq",
+          "prompt": "Tháng 4 có đúng 30 ngày. Thứ Sáu tuần này là ngày 26 tháng 4. Hỏi Thứ Sáu tuần sau là ngày mấy tháng 5?",
+          "options": ["Ngày 2 tháng 5", "Ngày 3 tháng 5", "Ngày 4 tháng 5", "Ngày 5 tháng 5"],
+          "answer": "Ngày 3 tháng 5",
+          "mathCheck": { "a": 33, "b": 30, "op": "-", "expected": 3 },
+          "hints": [
+            "Một tuần sau là cộng thêm 7 ngày: 26 + 7 = 33.",
+            "Vì tháng 4 chỉ có 30 ngày nên phần dư chuyển sang tháng 5.",
+            "Tính 33 - 30 để chọn ngày tháng 5 nhé!"
+          ],
+          "explanation": "26 + 7 = 33; trừ 30 ngày của tháng 4 được ngày 3 tháng 5."
+        },
+        {
+          "id": "ex-ck2-1-q5",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Đặt tính cộng 3 chữ số",
+          "level": 3,
+          "termTag": "ck2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 5,
+          "kind": "column-math",
+          "prompt": "Đặt tính rồi tính phép cộng số có 3 chữ số: 328 + 247 = ?",
+          "answer": "575",
+          "mathCheck": { "a": 328, "b": 247, "op": "+", "expected": 575 },
+          "columnProblem": { "a": 328, "b": 247, "op": "+", "carry": true, "answer": 575 },
+          "hints": [
+            "Hàng đơn vị: 8 + 7 = 15, viết 5 nhớ 1 sang hàng chục.",
+            "Hàng chục: 2 + 4 + 1 nhớ = 7.",
+            "Hàng trăm: 3 + 2 rồi ghép đủ 3 chữ số!"
+          ],
+          "explanation": "8 + 7 = 15 viết 5 nhớ 1; 2 + 4 + 1 = 7; 3 + 2 = 5 → 328 + 247 = 575."
+        },
+        {
+          "id": "ex-ck2-1-q6",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Đo lường độ dài tổng hợp",
+          "level": 3,
+          "termTag": "ck2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 6,
+          "kind": "numpad",
+          "prompt": "Một sợi dây dài 1 m. Bạn Hà cắt đi 2 đoạn, mỗi đoạn dài 25 cm. Hỏi sợi dây còn lại dài bao nhiêu xăng-ti-mét?",
+          "answer": "50",
+          "unit": "cm",
+          "mathCheck": { "a": 100, "b": 50, "op": "-", "expected": 50 },
+          "hints": [
+            "Đổi 1 m = 100 cm trước.",
+            "2 đoạn cắt đi dài tất cả: 25 + 25 = 50 cm.",
+            "Lấy 100 trừ đi 50 cm vừa cắt nhé!"
+          ],
+          "explanation": "1 m = 100 cm. Cắt đi 25 + 25 = 50 (cm). Còn lại 100 - 50 = 50 (cm)."
+        },
+        {
+          "id": "ex-ck2-1-q7",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tính nhanh gộp số trừ",
+          "level": 3,
+          "termTag": "ck2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 7,
+          "kind": "numpad",
+          "prompt": "Tính nhanh bằng cách gộp hai số trừ: 165 - 37 - 23 = ?",
+          "answer": "105",
+          "mathCheck": { "a": 165, "b": 60, "op": "-", "expected": 105 },
+          "hints": [
+            "Gộp hai số trừ tròn chục trước: 37 + 23 = 60.",
+            "Phép tính trở thành 165 - 60.",
+            "Trừ nhẩm 165 - 60 là ra ngay!"
+          ],
+          "explanation": "165 - (37 + 23) = 165 - 60 = 105."
+        },
+        {
+          "id": "ex-ck2-1-q8",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Lời văn 2 bước phạm vi 1000",
+          "level": 3,
+          "termTag": "ck2",
+          "part": 2,
+          "points": 2.0,
+          "examNumber": 8,
+          "kind": "two-step",
+          "prompt": "Thư viện trường có 245 quyển sách khoa học. Số quyển truyện thiếu nhi nhiều hơn sách khoa học 120 quyển. Hỏi thư viện có tất cả bao nhiêu quyển cả hai loại?",
+          "answer": "610",
+          "unit": "quyển",
+          "visual": {
+            "type": "bar-model",
+            "mode": "compare-total",
+            "row1": { "label": "Sách KH", "value": 245 },
+            "row2": { "label": "Truyện TN", "value": 365, "diffText": "+120" },
+            "totalQuestion": "Cả hai = ? quyển"
+          },
+          "steps": [
+            {
+              "label": "Bước 1 — Số quyển truyện thiếu nhi là",
+              "answer": "365",
+              "unit": "quyển",
+              "points": 1.0,
+              "mathCheck": { "a": 245, "b": 120, "op": "+", "expected": 365 }
+            },
+            {
+              "label": "Bước 2 — Cả hai loại có tất cả",
+              "answer": "610",
+              "unit": "quyển",
+              "points": 1.0,
+              "mathCheck": { "a": 245, "b": 365, "op": "+", "expected": 610 }
+            }
+          ],
+          "hints": [
+            "Bước 1 tìm số truyện thiếu nhi: 245 + 120.",
+            "Bước 2 cộng số sách khoa học và truyện thiếu nhi.",
+            "Đặt tính cẩn thận phép cộng 245 + 365 nhé!"
+          ],
+          "explanation": "Bước 1: Truyện thiếu nhi có 245 + 120 = 365 (quyển). Bước 2: Cả hai loại có 245 + 365 = 610 (quyển)."
+        },
+        {
+          "id": "ex-ck2-1-q9",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Dãy số quy luật",
+          "level": 4,
+          "termTag": "ck2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 9,
+          "kind": "numpad",
+          "prompt": "Tìm số thích hợp điền vào dấu ? của dãy số: 3, 5, 8, 12, 17, ?",
+          "answer": "23",
+          "mathCheck": { "a": 17, "b": 6, "op": "+", "expected": 23 },
+          "hints": [
+            "Tính khoảng cách giữa hai số liên tiếp: +2, +3, +4, +5.",
+            "Khoảng cách tăng dần từng 1 đơn vị nên bước tiếp theo là +6.",
+            "Tính 17 + 6 nhé!"
+          ],
+          "explanation": "Quy luật cộng tăng dần +2, +3, +4, +5, +6 → 17 + 6 = 23."
+        },
+        {
+          "id": "ex-ck2-1-q10",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Cân thăng bằng bắc cầu",
+          "level": 4,
+          "termTag": "ck2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 10,
+          "kind": "numpad",
+          "prompt": "Quan sát 2 chiếc cân thăng bằng: 1 quả dưa nặng bằng 2 quả cam; 1 quả cam nặng bằng 4 quả táo. Hỏi 2 quả dưa nặng bằng bao nhiêu quả táo?",
+          "answer": "16",
+          "unit": "quả",
+          "mathCheck": { "a": 8, "b": 2, "op": "*", "expected": 16 },
+          "visual": {
+            "type": "balance-scale",
+            "mode": "substitution",
+            "leftItems": ["melon"],
+            "rightItems": ["orange", "orange"],
+            "secondLeftItems": ["orange"],
+            "secondRightItems": [{ "kind": "weight", "label": "4 táo" }]
+          },
+          "hints": [
+            "Đổi 1 quả dưa trước: 1 quả dưa = 2 quả cam = 4 + 4 = 8 quả táo.",
+            "Đề hỏi 2 QUẢ DƯA (không phải 1 quả nhé!).",
+            "Gấp đôi 8 quả táo lên: 8 + 8!"
+          ],
+          "explanation": "1 quả dưa = 2 × 4 = 8 quả táo. Vậy 2 quả dưa nặng bằng 8 × 2 = 16 (quả táo)."
+        }
+      ]
+    },
+    {
+      "id": "ck2-de-2",
+      "term": "ck2",
+      "title": "Đề Tuyển Chọn số 2 — Luyện bẫy hay gặp",
+      "subtitle": "Cuối HK2 · Tính thứ sau 16 ngày, bảo toàn hiệu, hiệu max–min có số 0 & hộp bi chắc chắn trúng",
+      "isCurated": true,
+      "durationMinutes": 40,
+      "totalPoints": 10,
+      "questions": [
+        {
+          "id": "ex-ck2-2-q1",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Số lớn nhất 3 chữ số khác nhau",
+          "level": 2,
+          "termTag": "ck2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 1,
+          "kind": "mcq",
+          "prompt": "Hiệu của số lớn nhất có 3 chữ số KHÁC NHAU và số tròn trăm bé nhất (100) là:",
+          "options": ["887", "899", "888", "787"],
+          "answer": "887",
+          "mathCheck": { "a": 987, "b": 100, "op": "-", "expected": 887 },
+          "hints": [
+            "Cẩn thận nhé: số lớn nhất có 3 chữ số KHÁC NHAU là 987 (không phải 999).",
+            "Số tròn trăm bé nhất là 100.",
+            "Tính nhẩm 987 - 100!"
+          ],
+          "explanation": "Số lớn nhất có 3 chữ số khác nhau là 987. Hiệu là 987 - 100 = 887."
+        },
+        {
+          "id": "ex-ck2-2-q2",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Tính thứ sau nhiều ngày",
+          "level": 3,
+          "termTag": "ck2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 2,
+          "kind": "mcq",
+          "prompt": "Hôm nay là Thứ Năm. Hỏi đúng 16 ngày nữa sẽ là thứ mấy?",
+          "options": ["Thứ Sáu", "Thứ Bảy", "Chủ Nhật", "Thứ Hai"],
+          "answer": "Thứ Bảy",
+          "hints": [
+            "2 tuần lễ là 14 ngày — sau 14 ngày vẫn quay lại đúng Thứ Năm.",
+            "16 ngày = 14 ngày + 2 ngày lẻ.",
+            "Đếm tiến thêm 2 ngày sau Thứ Năm nhé!"
+          ],
+          "explanation": "16 = 14 (2 tuần) + 2 ngày. Đếm tiến 2 ngày từ Thứ Năm → Thứ Sáu → Thứ Bảy."
+        },
+        {
+          "id": "ex-ck2-2-q3",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Đổi đơn vị m, dm",
+          "level": 2,
+          "termTag": "ck2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 3,
+          "kind": "mcq",
+          "prompt": "Đổi sang đơn vị đề-xi-mét: 6 m 4 dm = ? dm",
+          "options": ["604 dm", "64 dm", "46 dm", "10 dm"],
+          "answer": "64 dm",
+          "mathCheck": { "a": 60, "b": 4, "op": "+", "expected": 64 },
+          "hints": [
+            "1 m = 10 dm, nên 6 m = 60 dm.",
+            "Cộng thêm 4 dm.",
+            "Tính 60 + 4 nhé!"
+          ],
+          "explanation": "6 m 4 dm = 60 dm + 4 dm = 64 dm."
+        },
+        {
+          "id": "ex-ck2-2-q4",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Bảo toàn hiệu khi tính nhanh",
+          "level": 3,
+          "termTag": "ck2",
+          "part": 1,
+          "points": 0.75,
+          "examNumber": 4,
+          "kind": "mcq",
+          "prompt": "Tính nhanh không cần cộng: (78 + 29) - (48 + 29) = ?",
+          "options": ["20", "30", "40", "58"],
+          "answer": "30",
+          "mathCheck": { "a": 78, "b": 48, "op": "-", "expected": 30 },
+          "hints": [
+            "Cả hai ngoặc đều có chung + 29.",
+            "Cùng bỏ + 29 đi thì hiệu không đổi.",
+            "Tính nhẩm 78 - 48 là chọn được ngay!"
+          ],
+          "explanation": "(78 + 29) - (48 + 29) = 78 - 48 = 30."
+        },
+        {
+          "id": "ex-ck2-2-q5",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Đặt tính trừ 3 chữ số",
+          "level": 3,
+          "termTag": "ck2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 5,
+          "kind": "column-math",
+          "prompt": "Đặt tính rồi tính phép trừ số có 3 chữ số: 672 - 238 = ?",
+          "answer": "434",
+          "mathCheck": { "a": 672, "b": 238, "op": "-", "expected": 434 },
+          "columnProblem": { "a": 672, "b": 238, "op": "-", "carry": true, "answer": 434 },
+          "hints": [
+            "Hàng đơn vị: 12 - 8 = 4, viết 4 nhớ mượn 1.",
+            "Hàng chục: 7 - (3 + 1) = 3.",
+            "Hàng trăm: 6 - 2 rồi ghép 3 hàng lại!"
+          ],
+          "explanation": "12 - 8 = 4 nhớ 1; 7 - 4 = 3; 6 - 2 = 4 → 672 - 238 = 434."
+        },
+        {
+          "id": "ex-ck2-2-q6",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Xem lịch vắt cuối tháng",
+          "level": 3,
+          "termTag": "ck2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 6,
+          "kind": "numpad",
+          "prompt": "Tháng 6 có đúng 30 ngày. Ngày 28 tháng 6 là Chủ Nhật. Hỏi Chủ Nhật tuần sau là ngày mấy tháng 7?",
+          "answer": "5",
+          "mathCheck": { "a": 35, "b": 30, "op": "-", "expected": 5 },
+          "hints": [
+            "Cộng thêm 7 ngày: 28 + 7 = 35.",
+            "Tháng 6 chỉ có 30 ngày nên lấy 35 trừ đi 30.",
+            "Tính 35 - 30 để tìm ngày tháng 7!"
+          ],
+          "explanation": "28 + 7 = 35; trừ 30 ngày của tháng 6 được ngày 5 tháng 7."
+        },
+        {
+          "id": "ex-ck2-2-q7",
+          "subject": "math",
+          "trackId": "track-2",
+          "topic": "Tính nhanh 4 số ghép đôi",
+          "level": 3,
+          "termTag": "ck2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 7,
+          "kind": "numpad",
+          "prompt": "Tính nhanh bằng cách ghép hai cặp tròn chục: 16 + 27 + 34 + 23 = ?",
+          "answer": "100",
+          "hints": [
+            "Cặp 1: ghép 16 + 34 = 50.",
+            "Cặp 2: ghép 27 + 23 = 50.",
+            "Cộng hai số tròn chục 50 + 50!"
+          ],
+          "explanation": "(16 + 34) + (27 + 23) = 50 + 50 = 100."
+        },
+        {
+          "id": "ex-ck2-2-q8",
+          "subject": "math",
+          "trackId": "track-3",
+          "topic": "Lời văn 2 bước phạm vi 1000",
+          "level": 3,
+          "termTag": "ck2",
+          "part": 2,
+          "points": 2.0,
+          "examNumber": 8,
+          "kind": "two-step",
+          "prompt": "Vườn nhà bác Hùng thu hoạch được 360 kg cam. Số ki-lô-gam quýt ít hơn cam 125 kg. Hỏi bác Hùng thu hoạch được tất cả bao nhiêu ki-lô-gam cả cam và quýt?",
+          "answer": "595",
+          "unit": "kg",
+          "visual": {
+            "type": "bar-model",
+            "mode": "compare-total",
+            "row1": { "label": "Cam", "value": 360 },
+            "row2": { "label": "Quýt", "value": 235, "diffText": "-125" },
+            "totalQuestion": "Cả hai = ? kg"
+          },
+          "steps": [
+            {
+              "label": "Bước 1 — Số ki-lô-gam quýt thu hoạch được là",
+              "answer": "235",
+              "unit": "kg",
+              "points": 1.0,
+              "mathCheck": { "a": 360, "b": 125, "op": "-", "expected": 235 }
+            },
+            {
+              "label": "Bước 2 — Cả cam và quýt thu hoạch được tất cả",
+              "answer": "595",
+              "unit": "kg",
+              "points": 1.0,
+              "mathCheck": { "a": 360, "b": 235, "op": "+", "expected": 595 }
+            }
+          ],
+          "hints": [
+            "Bước 1 tìm số kg quýt: 360 - 125.",
+            "Bước 2 cộng số kg cam và quýt.",
+            "Kiểm tra lại phép trừ 360 - 125 ở hàng đơn vị có mượn 1 nhé!"
+          ],
+          "explanation": "Bước 1: Số kg quýt là 360 - 125 = 235 (kg). Bước 2: Tổng cam và quýt là 360 + 235 = 595 (kg)."
+        },
+        {
+          "id": "ex-ck2-2-q9",
+          "subject": "math",
+          "trackId": "track-1",
+          "topic": "Thám tử: Hiệu số lớn nhất & bé nhất",
+          "level": 4,
+          "termTag": "ck2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 9,
+          "kind": "numpad",
+          "prompt": "Từ ba thẻ số [0], [3], [8], lập số LỚN NHẤT và số BÉ NHẤT có 3 chữ số khác nhau. Tính hiệu của hai số đó.",
+          "answer": "522",
+          "mathCheck": { "a": 830, "b": 308, "op": "-", "expected": 522 },
+          "hints": [
+            "Số lớn nhất là 830.",
+            "Chú ý thẻ 0 không đứng hàng trăm được: số bé nhất là 308.",
+            "Đặt tính trừ 830 - 308 nhé!"
+          ],
+          "explanation": "Số lớn nhất là 830, số bé nhất là 308. Hiệu là 830 - 308 = 522."
+        },
+        {
+          "id": "ex-ck2-2-q10",
+          "subject": "math",
+          "trackId": "track-4",
+          "topic": "Thám tử: Hộp bi chắc chắn trúng",
+          "level": 4,
+          "termTag": "ck2",
+          "part": 2,
+          "points": 1.0,
+          "examNumber": 10,
+          "kind": "numpad",
+          "prompt": "Trong hộp kín có 7 viên bi đỏ và 9 viên bi xanh. Không nhìn vào hộp, cần lấy ra ít nhất bao nhiêu viên bi để CHẮC CHẮN có ít nhất 1 viên bi đỏ?",
+          "answer": "10",
+          "unit": "viên",
+          "mathCheck": { "a": 9, "b": 1, "op": "+", "expected": 10 },
+          "hints": [
+            "Xét trường hợp xui nhất: bốc mãi toàn ra bi xanh!",
+            "Có 9 viên bi xanh, nếu bốc hết cả 9 viên vẫn chưa có viên bi đỏ nào.",
+            "Lấy thêm đúng 1 viên nữa từ 9 viên thì chắc chắn trúng bi đỏ!"
+          ],
+          "explanation": "Trường hợp xấu nhất lấy hết 9 bi xanh, thêm 1 viên nữa (9 + 1 = 10 viên) chắc chắn có ít nhất 1 viên bi đỏ."
+        }
+      ]
+    }
+  ]
+}

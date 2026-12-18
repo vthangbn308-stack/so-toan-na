@@ -252,7 +252,7 @@ export default function ShopAndMatchGame({
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-4">
+    <div className="w-full max-w-4xl mx-auto space-y-3">
       {/* Chọn 1 trong 2 chế độ: Cửa hàng nhỏ | Ghép cặp biểu thức */}
       <div className="flex justify-center">
         <div className="inline-flex bg-[var(--bg-surface)] p-1 rounded-2xl border border-[var(--border-soft)]">
@@ -320,104 +320,114 @@ export default function ShopAndMatchGame({
             </div>
           </div>
         ) : (
-          <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-soft)] p-5 sm:p-6 space-y-5">
-            {/* Quầy hàng nhỏ với bảng giá rõ ràng */}
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-              {SHOP_ITEMS.map((item) => {
-                const picked = currentShop.buyIds.includes(item.id);
-                return (
+          <div className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-soft)] p-4 sm:p-5">
+            <div className="grid grid-cols-1 min-[960px]:grid-cols-[1.12fr_0.88fr] gap-4 min-[960px]:gap-5 items-start">
+              {/* Cột trái: Quầy hàng + Đơn hàng + Phản hồi */}
+              <div className="space-y-3.5">
+                <div className="grid grid-cols-3 gap-2">
+                  {SHOP_ITEMS.map((item) => {
+                    const picked = currentShop.buyIds.includes(item.id);
+                    return (
+                      <div
+                        key={item.id}
+                        className={`rounded-2xl border-2 p-2 text-center transition ${
+                          picked
+                            ? 'bg-[var(--primary-soft)] border-[var(--primary)] scale-[1.02]'
+                            : 'bg-[var(--bg-paper)] border-[var(--border-soft)] opacity-75'
+                        }`}
+                      >
+                        <span
+                          className="w-6 h-6 rounded-full mx-auto mb-1 block"
+                          style={{ backgroundColor: item.color }}
+                        />
+                        <div className="text-[11px] font-bold text-[var(--text-main)] leading-tight">
+                          {item.name}
+                        </div>
+                        <div className="text-xs font-extrabold text-[var(--accent-ink)] mt-0.5 tabular-nums">
+                          {item.price} xu
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div>
+                  <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[var(--primary-soft)] text-[var(--primary-ink)]">
+                    Đơn hàng {shopIdx + 1}/{SHOP_CHALLENGES.length} · Bậc {currentShop.level}
+                  </span>
+                  <h3 className="text-base sm:text-lg font-extrabold text-[var(--text-main)] mt-1.5 leading-snug">
+                    {currentShop.prompt}
+                  </h3>
+                </div>
+
+                {shopFeedback && (
                   <div
-                    key={item.id}
-                    className={`rounded-2xl border-2 p-2.5 text-center transition ${
-                      picked
-                        ? 'bg-[var(--primary-soft)] border-[var(--primary)] scale-[1.03]'
-                        : 'bg-[var(--bg-paper)] border-[var(--border-soft)] opacity-75'
+                    className={`rounded-2xl p-3 text-sm border animate-gentle-pop ${
+                      shopStatus === 'correct'
+                        ? 'bg-[var(--success-soft)] border-[var(--success)]/40 text-[var(--text-main)]'
+                        : 'bg-[var(--warning-bg)] border-[var(--warning-border)] text-[var(--text-main)]'
                     }`}
                   >
-                    <span
-                      className="w-7 h-7 rounded-full mx-auto mb-1.5 block"
-                      style={{ backgroundColor: item.color }}
-                    />
-                    <div className="text-[11px] font-bold text-[var(--text-main)] leading-tight">
-                      {item.name}
-                    </div>
-                    <div className="text-xs font-extrabold text-[var(--accent-ink)] mt-0.5 tabular-nums">
-                      {item.price} xu
-                    </div>
+                    {shopStarNote && (
+                      <div className="font-extrabold text-[var(--primary-ink)] mb-0.5">{shopStarNote}</div>
+                    )}
+                    <p>{shopFeedback}</p>
                   </div>
-                );
-              })}
-            </div>
-
-            <div>
-              <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[var(--primary-soft)] text-[var(--primary-ink)]">
-                Đơn hàng {shopIdx + 1}/{SHOP_CHALLENGES.length} · Bậc {currentShop.level}
-              </span>
-              <h3 className="text-base sm:text-lg font-extrabold text-[var(--text-main)] mt-1.5 leading-snug">
-                {currentShop.prompt}
-              </h3>
-            </div>
-
-            <NumPad
-              value={shopInput}
-              unit={currentShop.unit}
-              disabled={shopStatus === 'correct'}
-              status={shopStatus}
-              onChange={(v) => {
-                setShopInput(v);
-                if (shopStatus === 'wrong') setShopStatus('idle');
-              }}
-              onSubmit={handleCheckShop}
-            />
-
-            {shopFeedback && (
-              <div
-                className={`rounded-2xl p-3.5 text-sm border animate-gentle-pop ${
-                  shopStatus === 'correct'
-                    ? 'bg-[var(--success-soft)] border-[var(--success)]/40 text-[var(--text-main)]'
-                    : 'bg-[var(--warning-soft)] border-[var(--warning)]/40 text-[var(--text-main)]'
-                }`}
-              >
-                {shopStarNote && (
-                  <div className="font-extrabold text-[var(--primary-ink)] mb-0.5">{shopStarNote}</div>
                 )}
-                <p>{shopFeedback}</p>
               </div>
-            )}
 
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  playTap();
-                  onOpenHint?.();
-                }}
-                className="touch-target rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-paper)] text-sm font-bold flex items-center justify-center gap-1.5"
-              >
-                <Lightbulb className="w-4 h-4 text-[var(--accent)]" />
-                Gợi ý
-              </button>
+              {/* Cột phải: NumPad gọn + 2 nút hành động */}
+              <div className="space-y-3">
+                <NumPad
+                  value={shopInput}
+                  unit={currentShop.unit}
+                  compact
+                  disabled={shopStatus === 'correct'}
+                  status={shopStatus}
+                  onChange={(v) => {
+                    setShopInput(v);
+                    if (shopStatus === 'wrong') setShopStatus('idle');
+                  }}
+                  onSubmit={handleCheckShop}
+                />
 
-              {shopStatus === 'correct' ? (
-                <button
-                  type="button"
-                  onClick={handleNextShop}
-                  className="touch-target rounded-2xl bg-[var(--primary)] text-white text-sm font-bold flex items-center justify-center gap-1.5"
-                >
-                  <span>{shopIdx + 1 >= SHOP_CHALLENGES.length ? 'Xong ca bán hàng' : 'Đơn tiếp theo'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  disabled={!shopInput.trim()}
-                  onClick={handleCheckShop}
-                  className="touch-target rounded-2xl bg-[var(--primary)] disabled:opacity-45 text-white text-sm font-bold flex items-center justify-center gap-1.5"
-                >
-                  <Check className="w-4 h-4" />
-                  Kiểm tra
-                </button>
-              )}
+                <div className="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playTap();
+                      onOpenHint?.();
+                    }}
+                    className="touch-target rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-paper)] text-sm font-bold flex items-center justify-center gap-1.5"
+                  >
+                    <Lightbulb className="w-4 h-4 text-[var(--accent)]" />
+                    Gợi ý
+                  </button>
+
+                  {shopStatus === 'correct' ? (
+                    <button
+                      type="button"
+                      onClick={handleNextShop}
+                      className="touch-target rounded-2xl bg-[var(--primary)] text-white text-sm font-bold flex items-center justify-center gap-1.5"
+                    >
+                      <span>
+                        {shopIdx + 1 >= SHOP_CHALLENGES.length ? 'Xong ca bán hàng' : 'Đơn tiếp theo'}
+                      </span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={!shopInput.trim()}
+                      onClick={handleCheckShop}
+                      className="touch-target rounded-2xl bg-[var(--primary)] disabled:opacity-45 text-white text-sm font-bold flex items-center justify-center gap-1.5"
+                    >
+                      <Check className="w-4 h-4" />
+                      Kiểm tra
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         ))}
@@ -564,6 +574,20 @@ export default function ShopAndMatchGame({
                 {matchFeedback}
               </div>
             )}
+
+            <div className="flex justify-center pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  playTap();
+                  onOpenHint?.();
+                }}
+                className="touch-target px-5 rounded-2xl border border-[var(--border-soft)] bg-[var(--bg-paper)] hover:border-[var(--primary)] text-sm font-bold text-[var(--text-main)] inline-flex items-center gap-1.5"
+              >
+                <Lightbulb className="w-4 h-4 text-[var(--accent)]" />
+                Gợi ý cách ghép cặp
+              </button>
+            </div>
 
             {dragging && (
               <div

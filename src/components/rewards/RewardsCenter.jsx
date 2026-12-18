@@ -61,9 +61,9 @@ export default function RewardsCenter({
               <h2 className="text-lg font-extrabold text-[var(--text-main)]">
                 Cửa hàng &amp; Quà của {settings.childName}
               </h2>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--warning-soft)] text-[#8A5A12] text-sm font-extrabold tabular-nums">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--warning-bg)] text-[var(--warning-ink)] border border-[var(--warning-border)] text-sm font-extrabold tabular-nums">
                 <Star className="w-4 h-4 text-[var(--warning)] fill-[var(--warning)]" />
-                {progress.stars} ⭐
+                {progress.stars}
               </span>
             </div>
 
@@ -97,9 +97,9 @@ export default function RewardsCenter({
           {/* 4 Tab tương ứng 4 Tầng thưởng */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-[var(--bg-paper)] p-1 rounded-2xl border border-[var(--border-soft)]">
             {[
-              { id: 'tier1', label: 'Phòng đọc & Phụ kiện', icon: Home },
-              { id: 'tier2', label: 'Cửa sổ & Giao diện', icon: Sparkles },
-              { id: 'tier3', label: 'Phiếu quà ngoài đời', icon: Ticket },
+              { id: 'tier1', label: 'Phòng đọc', icon: Home },
+              { id: 'tier2', label: 'Cửa sổ & Màu', icon: Sparkles },
+              { id: 'tier3', label: 'Phiếu quà', icon: Ticket },
               { id: 'tier4', label: 'Hộ chiếu Tem', icon: Award },
             ].map((t) => {
               const Icon = t.icon;
@@ -144,7 +144,7 @@ export default function RewardsCenter({
                 <h3 className="text-sm font-extrabold text-[var(--text-main)]">
                   Phụ kiện nhân vật (20–50 ⭐)
                 </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {ACCESSORIES_CATALOG.map((acc) => {
                     const owned = (progress.unlockedAccessories || ['none']).includes(acc.id);
                     const equipped = progress.equippedAccessory === acc.id;
@@ -159,10 +159,10 @@ export default function RewardsCenter({
                         <div className="flex items-center gap-2.5 min-w-0">
                           <MascotSVG type={settings.mascot} accessory={acc.id} size={46} className="shrink-0" />
                           <div className="min-w-0">
-                            <div className="text-sm font-bold text-[var(--text-main)] truncate">
+                            <div className="text-sm font-bold text-[var(--text-main)] leading-snug">
                               {acc.name}
                             </div>
-                            <div className="text-[11px] text-[var(--text-secondary)] truncate">
+                            <div className="text-[11px] text-[var(--text-secondary)] leading-snug">
                               {acc.note}
                             </div>
                           </div>

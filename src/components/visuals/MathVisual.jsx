@@ -2,17 +2,30 @@ import React from 'react';
 import TenFrameSVG from './TenFrameSVG.jsx';
 import BarModelSVG from './BarModelSVG.jsx';
 import ClockSVG from './ClockSVG.jsx';
+import RulerSVG from './RulerSVG.jsx';
+import TriangleCountSVG from './TriangleCountSVG.jsx';
+import BalanceScaleSVG from './BalanceScaleSVG.jsx';
 
 /**
  * Bộ hiển thị minh họa Toán học SVG sắc nét 100% từ dữ liệu:
- * ten-frame, bar-model, clock, column-card, polyline, balance-scale, shape-count
+ * ten-frame, bar-model, clock, column-card, polyline, balance-scale, shape-count, triangle-count, ruler
  */
 export default function MathVisual({ visual, compact = false }) {
   if (!visual || !visual.type) return null;
 
   switch (visual.type) {
     case 'ten-frame':
-      return <TenFrameSVG a={visual.a} b={visual.b} op={visual.op} caption={visual.caption} />;
+      return (
+        <TenFrameSVG
+          a={visual.a}
+          b={visual.b}
+          op={visual.op}
+          mode={visual.mode}
+          hideSecondGroup={visual.hideSecondGroup}
+          targetTotal={visual.targetTotal}
+          caption={visual.caption}
+        />
+      );
     case 'bar-model':
       return <BarModelSVG {...visual} />;
     case 'clock':
@@ -29,9 +42,18 @@ export default function MathVisual({ visual, compact = false }) {
     case 'polyline':
       return <PolylineVisual {...visual} />;
     case 'balance-scale':
-      return <BalanceScaleVisual {...visual} />;
+      return <BalanceScaleSVG {...visual} />;
+    case 'triangle-count':
     case 'shape-count':
-      return <ShapeCountVisual {...visual} />;
+      return (
+        <TriangleCountSVG
+          parts={visual.parts || 3}
+          showNumbers={visual.showNumbers !== false}
+          caption={visual.caption}
+        />
+      );
+    case 'ruler':
+      return <RulerSVG {...visual} />;
     default:
       return null;
   }
@@ -131,88 +153,5 @@ function PolylineVisual({ points = ['A', 'B', 'C', 'D'], lengths = [14, 25, 16],
         );
       })}
     </svg>
-  );
-}
-
-function FruitIcon({ kind, cx, cy }) {
-  if (kind === 'orange') {
-    return (
-      <g>
-        <circle cx={cx} cy={cy} r="12" fill="#E8985E" stroke="#8C4F20" strokeWidth="1.8" />
-        <ellipse cx={cx + 3} cy={cy - 13} rx="4" ry="2" fill="#6B9A84" />
-      </g>
-    );
-  }
-  return (
-    <g>
-      <circle cx={cx} cy={cy} r="12" fill="#D96B6B" stroke="#7A2D2D" strokeWidth="1.8" />
-      <path d={`M ${cx} ${cy - 12} Q ${cx + 2} ${cy - 18} ${cx + 6} ${cy - 17}`} stroke="#5A8772" strokeWidth="2" strokeLinecap="round" fill="none" />
-    </g>
-  );
-}
-
-function BalanceRow({ items, rightValue, label }) {
-  return (
-    <svg viewBox="0 0 300 92" className="w-full max-w-[270px] h-auto">
-      {/* Trụ tam giác */}
-      <polygon points="150,54 134,84 166,84" fill="var(--border-strong)" />
-      {/* Thanh đòn cân ngang */}
-      <line x1="42" y1="54" x2="258" y2="54" stroke="var(--text-main)" strokeWidth="3.5" strokeLinecap="round" />
-      {/* Đĩa trái & đĩa phải */}
-      <line x1="30" y1="50" x2="108" y2="50" stroke="var(--primary)" strokeWidth="4" strokeLinecap="round" />
-      <line x1="192" y1="50" x2="270" y2="50" stroke="var(--primary)" strokeWidth="4" strokeLinecap="round" />
-
-      {items.map((kind, i) => {
-        const startX = items.length === 1 ? 69 : 52 + i * 34;
-        return <FruitIcon key={i} kind={kind} cx={startX} cy={34} />;
-      })}
-
-      <rect x="210" y="18" width="42" height="30" rx="8" fill="var(--primary-soft)" stroke="var(--primary)" strokeWidth="2" />
-      <text x="231" y="38" textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--primary-ink)">
-        {rightValue}
-      </text>
-      {label && (
-        <text x="150" y="14" textAnchor="middle" fontSize="11" fontWeight="700" fill="var(--text-muted)">
-          {label}
-        </text>
-      )}
-    </svg>
-  );
-}
-
-function BalanceScaleVisual({ leftItems = ['apple', 'apple'], rightValue = 10, secondLeftItems = null, secondRightValue = null, caption = '' }) {
-  return (
-    <div className="flex flex-col items-center gap-2 w-full">
-      <div className="flex flex-wrap items-center justify-center gap-4 w-full">
-        <BalanceRow items={leftItems} rightValue={rightValue} label="Cân 1" />
-        {secondLeftItems && (
-          <BalanceRow items={secondLeftItems} rightValue={secondRightValue} label="Cân 2" />
-        )}
-      </div>
-      {caption && <p className="text-sm font-bold text-[var(--primary-ink)] text-center">{caption}</p>}
-    </div>
-  );
-}
-
-function ShapeCountVisual({ caption = '' }) {
-  return (
-    <div className="flex flex-col items-center gap-1.5 w-full">
-      <svg viewBox="0 0 320 154" className="w-full max-w-[300px] h-auto" role="img" aria-label="Hình tam giác chia 3 phần">
-        <polygon
-          points="160,16 32,138 288,138"
-          fill="var(--primary-soft)"
-          stroke="var(--primary)"
-          strokeWidth="3"
-          strokeLinejoin="round"
-        />
-        <line x1="160" y1="16" x2="117" y2="138" stroke="var(--primary)" strokeWidth="2.6" />
-        <line x1="160" y1="16" x2="203" y2="138" stroke="var(--primary)" strokeWidth="2.6" />
-
-        <text x="98" y="114" textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--primary-ink)">1</text>
-        <text x="160" y="114" textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--accent-ink)">2</text>
-        <text x="222" y="114" textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--primary-ink)">3</text>
-      </svg>
-      {caption && <p className="text-xs sm:text-sm font-bold text-[var(--text-secondary)] text-center">{caption}</p>}
-    </div>
   );
 }

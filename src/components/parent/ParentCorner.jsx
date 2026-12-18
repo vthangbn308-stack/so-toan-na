@@ -22,6 +22,8 @@ import {
   Loader2,
   CheckCircle2,
   RotateCcw,
+  ClipboardCheck,
+  Printer,
 } from 'lucide-react';
 import MascotSVG, { MASCOTS } from '../visuals/MascotSVG.jsx';
 import { LEVEL_META, validateMathPack } from '../../data/schema.js';
@@ -31,13 +33,15 @@ import {
   getWeeklyStats,
   parseBackupPayload,
 } from '../../store/appStore.js';
-import { getErrorBookSummary, getTopWeakTopics } from '../../engines/spacedRepetition.js';
+import { getErrorBookSummary, getTopWeakTopics, isEntryDueToday } from '../../engines/spacedRepetition.js';
 import { getViVoiceAvailable } from '../../engines/speechEngine.js';
 import { verifyMathQuestion } from '../../engines/problemGenerator.js';
+import { EXAM_TERMS, EXAM_TERM_MAP, validateExamJSON } from '../../engines/examGenerator.js';
 import {
   SAMPLE_IMPORT_JSON,
   TRACK_DESCRIPTIONS,
   buildCopyPastePrompt,
+  buildExamCopyPastePrompt,
 } from '../../engines/promptBuilder.js';
 import {
   fetchGeminiModels,
@@ -62,6 +66,7 @@ export default function ParentCorner({
   progress,
   allQuestions,
   customPacks = [],
+  customExams = [],
   onClose,
   onUpdateSettings,
   onApproveCoupon,
@@ -69,6 +74,9 @@ export default function ParentCorner({
   onSaveCoupons,
   onAddCustomPack,
   onDeleteCustomPack,
+  onAddCustomExam,
+  onDeleteCustomExam,
+  onPrintExam,
   onRestoreBackup,
   onResetPracticeProgress,
   onFactoryResetAll,
@@ -82,7 +90,12 @@ export default function ParentCorner({
   const [newTitle, setNewTitle] = useState('');
   const [newCost, setNewCost] = useState('200');
 
-  // Tab 4: Quản lý đề (Prompt Copy–Paste, Nhập JSON, Gemini BYOK, Sao lưu)
+  // Tab 2: Xem lại tờ bài làm thi thử
+  const [inspectExamRecord, setInspectExamRecord] = useState(null);
+
+  // Tab 4: Quản lý đề (Gói luyện tập vs Đề thi 10 câu JSON, Gemini BYOK)
+  const [manageMode, setManageMode] = useState('pack'); // 'pack' | 'exam'
+  const [examTermForPrompt, setExamTermForPrompt] = useState('ck1');
   const [genTrackId, setGenTrackId] = useState('track-2');
   const [genLevel, setGenLevel] = useState(3);
   const [genCount, setGenCount] = useState(10);
@@ -125,18 +138,26 @@ export default function ParentCorner({
 
   const weekly = useMemo(() => getWeeklyStats(progress.weeklyLog), [progress.weeklyLog]);
   const weakTopics = useMemo(() => getTopWeakTopics(progress.topicStats, 2), [progress.topicStats]);
-  const errorSummary = useMemo(() => getErrorBookSummary(progress.errorBook), [progress.errorBook]);
+  const errorSummary = useMemo(
+    () => getErrorBookSummary(progress.errorBook, allQuestions),
+    [progress.errorBook, allQuestions]
+  );
   const hasViVoice = useMemo(() => getViVoiceAvailable(), [open]);
 
   const generatedPrompt = useMemo(
     () =>
-      buildCopyPastePrompt({
-        trackId: genTrackId,
-        level: genLevel,
-        count: genCount,
-        childName: settings.childName,
-      }),
-    [genTrackId, genLevel, genCount, settings.childName]
+      manageMode === 'exam'
+        ? buildExamCopyPastePrompt({
+            term: examTermForPrompt,
+            childName: settings.childName,
+          })
+        : buildCopyPastePrompt({
+            trackId: genTrackId,
+            level: genLevel,
+            count: genCount,
+            childName: settings.childName,
+          }),
+    [manageMode, examTermForPrompt, genTrackId, genLevel, genCount, settings.childName]
   );
 
   if (!open) return null;
@@ -202,6 +223,24 @@ export default function ParentCorner({
       let cleaned = String(raw || '').trim();
       cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
       const parsed = JSON.parse(cleaned);
+
+      if (manageMode === 'exam') {
+        const res = validateExamJSON(parsed);
+        if (!res.valid) {
+          setJsonStatus({ type: 'error', text: res.errors.join(' ') });
+          return;
+        }
+        onAddCustomExam?.(res.exam);
+        playCorrect();
+        setJsonInput('');
+        setJsonStatus({
+          type: 'ok',
+          text: `Đã kiểm duyệt đủ 10 câu (đúng 10.0đ) & lưu Đề thi "${res.exam.title}" vào Phòng Thi Thử!`,
+          warnings: res.warnings,
+        });
+        return;
+      }
+
       const res = validateMathPack(
         {
           ...(Array.isArray(parsed) ? { questions: parsed } : parsed),
@@ -289,7 +328,7 @@ export default function ParentCorner({
   /* ---- Sao lưu & Khôi phục JSON ---- */
   const handleExportBackup = () => {
     playTap();
-    const payload = createBackupPayload(settings, progress, customPacks);
+    const payload = createBackupPayload(settings, progress, customPacks, customExams);
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json;charset=utf-8',
     });
@@ -301,7 +340,7 @@ export default function ParentCorner({
     URL.revokeObjectURL(url);
     setBackupMsg({
       type: 'ok',
-      text: `Đã xuất file sao lưu (${progress.stars} ⭐, ${customPacks.length} gói đề mở rộng; không kèm API Key).`,
+      text: `Đã xuất file sao lưu (${progress.stars} ⭐, ${(progress.examHistory || []).length} bài thi, ${customPacks.length} gói đề & ${customExams.length} đề thi tự nhập; không kèm API Key).`,
     });
   };
 
@@ -433,7 +472,7 @@ export default function ParentCorner({
                 icon: Ticket,
               },
               { id: 'manage', label: 'Đề & AI', icon: Sparkles },
-              { id: 'backup', label: 'Sao lưu & JSON', icon: Download },
+              { id: 'backup', label: 'Sao lưu', icon: Download },
             ].map((t) => {
               const Icon = t.icon;
               return (
@@ -648,7 +687,7 @@ export default function ParentCorner({
                   { label: 'Số câu 7 ngày qua', value: weekly.count },
                   { label: 'Tỉ lệ đúng tuần này', value: `${weekly.accuracy}%` },
                   { label: 'Chuỗi ngày (Streak)', value: `${progress.streak} ngày` },
-                  { label: 'Đang chờ Sổ lỗi', value: `${errorSummary.total} câu` },
+                  { label: 'Sổ lỗi (hôm nay / tổng)', value: `${errorSummary.dueCount}/${errorSummary.totalCount}` },
                 ].map((c) => (
                   <div
                     key={c.label}
@@ -702,6 +741,9 @@ export default function ParentCorner({
                   <div className="space-y-2 max-h-60 overflow-y-auto">
                     {errorSummary.entries.map((entry) => {
                       const q = qMap.get(entry.questionId);
+                      const displayPrompt =
+                        entry.questionSnapshot?.prompt || q?.prompt || `Câu thuộc dạng ${entry.topic}`;
+                      const dueNow = isEntryDueToday(entry);
                       return (
                         <div
                           key={entry.questionId}
@@ -712,12 +754,84 @@ export default function ParentCorner({
                               {entry.topic} · Bậc {entry.level}
                             </div>
                             <div className="text-xs text-[var(--text-main)] line-clamp-1 mt-0.5">
-                              {q?.prompt || entry.questionId}
+                              {displayPrompt}
                             </div>
                           </div>
-                          <span className="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-[var(--accent-soft)] text-[var(--accent-ink)] tabular-nums">
-                            Hộp {entry.box}/3 · {entry.dueDate}
+                          <span
+                            className={`shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full tabular-nums ${
+                              dueNow
+                                ? 'bg-[var(--warning-bg)] text-[var(--warning-ink)] border border-[var(--warning-border)]'
+                                : 'bg-[var(--primary-soft)] text-[var(--primary-ink)]'
+                            }`}
+                          >
+                            Hộp {entry.box}/3 · {dueNow ? 'Đến hạn hôm nay' : `Hẹn ${entry.dueDate}`}
                           </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Lịch sử 30 bài thi thử gần nhất */}
+              <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-soft)] p-4 space-y-2.5">
+                <h3 className="text-sm font-extrabold text-[var(--text-main)] flex items-center gap-2">
+                  <ClipboardCheck className="w-4 h-4 text-[var(--primary)]" />
+                  Lịch sử Phòng Thi Thử ({(progress.examHistory || []).length}/30 bài gần nhất)
+                </h3>
+                {(progress.examHistory || []).length === 0 ? (
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Chưa có bài thi thử nào. Vào Thẻ 3 &ldquo;Thử thách &amp; Thi thử&rdquo; trên Trang chủ để làm đề 10 câu theo kỳ nhé!
+                  </p>
+                ) : (
+                  <div className="space-y-2 max-h-64 overflow-y-auto">
+                    {(progress.examHistory || []).map((rec) => {
+                      const dStr = rec.submittedAt
+                        ? new Date(rec.submittedAt).toLocaleString('vi-VN', {
+                            day: '2-digit',
+                            month: '2-digit',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })
+                        : '';
+                      const mm = String(Math.floor((rec.elapsedSec || 0) / 60)).padStart(2, '0');
+                      const ss = String((rec.elapsedSec || 0) % 60).padStart(2, '0');
+                      return (
+                        <div
+                          key={rec.id}
+                          className="rounded-xl bg-[var(--bg-paper)] border border-[var(--border-soft)] p-3 flex flex-wrap items-center justify-between gap-2.5"
+                        >
+                          <div className="min-w-0 space-y-0.5">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[var(--primary-soft)] text-[var(--primary-ink)]">
+                                {EXAM_TERM_MAP[rec.term]?.shortName || rec.term}
+                              </span>
+                              <span className="text-xs font-extrabold text-[var(--text-main)] truncate">
+                                {rec.title}
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-[var(--text-secondary)]">
+                              {dStr} · Thời gian {mm}:{ss}
+                              {rec.weakTopics?.length > 0 && (
+                                <> · Mất điểm ở: {rec.weakTopics.join(', ')}</>
+                              )}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span className="text-sm font-extrabold px-2.5 py-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-soft)] text-[var(--primary-ink)] tabular-nums">
+                              {rec.score}/10
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                playTap();
+                                setInspectExamRecord(rec);
+                              }}
+                              className="min-h-[38px] px-3 rounded-xl bg-[var(--primary)] text-white text-xs font-bold"
+                            >
+                              Xem lại tờ bài làm của {settings.childName}
+                            </button>
+                          </div>
                         </div>
                       );
                     })}
@@ -731,8 +845,8 @@ export default function ParentCorner({
           {tab === 'coupons' && (
             <div className="space-y-4">
               {pendingCoupons.length > 0 && (
-                <div className="rounded-2xl bg-[var(--warning-soft)] border border-[var(--warning)] p-4 space-y-3">
-                  <h3 className="text-sm font-extrabold text-[#8A5A12]">
+                <div className="rounded-2xl bg-[var(--warning-bg)] border border-[var(--warning-border)] p-4 space-y-3">
+                  <h3 className="text-sm font-extrabold text-[var(--warning-ink)]">
                     Phiếu {settings.childName} đang chờ duyệt ({pendingCoupons.length})
                   </h3>
                   <div className="space-y-2">
@@ -858,60 +972,106 @@ export default function ParentCorner({
           {/* TAB 4: QUẢN LÝ ĐỀ, AI 0 ĐỒNG & SAO LƯU JSON (MỐC 2) */}
           {tab === 'manage' && (
             <div className="space-y-5">
-              {/* 1. Bộ tạo Prompt Copy–Paste JSON 0 đồng */}
+              {/* 1. Bộ tạo Prompt Copy–Paste JSON 0 đồng (Gói bài luyện tập HOẶC Đề Thi 10 câu) */}
               <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-soft)] p-4 space-y-3">
-                <div>
-                  <h3 className="text-sm font-extrabold text-[var(--text-main)] flex items-center gap-2">
-                    <FileJson className="w-4 h-4 text-[var(--primary)]" />
-                    1. Bộ tạo Prompt Copy–Paste JSON (0 đồng, không cần API Key)
-                  </h3>
-                  <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-                    Chọn Mạch kiến thức, Bậc độ khó &amp; Số câu → bấm Sao chép Prompt dán sang Gemini Web miễn phí → dán JSON kết quả vào ô Nhập gói đề bên dưới.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  <select
-                    value={genTrackId}
-                    onChange={(e) => setGenTrackId(e.target.value)}
-                    className="h-11 px-3 rounded-xl bg-[var(--bg-paper)] border border-[var(--border-soft)] text-xs font-bold text-[var(--text-main)]"
-                  >
-                    {Object.entries(TRACK_DESCRIPTIONS).map(([id, label]) => (
-                      <option key={id} value={id}>
-                        {label.split(':')[0]}
-                      </option>
-                    ))}
-                  </select>
-
-                  <select
-                    value={genLevel}
-                    onChange={(e) => setGenLevel(Number(e.target.value))}
-                    className="h-11 px-3 rounded-xl bg-[var(--bg-paper)] border border-[var(--border-soft)] text-xs font-bold text-[var(--text-main)]"
-                  >
-                    {[1, 2, 3, 4].map((lv) => (
-                      <option key={lv} value={lv}>
-                        {LEVEL_META[lv].shortName} — {LEVEL_META[lv].name}
-                      </option>
-                    ))}
-                  </select>
-
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {[10, 15].map((cnt) => (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-extrabold text-[var(--text-main)] flex items-center gap-2">
+                      <FileJson className="w-4 h-4 text-[var(--primary)]" />
+                      1. Bộ tạo Prompt Copy–Paste JSON (0 đồng, không cần API Key)
+                    </h3>
+                    <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                      {manageMode === 'exam'
+                        ? 'Tạo Prompt chuẩn cho Đề Thi Thử 10 câu (đúng 10.0 điểm) theo từng kỳ, dán sang Gemini Web rồi nhập lại vào Phòng Thi.'
+                        : 'Chọn Mạch kiến thức, Bậc độ khó & Số câu → sao chép Prompt dán sang Gemini Web miễn phí → dán JSON kết quả bên dưới.'}
+                    </p>
+                  </div>
+                  <div className="inline-flex bg-[var(--bg-paper)] p-1 rounded-xl border border-[var(--border-soft)] shrink-0">
+                    {[
+                      { id: 'pack', label: 'Gói luyện tập' },
+                      { id: 'exam', label: 'Đề Thi 10 câu' },
+                    ].map((m) => (
                       <button
-                        key={cnt}
+                        key={m.id}
                         type="button"
-                        onClick={() => setGenCount(cnt)}
-                        className={`h-11 rounded-xl text-xs font-bold border ${
-                          genCount === cnt
-                            ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
-                            : 'bg-[var(--bg-paper)] text-[var(--text-secondary)] border-[var(--border-soft)]'
+                        onClick={() => {
+                          playTap();
+                          setManageMode(m.id);
+                          setJsonStatus(null);
+                        }}
+                        className={`min-h-[36px] px-3 rounded-lg text-xs font-extrabold transition ${
+                          manageMode === m.id
+                            ? 'bg-[var(--primary)] text-white'
+                            : 'text-[var(--text-secondary)]'
                         }`}
                       >
-                        {cnt} câu
+                        {m.label}
                       </button>
                     ))}
                   </div>
                 </div>
+
+                {manageMode === 'exam' ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    {EXAM_TERMS.map((t) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => setExamTermForPrompt(t.id)}
+                        className={`h-11 px-2.5 rounded-xl text-xs font-extrabold border transition ${
+                          examTermForPrompt === t.id
+                            ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
+                            : 'bg-[var(--bg-paper)] text-[var(--text-secondary)] border-[var(--border-soft)]'
+                        }`}
+                      >
+                        {t.shortName}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <select
+                      value={genTrackId}
+                      onChange={(e) => setGenTrackId(e.target.value)}
+                      className="h-11 px-3 rounded-xl bg-[var(--bg-paper)] border border-[var(--border-soft)] text-xs font-bold text-[var(--text-main)]"
+                    >
+                      {Object.entries(TRACK_DESCRIPTIONS).map(([id, label]) => (
+                        <option key={id} value={id}>
+                          {label.split(':')[0]}
+                        </option>
+                      ))}
+                    </select>
+
+                    <select
+                      value={genLevel}
+                      onChange={(e) => setGenLevel(Number(e.target.value))}
+                      className="h-11 px-3 rounded-xl bg-[var(--bg-paper)] border border-[var(--border-soft)] text-xs font-bold text-[var(--text-main)]"
+                    >
+                      {[1, 2, 3, 4].map((lv) => (
+                        <option key={lv} value={lv}>
+                          {LEVEL_META[lv].shortName} — {LEVEL_META[lv].name}
+                        </option>
+                      ))}
+                    </select>
+
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {[10, 15].map((cnt) => (
+                        <button
+                          key={cnt}
+                          type="button"
+                          onClick={() => setGenCount(cnt)}
+                          className={`h-11 rounded-xl text-xs font-bold border ${
+                            genCount === cnt
+                              ? 'bg-[var(--primary)] text-white border-[var(--primary)]'
+                              : 'bg-[var(--bg-paper)] text-[var(--text-secondary)] border-[var(--border-soft)]'
+                          }`}
+                        >
+                          {cnt} câu
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <textarea
                   readOnly
@@ -945,7 +1105,9 @@ export default function ParentCorner({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-extrabold text-[var(--text-main)]">
-                      2. Nhập gói đề JSON (tự kiểm duyệt &amp; xác minh đáp án Toán bằng JS)
+                      {manageMode === 'exam'
+                        ? '2. Nhập Đề Thi Thử 10 câu JSON (tự kiểm tra đủ 10 câu, đúng 10.0đ & verifyMath)'
+                        : '2. Nhập gói đề JSON (tự kiểm duyệt & xác minh đáp án Toán bằng JS)'}
                     </h3>
                   </div>
                   <div>
@@ -1031,6 +1193,40 @@ export default function ParentCorner({
                           }}
                           className="touch-target rounded-xl text-[var(--danger)] hover:bg-[var(--danger-soft)] flex items-center justify-center"
                           aria-label="Xóa gói đề"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {customExams.length > 0 && (
+                  <div className="pt-2 border-t border-[var(--border-soft)] space-y-2">
+                    <div className="text-xs font-extrabold text-[var(--text-muted)]">
+                      Đề Thi Thử 10 câu tự nhập đang lưu ({customExams.length})
+                    </div>
+                    {customExams.map((ex) => (
+                      <div
+                        key={ex.id}
+                        className="rounded-xl bg-[var(--bg-paper)] border border-[var(--border-soft)] px-3 py-2 flex items-center justify-between gap-2"
+                      >
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-[var(--text-main)] truncate">
+                            {ex.title}
+                          </div>
+                          <div className="text-[11px] text-[var(--text-secondary)]">
+                            {EXAM_TERM_MAP[ex.term]?.shortName || ex.term} · 10 câu · 10.0 điểm
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            playTap();
+                            onDeleteCustomExam?.(ex.id);
+                          }}
+                          className="touch-target rounded-xl text-[var(--danger)] hover:bg-[var(--danger-soft)] flex items-center justify-center"
+                          aria-label="Xóa đề thi tự nhập"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -1260,7 +1456,7 @@ export default function ParentCorner({
                         playTap();
                         setConfirmResetMode('practice');
                       }}
-                      className="touch-target w-full px-4 rounded-xl bg-[var(--warning-soft)] border border-[var(--warning)]/60 text-[#8A5A12] dark:text-[var(--warning)] hover:brightness-95 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition"
+                      className="touch-target w-full px-4 rounded-xl bg-[var(--warning-bg)] border border-[var(--warning-border)] text-[var(--warning-ink)] hover:brightness-95 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition"
                     >
                       <RotateCcw className="w-4 h-4" />
                       Đặt lại tiến độ làm thử
@@ -1295,6 +1491,103 @@ export default function ParentCorner({
           )}
         </div>
       </div>
+
+      {/* MODAL XEM LẠI TỜ BÀI LÀM THI THỬ CỦA BÉ */}
+      {inspectExamRecord && (
+        <div
+          className="fixed inset-0 z-60 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-5"
+          onClick={() => setInspectExamRecord(null)}
+        >
+          <div
+            className="w-full max-w-3xl max-h-[88dvh] rounded-3xl bg-[var(--bg-paper)] border border-[var(--border-soft)] shadow-2xl flex flex-col overflow-hidden animate-gentle-pop"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-3.5 bg-[var(--bg-surface)] border-b border-[var(--border-soft)] flex items-center justify-between gap-2 shrink-0">
+              <div className="min-w-0">
+                <h3 className="text-base font-extrabold text-[var(--text-main)] truncate">
+                  Tờ bài làm của {settings.childName} · {inspectExamRecord.score}/10 điểm
+                </h3>
+                <p className="text-xs text-[var(--text-secondary)] truncate">
+                  {EXAM_TERM_MAP[inspectExamRecord.term]?.name || inspectExamRecord.term} — {inspectExamRecord.title}
+                </p>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {inspectExamRecord.exam && onPrintExam && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playTap();
+                      onPrintExam(inspectExamRecord.exam);
+                    }}
+                    className="min-h-[38px] px-3 rounded-xl bg-[var(--bg-paper)] border border-[var(--border-soft)] text-xs font-bold flex items-center gap-1"
+                  >
+                    <Printer className="w-4 h-4 text-[var(--primary)]" /> In đề PDF
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setInspectExamRecord(null)}
+                  className="touch-target rounded-xl flex items-center justify-center text-[var(--text-secondary)]"
+                  aria-label="Đóng tờ bài làm"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex-1 soft-scroll p-4 sm:p-5 space-y-3">
+              {inspectExamRecord.feedbackText && (
+                <div className="rounded-2xl bg-[var(--primary-soft)] border border-[var(--primary)]/30 p-3.5 text-xs sm:text-sm font-semibold text-[var(--text-main)] leading-relaxed">
+                  {inspectExamRecord.feedbackText}
+                </div>
+              )}
+
+              {(inspectExamRecord.details || []).map((d, idx) => (
+                <div
+                  key={d.questionId || idx}
+                  className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-soft)] p-3.5 space-y-1.5 text-xs"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-extrabold text-[var(--text-main)]">
+                      Câu {idx + 1} · {d.topic}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded-full font-extrabold tabular-nums ${
+                        d.status === 'correct'
+                          ? 'bg-[var(--success-soft)] text-[var(--success)]'
+                          : d.status === 'partial'
+                            ? 'bg-[var(--warning-bg)] text-[var(--warning-ink)] border border-[var(--warning-border)]'
+                            : 'bg-[var(--danger-soft)] text-[var(--danger)]'
+                      }`}
+                    >
+                      {d.earned}/{d.maxPoints}đ
+                    </span>
+                  </div>
+                  <p className="text-[var(--text-main)] font-semibold">{d.question?.prompt}</p>
+                  <div className="text-[var(--text-secondary)]">
+                    Bé làm: <strong className="text-[var(--text-main)]">{d.userDisplay}</strong> · Đáp án đúng:{' '}
+                    <strong className="text-[var(--primary-ink)]">{d.correctDisplay}</strong>
+                  </div>
+                  {d.missedCarryMark && (
+                    <div className="text-[var(--warning-ink)] font-bold">
+                      (Lưu ý: tính đúng số nhưng quên bấm đánh dấu{' '}
+                      {(d.question?.columnProblem?.op || d.question?.mathCheck?.op) === '-'
+                        ? 'Mượn 1'
+                        : 'Nhớ 1'}
+                      )
+                    </div>
+                  )}
+                  {d.question?.explanation && (
+                    <div className="text-[var(--text-secondary)]">
+                      <em>Lời giải:</em> {d.question.explanation}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* HỘP THOẠI XÁC NHẬN RÕ RÀNG TRƯỚC KHI ĐẶT LẠI DỮ LIỆU */}
       {confirmResetMode && (

@@ -308,7 +308,7 @@ export default function HelperDrawer({
                             </div>
                             <div className="text-[11px] text-[var(--text-secondary)]">{meta.desc}</div>
                           </div>
-                          <span className="shrink-0 text-xs font-extrabold px-2 py-0.5 rounded-full bg-[var(--warning-soft)] text-[#8A5A12] tabular-nums">
+                          <span className="shrink-0 text-xs font-extrabold px-2 py-0.5 rounded-full bg-[var(--warning-bg)] text-[var(--warning-ink)] border border-[var(--warning-border)] tabular-nums">
                             +{meta.stars} ⭐
                           </span>
                         </button>

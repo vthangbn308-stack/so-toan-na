@@ -406,6 +406,7 @@ export default function InteractiveClockGame({
                 <button
                   type="button"
                   onClick={() => stepHour(-1)}
+                  aria-label="Giảm 1 giờ"
                   className="touch-target flex-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-soft)] font-bold text-xs flex items-center justify-center gap-1"
                 >
                   <Minus className="w-3.5 h-3.5" /> 1 giờ
@@ -413,6 +414,7 @@ export default function InteractiveClockGame({
                 <button
                   type="button"
                   onClick={() => stepHour(1)}
+                  aria-label="Tăng 1 giờ"
                   className="touch-target flex-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-soft)] font-bold text-xs flex items-center justify-center gap-1"
                 >
                   <Plus className="w-3.5 h-3.5" /> 1 giờ
@@ -422,6 +424,7 @@ export default function InteractiveClockGame({
                 <button
                   type="button"
                   onClick={() => stepMinute(-15)}
+                  aria-label="Giảm 15 phút"
                   className="touch-target flex-1 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent)]/35 text-[var(--accent-ink)] font-bold text-xs flex items-center justify-center gap-1"
                 >
                   <Minus className="w-3.5 h-3.5" /> 15 phút
@@ -429,6 +432,7 @@ export default function InteractiveClockGame({
                 <button
                   type="button"
                   onClick={() => stepMinute(15)}
+                  aria-label="Tăng 15 phút"
                   className="touch-target flex-1 rounded-xl bg-[var(--accent-soft)] border border-[var(--accent)]/35 text-[var(--accent-ink)] font-bold text-xs flex items-center justify-center gap-1"
                 >
                   <Plus className="w-3.5 h-3.5" /> 15 phút

@@ -18,6 +18,25 @@
     <link rel="icon" type="image/svg+xml" href="/icons/icon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-180.png" />
     <title>Sổ Toán của Na</title>
+    <!-- Áp dụng theme đồng bộ trước khi React mount để tuyệt đối không chớp lệch màu khi F5 -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('sotoan_settings_v1');
+          var cfg = raw ? JSON.parse(raw) : {};
+          var theme = cfg.warmSepia ? 'warm-sepia' : cfg.theme || 'cream-sage';
+          document.documentElement.setAttribute('data-theme', theme);
+          var colors = {
+            'cream-sage': '#6B9A84',
+            'milk-sky': '#5B8FB9',
+            'paper-rose': '#C97B73',
+            'warm-sepia': '#2A2520',
+          };
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta && colors[theme]) meta.setAttribute('content', colors[theme]);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

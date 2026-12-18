@@ -5,6 +5,7 @@
  */
 
 import { LEVEL_META } from '../data/schema.js';
+import { EXAM_TERM_MAP } from './examGenerator.js';
 
 export const TRACK_DESCRIPTIONS = {
   'track-1': 'Mạch 1: Phép cộng, trừ qua 10, có nhớ phạm vi 100 và mở rộng cộng/trừ số 3 chữ số phạm vi 1000',
@@ -146,3 +147,77 @@ export const SAMPLE_IMPORT_JSON = {
     },
   ],
 };
+
+/**
+ * Tạo Prompt Copy–Paste JSON 0 đồng cho ĐỀ THI THỬ 10 CÂU (đúng 10.0 điểm) theo kỳ thi (Pha 3).
+ */
+export function buildExamCopyPastePrompt({ term = 'ck1', childName = 'Na' } = {}) {
+  const info = EXAM_TERM_MAP[term] || EXAM_TERM_MAP.ck1;
+  return `Hãy đóng vai giáo viên Toán tiểu học giỏi, soạn cho mình 1 ĐỀ THI THỬ TOÁN LỚP 2 (bộ Kết nối tri thức, mức trung–cao chuẩn Thông tư 27) cho bé ${childName}.
+
+PHẠM VI BẮT BUỘC (${info.name} — term: "${info.id}"):
+- Nội dung cho phép: ${info.scopeDesc}
+- Ràng buộc cứng: ${info.badge}. Tuyệt đối KHÔNG đưa kiến thức vượt kỳ này!
+
+MA TRẬN 10 CÂU — TỔNG ĐÚNG 10.0 ĐIỂM:
+- Phần I (Trắc nghiệm, 4 câu × 0.75đ = 3.0đ): Câu 1–4 ("part": 1, "points": 0.75, "kind": "mcq", đủ 4 options khác nhau).
+- Phần II (Tự luận tương tác, 7.0đ):
+  + Câu 5 (1.0đ, "kind": "column-math"): Đặt tính dọc, có "columnProblem": { "a": 58, "b": 36, "op": "+", "carry": true, "answer": 94 }.
+  + Câu 6 (1.0đ, "kind": "numpad"): Đo lường / đồng hồ / thước lệch / lịch / đường gấp khúc.
+  + Câu 7 (1.0đ, "kind": "numpad"): Tìm ? hoặc Tính nhanh ghép cặp.
+  + Câu 8 (2.0đ, "kind": "two-step"): Lời văn 2 bước chấm thành phần (Bước 1 = 1.0đ, Bước 2 = 1.0đ trong mảng "steps").
+  + Câu 9 & Câu 10 (mỗi câu 1.0đ, "kind": "numpad"): 2 câu phân loại điểm 9–10 mức Bậc 3–4.
+
+CHỈ TRẢ VỀ DUY NHẤT 1 KHỐI JSON HỢP LỆ THEO MẪU SAU:
+{
+  "term": "${info.id}",
+  "title": "Đề tự nhập — ${info.shortName}",
+  "subtitle": "Đề ôn nâng cao 10 câu chuẩn ${info.shortName}",
+  "durationMinutes": 40,
+  "questions": [
+    {
+      "part": 1,
+      "points": 0.75,
+      "kind": "mcq",
+      "trackId": "track-1",
+      "topic": "Tên dạng bài",
+      "level": 2,
+      "prompt": "Câu hỏi trắc nghiệm...",
+      "options": ["Đáp án 1", "Đáp án 2", "Đáp án 3", "Đáp án 4"],
+      "answer": "Đáp án 2",
+      "explanation": "Lời giải ngắn gọn."
+    },
+    {
+      "part": 2,
+      "points": 1.0,
+      "kind": "column-math",
+      "trackId": "track-1",
+      "topic": "Đặt tính có nhớ",
+      "level": 2,
+      "prompt": "Đặt tính rồi tính: 58 + 36 = ?",
+      "answer": "94",
+      "columnProblem": { "a": 58, "b": 36, "op": "+", "carry": true, "answer": 94 },
+      "mathCheck": { "a": 58, "b": 36, "op": "+", "expected": 94 },
+      "explanation": "58 + 36 = 94."
+    },
+    {
+      "part": 2,
+      "points": 2.0,
+      "kind": "two-step",
+      "trackId": "track-3",
+      "topic": "Lời văn 2 bước",
+      "level": 3,
+      "prompt": "Ngăn trên có 24 quyển truyện, ngăn dưới nhiều hơn ngăn trên 13 quyển. Hỏi cả hai ngăn có tất cả bao nhiêu quyển?",
+      "answer": "61",
+      "unit": "quyển",
+      "steps": [
+        { "label": "Bước 1 — Số truyện ngăn dưới là", "answer": "37", "unit": "quyển", "points": 1.0, "mathCheck": { "a": 24, "b": 13, "op": "+", "expected": 37 } },
+        { "label": "Bước 2 — Cả hai ngăn có tất cả", "answer": "61", "unit": "quyển", "points": 1.0, "mathCheck": { "a": 24, "b": 37, "op": "+", "expected": 61 } }
+      ],
+      "explanation": "Ngăn dưới: 24 + 13 = 37 (quyển). Cả hai ngăn: 24 + 37 = 61 (quyển)."
+    }
+  ]
+}
+
+QUY TẮC KIỂM TRA: Đủ ĐÚNG 10 câu trong mảng "questions", tổng trường "points" bằng CHÍNH XÁC 10.0, mọi phép tính kiểm tra lại 2 lần chuẩn 100%, trường "answer" của câu numpad/column-math/two-step chỉ chứa chữ số nguyên.`;
+}

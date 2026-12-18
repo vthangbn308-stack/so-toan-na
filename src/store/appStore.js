@@ -11,6 +11,8 @@ const STORE_NAME = 'kv';
 const LS_SETTINGS = 'sotoan_settings_v1';
 const LS_PROGRESS = 'sotoan_progress_v1';
 const LS_PACKS = 'sotoan_custom_packs_v1';
+const LS_CUSTOM_EXAMS = 'sotoan_custom_exams_v1';
+const LS_ACTIVE_EXAM = 'sotoan_active_exam_v1';
 
 /* ============================================================
    DANH MỤC 4 TẦNG PHẦN THƯỞNG
@@ -167,7 +169,14 @@ export const DEFAULT_PROGRESS = {
   lastSpreadIndex: 0,
   completedPages: [],
   solvedQuestionIds: [],
+  seenQuestionIds: [],
+  recentSignatures: [],
+  shuffleBags: {},
+  rewardedSignaturesToday: { date: '', list: [] },
   repeatStarsToday: { date: '', earned: 0 },
+  examHistory: [], // Tối đa 30 bài thi gần nhất
+  rewardedExamIds: [], // Các mã Đề Tuyển Chọn đã nhận sao (không thưởng lần 2)
+  examStarsToday: { date: '', count: 0 }, // Tối đa 2 bài thi nhận sao / ngày
   weeklyLog: [], // [{ date: 'YYYY-MM-DD', count: number, correct: number }]
   topicStats: {}, // { [topic]: { correct, wrong } }
   errorBook: {}, // { [questionId]: { questionId, trackId, topic, level, box, dueDate, addedAt, mistakes } }
@@ -375,6 +384,10 @@ export function loadInitialProgress() {
     if (!Array.isArray(parsed.coupons) || parsed.coupons.length === 0) {
       parsed.coupons = DEFAULT_COUPONS;
     }
+    parsed.rewardedExamIds = Array.isArray(parsed.rewardedExamIds)
+      ? [...new Set(parsed.rewardedExamIds)]
+      : [];
+    parsed.examHistory = Array.isArray(parsed.examHistory) ? parsed.examHistory : [];
     const withStreak = updateStudyStreak(parsed);
     return {
       ...withStreak,
@@ -386,12 +399,23 @@ export function loadInitialProgress() {
 }
 
 export function saveProgress(progress) {
+  const normalized =
+    progress && typeof progress === 'object'
+      ? {
+          ...progress,
+          rewardedExamIds: Array.isArray(progress.rewardedExamIds)
+            ? [...new Set(progress.rewardedExamIds)]
+            : progress.rewardedExamIds instanceof Set
+              ? [...progress.rewardedExamIds]
+              : [],
+        }
+      : progress;
   try {
-    localStorage.setItem(LS_PROGRESS, JSON.stringify(progress));
+    localStorage.setItem(LS_PROGRESS, JSON.stringify(normalized));
   } catch {
     // Bỏ qua
   }
-  idbSet('progress', progress);
+  idbSet('progress', normalized);
 }
 
 export async function loadCustomPacks() {
@@ -414,14 +438,67 @@ export async function saveCustomPacks(packs) {
   }
 }
 
-export function createBackupPayload(settings, progress, customPacks = []) {
+export async function loadCustomExams() {
+  const fromIdb = await idbGet('customExams');
+  if (Array.isArray(fromIdb)) return fromIdb;
+  try {
+    const raw = localStorage.getItem(LS_CUSTOM_EXAMS);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function saveCustomExams(exams) {
+  await idbSet('customExams', exams);
+  try {
+    localStorage.setItem(LS_CUSTOM_EXAMS, JSON.stringify(exams));
+  } catch {
+    // IndexedDB đã lưu dự phòng
+  }
+}
+
+export function loadActiveExamSession() {
+  try {
+    const raw = localStorage.getItem(LS_ACTIVE_EXAM);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.exam || !Array.isArray(parsed.exam.questions)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+export function saveActiveExamSession(session) {
+  try {
+    if (!session) {
+      localStorage.removeItem(LS_ACTIVE_EXAM);
+    } else {
+      localStorage.setItem(LS_ACTIVE_EXAM, JSON.stringify(session));
+    }
+  } catch {
+    // Bỏ qua
+  }
+}
+
+export function clearActiveExamSession() {
+  try {
+    localStorage.removeItem(LS_ACTIVE_EXAM);
+  } catch {
+    // Bỏ qua
+  }
+}
+
+export function createBackupPayload(settings, progress, customPacks = [], customExams = []) {
   return {
     app: 'so-toan-na',
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     settings: { ...settings },
     progress: { ...progress },
     customPacks: Array.isArray(customPacks) ? customPacks : [],
+    customExams: Array.isArray(customExams) ? customExams : [],
   };
 }
 
@@ -429,11 +506,16 @@ export function parseBackupPayload(data) {
   if (!data || typeof data !== 'object' || data.app !== 'so-toan-na') {
     return { valid: false, error: 'Tệp JSON không phải bản sao lưu hợp lệ của Sổ Toán của Na.' };
   }
+  const restoredProgress = { ...DEFAULT_PROGRESS, ...(data.progress || {}) };
+  restoredProgress.rewardedExamIds = Array.isArray(restoredProgress.rewardedExamIds)
+    ? [...new Set(restoredProgress.rewardedExamIds)]
+    : [];
   return {
     valid: true,
     settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) },
-    progress: { ...DEFAULT_PROGRESS, ...(data.progress || {}) },
+    progress: restoredProgress,
     customPacks: Array.isArray(data.customPacks) ? data.customPacks : [],
+    customExams: Array.isArray(data.customExams) ? data.customExams : [],
   };
 }
 
@@ -478,7 +560,14 @@ export function resetPracticeProgress(currentProgress = {}, currentSettings = DE
     lastSpreadIndex: 0,
     completedPages: [],
     solvedQuestionIds: [],
+    seenQuestionIds: [],
+    recentSignatures: [],
+    shuffleBags: {},
+    rewardedSignaturesToday: { date: '', list: [] },
     repeatStarsToday: { date: '', earned: 0 },
+    examHistory: [],
+    rewardedExamIds: [],
+    examStarsToday: { date: '', count: 0 },
     weeklyLog: [],
     topicStats: {},
     errorBook: {},
@@ -499,6 +588,7 @@ export function resetPracticeProgress(currentProgress = {}, currentSettings = DE
   };
 
   saveProgress(cleanProgress);
+  clearActiveExamSession();
   return cleanProgress;
 }
 

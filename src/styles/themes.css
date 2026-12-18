@@ -3,7 +3,7 @@
    1. Giấy Kem & Xanh Xô Thơm (Mặc định)
    2. Sữa Nhạt & Xanh Trời
    3. Vân Giấy & Hồng Đất Dịu
-   4. Đêm Sepia (Chế độ đọc buổi tối bảo vệ mắt)
+   4. Đêm Sepia (Chế độ đọc buổi tối bảo vệ mắt — tương phản chuẩn WCAG)
    ========================================================= */
 
 :root,
@@ -33,6 +33,10 @@
   --success-soft: #E9F6EE;
   --warning: #D69635;
   --warning-soft: #FCF5E6;
+  --warning-bg: #FCF5E6;
+  --warning-ink: #8A5A12;
+  --warning-border: rgba(214, 150, 53, 0.45);
+  --badge-ink: #2C5040;
   --danger: #D66767;
   --danger-soft: #FDEEEE;
 
@@ -67,6 +71,10 @@
   --success-soft: #E8F6EF;
   --warning: #D89A3B;
   --warning-soft: #FCF5E6;
+  --warning-bg: #FCF5E6;
+  --warning-ink: #8A5A12;
+  --warning-border: rgba(216, 154, 59, 0.45);
+  --badge-ink: #264B6A;
   --danger: #D86A6A;
   --danger-soft: #FDEEEE;
 
@@ -101,6 +109,10 @@
   --success-soft: #EBF6F0;
   --warning: #D4963D;
   --warning-soft: #FCF4E6;
+  --warning-bg: #FCF4E6;
+  --warning-ink: #8A5A12;
+  --warning-border: rgba(212, 150, 61, 0.45);
+  --badge-ink: #6D342F;
   --danger: #D16464;
   --danger-soft: #FCECEC;
 
@@ -109,37 +121,41 @@
   --spine-shadow: rgba(112, 82, 76, 0.13);
 }
 
-/* Chế độ Đêm Sepia — bảo vệ mắt khi học buổi tối trong phòng ánh đèn dịu */
+/* Chế độ Đêm Sepia — bảo vệ mắt buổi tối, tương phản sáng ấm rõ nét trên nền nâu dịu */
 [data-theme='warm-sepia'] {
   --bg-paper: #2A2520;
   --bg-surface: #352F29;
   --bg-subtle: #3F3831;
   --bg-muted: #4A423A;
-  --border-soft: #4B433B;
-  --border-strong: #63584D;
+  --border-soft: #524940;
+  --border-strong: #6B6054;
 
-  --primary: #82B39C;
-  --primary-hover: #71A38B;
-  --primary-soft: #31423A;
-  --primary-ink: #CDE5D9;
+  --primary: #5D947B;
+  --primary-hover: #4F836B;
+  --primary-soft: #2E4239;
+  --primary-ink: #D4ECE0;
 
-  --accent: #E69378;
-  --accent-hover: #D88267;
-  --accent-soft: #473630;
-  --accent-ink: #FAD5C8;
+  --accent: #D67A5E;
+  --accent-hover: #C4684C;
+  --accent-soft: #4A3630;
+  --accent-ink: #FCDAD0;
 
-  --text-main: #EFE6D5;
-  --text-secondary: #C7BBA8;
-  --text-muted: #9B8F7E;
+  --text-main: #F2E9D9;
+  --text-secondary: #CFC3B0;
+  --text-muted: #A69986;
 
-  --success: #79BE96;
-  --success-soft: #2D4236;
-  --warning: #E5B25C;
-  --warning-soft: #473D2B;
-  --danger: #E58585;
-  --danger-soft: #4A3131;
+  --success: #79C498;
+  --success-soft: #2A4034;
+  --warning: #F0BE63;
+  --warning-soft: #4A3E2A;
+  --warning-bg: #4A3E2A;
+  --warning-ink: #F7D488;
+  --warning-border: rgba(240, 190, 99, 0.5);
+  --badge-ink: #D4ECE0;
+  --danger: #ED8B8B;
+  --danger-soft: #4E3131;
 
-  --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-  --book-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  --book-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.22);
   --spine-shadow: rgba(0, 0, 0, 0.25);
 }
