@@ -1,13 +1,52 @@
 import React from 'react';
 
 /**
- * Hình cân đĩa thăng bằng tham số hóa (Pha 2):
- * - Hỗ trợ 2 chế độ:
+ * Hình cân đĩa thăng bằng tham số hóa (Pha 2 + Mở rộng HK2):
+ * - Hỗ trợ 3 chế độ:
  *   1) mode="counterweight": 1 cân đối trọng (vd: Đĩa trái [Túi gạo, 2 kg] = Đĩa phải [5 kg, 5 kg])
- *   2) mode="substitution": 2 cân suy luận thay thế / bắc cầu (vd: Cân 1: 2 táo = 10; Cân 2: 1 táo + 1 cam = 12,
- *      hoặc Cân 1: 1 dưa = 2 cam; Cân 2: 1 cam = 3 táo).
+ *   2) mode="substitution": 2 cân suy luận thay thế / bắc cầu (vd: Cân 1: 1 mèo = 5 kg; Cân 2: 4 mèo = 1 chó)
+ *   3) mode="both-sides": 1 cân có con vật + quả cân ở CẢ HAI ĐĨA (vd: Trái: Vịt + 10 kg; Phải: Chó + 3 kg).
  * - Tương phản cao trên mọi bảng màu, Đêm Sepia và bản in A4 đen trắng.
  */
+
+const ANIMAL_META = {
+  cat: { label: 'Mèo', bg: '#F4DCD4', stroke: '#8E4B3E' },
+  dog: { label: 'Chó', bg: '#EAD9C5', stroke: '#7B532B' },
+  duck: { label: 'Vịt', bg: '#F4EAC8', stroke: '#8C6B18' },
+  chicken: { label: 'Gà', bg: '#F5E1CE', stroke: '#8F4C24' },
+  rabbit: { label: 'Thỏ', bg: '#E6E4F0', stroke: '#544B7A' },
+  goose: { label: 'Ngỗng', bg: '#E3EFE9', stroke: '#356651' },
+};
+
+function AnimalBadge({ animal, customLabel, cx, cy }) {
+  const meta = ANIMAL_META[animal] || { label: customLabel || 'Vật', bg: 'var(--accent-soft)', stroke: 'var(--accent)' };
+  const text = customLabel || meta.label;
+  const w = Math.max(44, text.length * 7.5 + 16);
+  return (
+    <g>
+      <rect
+        x={cx - w / 2}
+        y={cy - 15}
+        width={w}
+        height={28}
+        rx="14"
+        fill={meta.bg}
+        stroke={meta.stroke}
+        strokeWidth="2"
+      />
+      <text
+        x={cx}
+        y={cy + 3}
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="900"
+        fill="#242220"
+      >
+        {text}
+      </text>
+    </g>
+  );
+}
 
 function PanToken({ item, cx, cy }) {
   if (typeof item === 'string') {
@@ -54,10 +93,15 @@ function PanToken({ item, cx, cy }) {
         </g>
       );
     }
+    if (ANIMAL_META[item]) {
+      return <AnimalBadge animal={item} cx={cx} cy={cy} />;
+    }
   }
 
-  // Quả cân hoặc túi/hộp ghi chữ (vd: { kind: 'weight', label: '5 kg' } hoặc { kind: 'bag', label: 'Gạo ?' })
   const obj = typeof item === 'object' && item !== null ? item : { kind: 'weight', label: String(item) };
+  if (obj.kind === 'animal') {
+    return <AnimalBadge animal={obj.animal} customLabel={obj.label} cx={cx} cy={cy} />;
+  }
   if (obj.kind === 'bag') {
     const w = Math.max(46, String(obj.label || '').length * 7 + 16);
     return (
@@ -86,7 +130,7 @@ function PanToken({ item, cx, cy }) {
     );
   }
 
-  const w = Math.max(38, String(obj.label || '').length * 7.5 + 14);
+  const w = Math.max(40, String(obj.label || '').length * 7.4 + 14);
   return (
     <g>
       <rect
@@ -103,7 +147,7 @@ function PanToken({ item, cx, cy }) {
         x={cx}
         y={cy + 4}
         textAnchor="middle"
-        fontSize="12.5"
+        fontSize="12"
         fontWeight="800"
         fill="var(--primary-ink)"
       >
@@ -116,26 +160,50 @@ function PanToken({ item, cx, cy }) {
 function renderPanGroup(items, centerX, panY) {
   const list = Array.isArray(items) ? items : [items];
   const n = list.length;
-  // Tính khoảng cách linh hoạt để không đè nhau
-  const hasWide = list.some((it) => typeof it === 'object' && it !== null);
-  const gap = hasWide ? 54 : n >= 3 ? 28 : 34;
+  const hasWide = list.some(
+    (it) =>
+      (typeof it === 'object' && it !== null) ||
+      (typeof it === 'string' && Boolean(ANIMAL_META[it]))
+  );
+  // Nếu đĩa có >= 3 phần tử rộng (vd 4 con mèo), xếp 2 hàng gọn không tràn mép
+  if (hasWide && n >= 3) {
+    const topCount = Math.ceil(n / 2);
+    const botCount = n - topCount;
+    const gap = 50;
+    const nodes = [];
+    for (let i = 0; i < botCount; i++) {
+      const x = centerX - ((botCount - 1) * gap) / 2 + i * gap;
+      nodes.push(<PanToken key={`b-${i}`} item={list[i]} cx={x} cy={panY - 15} />);
+    }
+    for (let i = 0; i < topCount; i++) {
+      const x = centerX - ((topCount - 1) * gap) / 2 + i * gap;
+      nodes.push(<PanToken key={`t-${i}`} item={list[botCount + i]} cx={x} cy={panY - 45} />);
+    }
+    return nodes;
+  }
+
+  const gap = hasWide ? 58 : n >= 3 ? 28 : 34;
   const startX = centerX - ((n - 1) * gap) / 2;
   return list.map((it, idx) => (
     <PanToken key={idx} item={it} cx={startX + idx * gap} cy={panY - 16} />
   ));
 }
 
-function SingleBalance({ leftItems, rightItems, title }) {
+function SingleBalance({ leftItems, rightItems, title, tall = false }) {
+  const viewH = tall ? 124 : 102;
+  const beamY = tall ? 84 : 62;
+  const panY = beamY - 6;
+
   return (
     <svg
-      viewBox="0 0 320 98"
-      className="w-full max-w-[300px] h-auto"
+      viewBox={`0 0 360 ${viewH}`}
+      className="w-full max-w-[330px] h-auto"
       role="img"
       aria-label={title || 'Cân đĩa thăng bằng'}
     >
       {title && (
         <text
-          x="160"
+          x="180"
           y="14"
           textAnchor="middle"
           fontSize="11.5"
@@ -146,24 +214,24 @@ function SingleBalance({ leftItems, rightItems, title }) {
         </text>
       )}
       {/* Trụ cân */}
-      <polygon points="160,60 142,90 178,90" fill="var(--border-strong)" />
-      <circle cx="160" cy="60" r="4" fill="var(--text-main)" />
+      <polygon points={`180,${beamY} 162,${viewH - 8} 198,${viewH - 8}`} fill="var(--border-strong)" />
+      <circle cx="180" cy={beamY} r="4" fill="var(--text-main)" />
       {/* Thanh đòn ngang */}
       <line
-        x1="44"
-        y1="60"
-        x2="276"
-        y2="60"
+        x1="48"
+        y1={beamY}
+        x2="312"
+        y2={beamY}
         stroke="var(--text-main)"
         strokeWidth="3.5"
         strokeLinecap="round"
       />
       {/* 2 đĩa cân */}
-      <line x1="20" y1="54" x2="124" y2="54" stroke="var(--primary)" strokeWidth="4" strokeLinecap="round" />
-      <line x1="196" y1="54" x2="300" y2="54" stroke="var(--primary)" strokeWidth="4" strokeLinecap="round" />
+      <line x1="16" y1={panY} x2="144" y2={panY} stroke="var(--primary)" strokeWidth="4" strokeLinecap="round" />
+      <line x1="216" y1={panY} x2="344" y2={panY} stroke="var(--primary)" strokeWidth="4" strokeLinecap="round" />
 
-      {renderPanGroup(leftItems, 72, 54)}
-      {renderPanGroup(rightItems, 248, 54)}
+      {renderPanGroup(leftItems, 80, panY)}
+      {renderPanGroup(rightItems, 280, panY)}
     </svg>
   );
 }
@@ -176,31 +244,72 @@ export default function BalanceScaleSVG({
   secondLeftItems = null,
   secondRightValue = null,
   secondRightItems = null,
+  // Hỗ trợ shorthand mode="both-sides": { leftAnimal, leftWeight, rightAnimal, rightWeight }
+  leftAnimal = null,
+  leftWeight = null,
+  rightAnimal = null,
+  rightWeight = null,
   label1 = '',
   label2 = '',
   caption = '',
 }) {
-  const resolvedRight1 =
-    rightItems || (rightValue !== null && rightValue !== undefined ? [{ kind: 'weight', label: String(rightValue) }] : []);
+  let resolvedLeft1 = leftItems;
+  let resolvedRight1 =
+    rightItems ||
+    (rightValue !== null && rightValue !== undefined
+      ? [{ kind: 'weight', label: String(rightValue) }]
+      : []);
+
+  if (mode === 'both-sides' && (leftAnimal || rightAnimal)) {
+    resolvedLeft1 = [
+      ...(leftAnimal
+        ? [typeof leftAnimal === 'string' ? { kind: 'animal', animal: leftAnimal } : leftAnimal]
+        : []),
+      ...(leftWeight !== null && leftWeight !== undefined
+        ? [{ kind: 'weight', label: typeof leftWeight === 'number' ? `${leftWeight} kg` : String(leftWeight) }]
+        : []),
+    ];
+    resolvedRight1 = [
+      ...(rightAnimal
+        ? [typeof rightAnimal === 'string' ? { kind: 'animal', animal: rightAnimal } : rightAnimal]
+        : []),
+      ...(rightWeight !== null && rightWeight !== undefined
+        ? [{ kind: 'weight', label: typeof rightWeight === 'number' ? `${rightWeight} kg` : String(rightWeight) }]
+        : []),
+    ];
+  }
+
   const resolvedRight2 =
     secondRightItems ||
     (secondRightValue !== null && secondRightValue !== undefined
       ? [{ kind: 'weight', label: String(secondRightValue) }]
       : null);
 
+  const needsTall1 =
+    (Array.isArray(resolvedLeft1) && resolvedLeft1.length >= 3) ||
+    (Array.isArray(resolvedRight1) && resolvedRight1.length >= 3);
+  const needsTall2 =
+    (Array.isArray(secondLeftItems) && secondLeftItems.length >= 3) ||
+    (Array.isArray(resolvedRight2) && resolvedRight2.length >= 3);
+
+  const defaultTitle1 =
+    mode === 'counterweight' || mode === 'both-sides' ? 'Cân đang thăng bằng' : 'Cân 1';
+
   return (
     <div className="flex flex-col items-center gap-2 w-full">
       <div className="flex flex-wrap items-center justify-center gap-3 w-full">
         <SingleBalance
-          leftItems={leftItems}
+          leftItems={resolvedLeft1}
           rightItems={resolvedRight1}
-          title={label1 || (mode === 'counterweight' ? 'Cân đang thăng bằng' : 'Cân 1')}
+          title={label1 || defaultTitle1}
+          tall={needsTall1}
         />
         {secondLeftItems && resolvedRight2 && (
           <SingleBalance
             leftItems={secondLeftItems}
             rightItems={resolvedRight2}
             title={label2 || 'Cân 2'}
+            tall={needsTall2}
           />
         )}
       </div>

@@ -1,9 +1,14 @@
 /**
- * Script kiểm thử độc lập Engine sinh đề Pha 2 (1.000 câu qua đủ 4 mạch × 4 bậc):
- * - Kiểm chứng toán học độc lập mọi câu hỏi (0 câu sai đáp án).
- * - Kiểm tra 0 số âm / 0 vượt chuẩn lớp 2 (<= 1000 cho phạm vi số).
- * - Kiểm tra tính DUY NHẤT của chữ số ⭐ ở dạng chữ số bị che (vòng lặp d = 0..9).
- * - Kiểm tra độ phủ templateId, không lộ đáp số trong hints[2], và tỉ lệ trùng chữ ký trong cửa sổ 50 câu.
+ * Script kiểm thử độc lập Engine sinh đề (1.000 câu qua đủ 4 mạch × 4 bậc — 99 templateId):
+ * - Kiểm chứng toán học độc lập toàn bộ template cũ & 36 template mới (GK2 & CK2):
+ *   + Tính duy nhất của tích 3 chữ số P (`m1_b4_max_min_digit_product`)
+ *   + Nghiệm max/min 2 chữ số theo P & D (`m2_b4_two_digit_prod_diff`)
+ *   + Tổ hợp duy nhất 3 bao thóc <= cap (`m3_b4_weight_cap_leftover`)
+ *   + Tháp số cộng & trừ úp ngược (`m2_b3_number_pyramid_add`, `m2_b4_number_pyramid_sub`)
+ *   + Bốc không nhìn chắc chắn `m - a` (`m4_b4_guaranteed_other_color`)
+ *   + Số lẻ/chẵn từ 3 thẻ số (`m1_b4_odd_even_from_3_cards`)
+ *   + Đọc số chuẩn lớp 2 (`m1_b2_read_number_rules`), khối 3D, tứ giác ghép, cân 2 đĩa...
+ * - Kiểm tra 0 số âm / 0 vượt 1000 / 0 bảng chia 6 / độ phủ templateId / tỉ lệ trùng cửa sổ 50 câu.
  */
 
 import {
@@ -11,6 +16,11 @@ import {
   generateMathProblem,
   verifyMathQuestion,
 } from '../src/engines/problemGenerator.js';
+import { readNumberVi } from '../src/engines/hk2Templates.js';
+import {
+  QUAD_VARIANT_ANSWERS,
+  SOLID_SHAPE_NAMES,
+} from '../src/components/visuals/visualConstants.js';
 
 const TRACKS = ['track-1', 'track-2', 'track-3', 'track-4'];
 const LEVELS = [1, 2, 3, 4];
@@ -33,13 +43,27 @@ let slidingWindowChecks = 0;
 const window50ByCell = new Map();
 
 function independentVerify(q) {
+  // 0. Không dùng bảng chia 6 (phép chia luôn có khoảng trắng trước ":", tránh nhầm dấu ":" cuối vế câu "10: 6")
+  if (/(?:\d\s+:\s+6\b|÷\s*6\b|chia cho 6\b)/i.test(q.prompt || '')) {
+    return `Chứa phép chia 6 vượt chuẩn KNTT lớp 2 (${q.templateId}: ${q.prompt})`;
+  }
+
+  // 0b. Kiểm tra MCQ hợp lệ
+  if (q.kind === 'mcq') {
+    const opts = q.options || [];
+    const uniq = new Set(opts);
+    if (uniq.size < 3 || uniq.size !== opts.length || !uniq.has(q.answer)) {
+      return `MCQ options không hợp lệ (${q.templateId}: opts=${JSON.stringify(opts)} ans=${q.answer})`;
+    }
+  }
+
   // 1. Dùng verifyMathQuestion()
   const v = verifyMathQuestion(q);
   if (v.checked && !v.isCorrect) {
     return `verifyMathQuestion báo sai (${q.templateId}: ${q.prompt} | ans=${q.answer})`;
   }
 
-  // 2. Kiểm tra độc lập các dạng đặc thù
+  // 2. Kiểm tra độc lập các dạng Pha 2
   if (q.templateId === 't1_l4_masked_digit') {
     const ansDigit = Number(q.answer);
     const m2 = q.prompt.match(/(\d)⭐\s*([+-])\s*⭐(\d)\s*=\s*(\d+)/);
@@ -112,6 +136,312 @@ function independentVerify(q) {
     }
   }
 
+  // 3. Kiểm tra độc lập 36 template mới (GK2 & CK2)
+  if (q.templateId === 'm1_b2_read_number_rules') {
+    const m = q.prompt.match(/Số (\d+)/);
+    if (!m) return `read_number_rules không khớp regex: ${q.prompt}`;
+    const n = Number(m[1]);
+    const expected = readNumberVi(n);
+    if (q.answer !== expected) {
+      return `Sai đọc số ${n}: expected="${expected}", got="${q.answer}"`;
+    }
+  }
+
+  if (q.templateId === 'm1_b4_odd_even_from_3_cards') {
+    const m = q.prompt.match(/\[(\d)\],\s*\[(\d)\],\s*\[(\d)\]/);
+    if (!m) return `odd_even_from_3_cards không trích được 3 thẻ: ${q.prompt}`;
+    const cards = [Number(m[1]), Number(m[2]), Number(m[3])];
+    const perms = [
+      [cards[0], cards[1], cards[2]],
+      [cards[0], cards[2], cards[1]],
+      [cards[1], cards[0], cards[2]],
+      [cards[1], cards[2], cards[0]],
+      [cards[2], cards[0], cards[1]],
+      [cards[2], cards[1], cards[0]],
+    ]
+      .filter((p) => p[0] !== 0)
+      .map((p) => p[0] * 100 + p[1] * 10 + p[2]);
+    const wantOdd = q.prompt.includes('SỐ LẺ');
+    const wantMax = q.prompt.includes('LỚN NHẤT');
+    const filtered = perms.filter((v) => (wantOdd ? v % 2 === 1 : v % 2 === 0));
+    const expected = wantMax ? Math.max(...filtered) : Math.min(...filtered);
+    if (Number(q.answer) !== expected) {
+      return `Sai ghép số lẻ/chẵn 3 thẻ [${cards}]: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm2_b2_sum_to_mul_order') {
+    const m = q.prompt.match(/tổng\s+([\d\s+]+)\s+thành/);
+    if (m) {
+      const terms = m[1].split('+').map((s) => Number(s.trim()));
+      const expected = `${terms[0]} × ${terms.length}`;
+      if (q.answer !== expected) {
+        return `Sai thứ tự tổng->nhân: expected="${expected}", got="${q.answer}"`;
+      }
+    }
+  }
+
+  if (q.templateId === 'm2_b4_two_digit_prod_diff') {
+    const m = q.prompt.match(/tích của hai chữ số bằng (\d+) và hiệu của hai chữ số bằng (\d+)/);
+    if (!m) return `two_digit_prod_diff không khớp regex: ${q.prompt}`;
+    const p = Number(m[1]);
+    const d = Number(m[2]);
+    const sols = [];
+    for (let n = 10; n <= 99; n++) {
+      const a = Math.floor(n / 10);
+      const b = n % 10;
+      if (a * b === p && Math.abs(a - b) === d) sols.push(n);
+    }
+    if (sols.length === 0) return `two_digit_prod_diff vô nghiệm P=${p}, D=${d}`;
+    const wantMax = q.prompt.includes('SỐ LỚN NHẤT');
+    const expected = wantMax ? Math.max(...sols) : Math.min(...sols);
+    if (Number(q.answer) !== expected) {
+      return `Sai two_digit_prod_diff P=${p}, D=${d}: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm1_b2_place_value_shuffled') {
+    const mh = q.prompt.match(/(\d+)\s*trăm/);
+    const mt = q.prompt.match(/(\d+)\s*chục/);
+    const mo = q.prompt.match(/(\d+)\s*đơn vị/);
+    if (!mh || !mt || !mo) return `place_value_shuffled thiếu hàng: ${q.prompt}`;
+    const expected = Number(mh[1]) * 100 + Number(mt[1]) * 10 + Number(mo[1]);
+    if (Number(q.answer) !== expected) {
+      return `Sai place_value_shuffled: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm1_b3_diff_from_4_digits') {
+    const m = q.prompt.match(/\[(\d)\],\s*\[(\d)\],\s*\[(\d)\],\s*\[(\d)\]/);
+    if (!m) return `diff_from_4_digits không khớp 4 thẻ: ${q.prompt}`;
+    const ds = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4])];
+    const nums = [];
+    for (let i = 0; i < 4; i++) {
+      if (ds[i] === 0) continue;
+      for (let j = 0; j < 4; j++) {
+        if (j === i) continue;
+        for (let k = 0; k < 4; k++) {
+          if (k === i || k === j) continue;
+          nums.push(ds[i] * 100 + ds[j] * 10 + ds[k]);
+        }
+      }
+    }
+    const expected = Math.max(...nums) - Math.min(...nums);
+    if (Number(q.answer) !== expected) {
+      return `Sai hiệu 4 thẻ [${ds}]: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm1_b4_max_min_digit_product') {
+    const m = q.prompt.match(/bằng (\d+)/);
+    if (!m) return `max_min_digit_product không khớp P: ${q.prompt}`;
+    const p = Number(m[1]);
+    const matches = [];
+    const digitSets = new Set();
+    for (let n = 100; n <= 999; n++) {
+      const d1 = Math.floor(n / 100);
+      const d2 = Math.floor((n % 100) / 10);
+      const d3 = n % 10;
+      if (d1 !== d2 && d2 !== d3 && d1 !== d3 && d1 * d2 * d3 === p) {
+        matches.push(n);
+        digitSets.add([d1, d2, d3].sort((a, b) => a - b).join(','));
+      }
+    }
+    if (digitSets.size !== 1) {
+      return `Tích 3 chữ số P=${p} không duy nhất bộ chữ số (sets=${digitSets.size})`;
+    }
+    const wantMax = q.prompt.includes('SỐ LỚN NHẤT');
+    const expected = wantMax ? Math.max(...matches) : Math.min(...matches);
+    if (Number(q.answer) !== expected) {
+      return `Sai max_min_digit_product P=${p}: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm2_b2_two_box_sum') {
+    const m = q.prompt.match(/(\d+)\s*\+\s*A\s*=\s*(\d+)\s*và\s*(\d+)\s*-\s*B\s*=\s*(\d+)/);
+    if (!m) return `two_box_sum không khớp: ${q.prompt}`;
+    const valA = Number(m[2]) - Number(m[1]);
+    const valB = Number(m[3]) - Number(m[4]);
+    if (valA + valB !== Number(q.answer)) {
+      return `Sai two_box_sum: expected=${valA + valB}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm2_b3_number_pyramid_add') {
+    const rows = q.visual?.rows;
+    if (!Array.isArray(rows) || rows.length !== 4) {
+      return `Tháp cộng sai số tầng: ${JSON.stringify(rows)}`;
+    }
+    const [r0, r1, r2, r3] = rows;
+    const c20 = r3[0] + r3[1];
+    const c21 = r3[1] + r3[2];
+    const c22 = r3[2] + r3[3];
+    const c10 = c20 + c21;
+    const c11 = c21 + c22;
+    const c00 = c10 + c11;
+    if (r2[0] !== c20 || r2[1] !== c21 || r1[0] !== c10 || r1[1] !== c11) {
+      return `Tháp cộng lệch ô số học: ${JSON.stringify(rows)}`;
+    }
+    const expected = r2[2] === 'A' && r0[0] === 'B' ? c22 + c00 : c00;
+    if (Number(q.answer) !== expected) {
+      return `Sai đáp án tháp cộng: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm2_b4_number_pyramid_sub') {
+    const rows = q.visual?.rows;
+    if (!Array.isArray(rows) || rows.length !== 4) {
+      return `Tháp trừ sai số tầng: ${JSON.stringify(rows)}`;
+    }
+    const [r0, r1, r2] = rows;
+    const c10 = r0[0] - r0[1];
+    const c11 = r0[1] - r0[2];
+    const c12 = r0[2] - r0[3];
+    const c20 = c10 - c11;
+    const c21 = c11 - c12;
+    const c30 = c20 - c21;
+    if (
+      c10 < 0 ||
+      c11 < 0 ||
+      c12 < 0 ||
+      c20 < 0 ||
+      c21 < 0 ||
+      c30 < 0 ||
+      r1[0] !== c10 ||
+      r1[1] !== c11 ||
+      r1[2] !== c12 ||
+      r2[0] !== c20
+    ) {
+      return `Tháp trừ lệch số hoặc có số âm: ${JSON.stringify(rows)}`;
+    }
+    if (Number(q.answer) !== c30) {
+      return `Sai đáp án tháp trừ: expected=${c30}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm2_b4_sum_shift') {
+    const m = q.prompt.match(/số lớn (\d+).*số bé (\d+).*tổng mới bằng (\d+)/);
+    if (m) {
+      const expected = Number(m[3]) - Number(m[1]) + Number(m[2]);
+      if (Number(q.answer) !== expected) {
+        return `Sai sum_shift: expected=${expected}, got=${q.answer}`;
+      }
+    }
+  }
+
+  if (q.templateId === 'm3_b3_three_day_word_sum') {
+    const nums = (q.prompt.match(/\d+/g) || []).map(Number);
+    if (nums.length >= 3) {
+      const d1 = nums[0];
+      const d2 = d1 + nums[1];
+      const d3 = d2 + nums[2];
+      const total = d1 + d2 + d3;
+      if (Number(q.answer) !== total) {
+        return `Sai lời văn 3 ngày: expected=${total}, got=${q.answer}`;
+      }
+    }
+  }
+
+  if (q.templateId === 'm3_b4_weight_cap_leftover') {
+    const wMatches = [...q.prompt.matchAll(/(\d+)\s*kg/g)].map((m) => Number(m[1]));
+    if (wMatches.length < 5) {
+      return `weight_cap_leftover thiếu cân nặng hoặc tải trọng: ${q.prompt}`;
+    }
+    const bags = wMatches.slice(0, 4);
+    const cap = wMatches[4];
+    const validLeftovers = [];
+    for (let i = 0; i < 4; i++) {
+      const sum3 = bags.reduce((s, v, idx) => (idx === i ? s : s + v), 0);
+      if (sum3 <= cap) validLeftovers.push(bags[i]);
+    }
+    if (validLeftovers.length !== 1 || validLeftovers[0] !== Number(q.answer)) {
+      return `Sai tổ hợp 4 bao thóc [${bags}] cap=${cap}: valid=[${validLeftovers}] ans=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm4_b1_solid_count') {
+    const counts = q.visual?.counts || {};
+    const targetEntry = Object.entries(SOLID_SHAPE_NAMES).find(([, label]) =>
+      q.prompt.toLowerCase().includes(label.toLowerCase())
+    );
+    if (!targetEntry) return `solid_count không xác định được khối mục tiêu: ${q.prompt}`;
+    const expected = counts[targetEntry[0]];
+    if (Number(q.answer) !== expected) {
+      return `Sai đếm khối 3D ${targetEntry[0]}: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm4_b2_solid_labeled_compare') {
+    const items = q.visual?.labeledShapes || [];
+    const askMax = q.prompt.includes('LỚN NHẤT');
+    const best = items.reduce((b, c) => (askMax ? (c.value > b.value ? c : b) : c.value < b.value ? c : b));
+    if (best.name !== q.answer) {
+      return `Sai so sánh khối 3D: expected=${best.name}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm4_b2_solid_pattern') {
+    const seq = q.visual?.sequence || [];
+    if (seq[seq.length - 1] !== '?') return `solid_pattern không kết thúc bằng ?`;
+    // Tìm chu kỳ 3 hoặc 4
+    let foundCycle = null;
+    for (const len of [3, 4]) {
+      let ok = true;
+      for (let i = len; i < seq.length - 1; i++) {
+        if (seq[i] !== seq[i % len]) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok) {
+        foundCycle = len;
+        break;
+      }
+    }
+    if (!foundCycle) return `solid_pattern không lặp chu kỳ 3/4: ${JSON.stringify(seq)}`;
+    const expectedShape = seq[(seq.length - 1) % foundCycle];
+    if (SOLID_SHAPE_NAMES[expectedShape] !== q.answer) {
+      return `Sai đáp án solid_pattern: expected=${SOLID_SHAPE_NAMES[expectedShape]}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm4_b2_compare_units_mul5') {
+    const m = q.prompt.match(/(\d+)\s*dm\s*×\s*(\d+)\s*\.\.\.\s*(\d+)\s*cm\s*-\s*(\d+)\s*cm/);
+    if (m) {
+      const left = Number(m[1]) * Number(m[2]) * 10;
+      const right = Number(m[3]) - Number(m[4]);
+      const expected = left < right ? '<' : left > right ? '>' : '=';
+      if (q.answer !== expected) {
+        return `Sai compare_units_mul5: ${left} vs ${right}, expected=${expected}, got=${q.answer}`;
+      }
+    }
+  }
+
+  if (q.templateId === 'm4_b3_balance_both_sides') {
+    const expected = (q.visual?.leftWeight || 0) - (q.visual?.rightWeight || 0);
+    if (expected <= 0 || Number(q.answer) !== expected) {
+      return `Sai cân 2 đĩa both-sides: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm4_b4_guaranteed_other_color') {
+    const m = q.prompt.match(/có (\d+) .+ và (\d+) .+?lấy ra ngẫu nhiên (\d+)/);
+    if (!m) return `guaranteed_other_color không khớp: ${q.prompt}`;
+    const a = Number(m[1]);
+    const b = Number(m[2]);
+    const draw = Number(m[3]);
+    if (!(a < draw && draw <= a + b) || Number(q.answer) !== draw - a) {
+      return `Sai bốc chắc chắn a=${a}, b=${b}, m=${draw}: expected=${draw - a}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm4_b4_count_quad_variant') {
+    const expected = QUAD_VARIANT_ANSWERS[q.visual?.variant];
+    if (!expected || Number(q.answer) !== expected) {
+      return `Sai đếm tứ giác variant=${q.visual?.variant}: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
   // Kiểm tra phạm vi số Lớp 2
   if (q.kind === 'numpad') {
     const n = Number(q.answer);
@@ -177,7 +507,6 @@ for (const trackId of TRACKS) {
       if (!q.signature) {
         structureErrors.push(`${q.templateId}: thiếu signature`);
       } else {
-        // Kiểm tra trùng trong cửa sổ 50 câu (bỏ qua smallPool <= 15 cấu hình)
         const tplMeta = TEMPLATE_REGISTRY.find((t) => t.id === q.templateId);
         if (!tplMeta?.smallPool) {
           slidingWindowChecks += 1;
@@ -208,22 +537,22 @@ for (const trackId of TRACKS) {
 const dupRate =
   slidingWindowChecks > 0 ? ((slidingWindowDups / slidingWindowChecks) * 100).toFixed(2) : '0.00';
 
-console.log('=== KẾT QUẢ KIỂM THỬ ENGINE SINH ĐỀ PHA 2 (1.000 CÂU) ===');
-console.log(`Tổng câu đã sinh          : ${totalGenerated}`);
-console.log(`Tổng templateId khả dụng  : ${TEMPLATE_REGISTRY.length}`);
+console.log('=== KẾT QUẢ KIỂM THỬ ENGINE SINH ĐỀ (1.000 CÂU — BAO GỒM 36 TEMPLATE HK2 MỚI) ===');
+console.log(`Tổng câu đã sinh            : ${totalGenerated}`);
+console.log(`Tổng templateId khả dụng    : ${TEMPLATE_REGISTRY.length}`);
 console.log(`Số templateId được kích hoạt: ${templateHits.size}/${TEMPLATE_REGISTRY.length}`);
-console.log(`Lỗi đáp án toán học       : ${mathErrors.length}`);
-console.log(`Lỗi phạm vi số [0..1000]  : ${rangeErrors.length}`);
-console.log(`Lỗi nghiệm duy nhất ⭐    : ${maskedUniquenessErrors.length}`);
-console.log(`Lỗi cấu trúc / sai mạch   : ${structureErrors.length}`);
-console.log(`Lỗi thiếu termTag         : ${termMissingErrors.length}`);
+console.log(`Lỗi đáp án toán học         : ${mathErrors.length}`);
+console.log(`Lỗi phạm vi số [0..1000]    : ${rangeErrors.length}`);
+console.log(`Lỗi nghiệm duy nhất ⭐      : ${maskedUniquenessErrors.length}`);
+console.log(`Lỗi cấu trúc / sai mạch     : ${structureErrors.length}`);
+console.log(`Lỗi thiếu termTag           : ${termMissingErrors.length}`);
 console.log(
   `Trùng chữ ký trong cửa sổ 50 câu (tập lớn): ${slidingWindowDups}/${slidingWindowChecks} (${dupRate}%)`
 );
 
 const missingTemplates = TEMPLATE_REGISTRY.filter((t) => !templateHits.has(t.id)).map((t) => t.id);
 if (missingTemplates.length > 0) {
-  console.log(`Template chưa xuất hiện   : ${missingTemplates.join(', ')}`);
+  console.log(`Template chưa xuất hiện     : ${missingTemplates.join(', ')}`);
 }
 
 if (
@@ -244,4 +573,4 @@ if (
   process.exit(1);
 }
 
-console.log('PASS 100% — 0 lỗi trên 1.000 câu!');
+console.log(`PASS 100% — 0 lỗi trên 1.000 câu (${templateHits.size}/${TEMPLATE_REGISTRY.length} templateId)!`);

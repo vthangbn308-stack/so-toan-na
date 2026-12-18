@@ -22,6 +22,7 @@ import {
   pickItem,
   pickTwoDistinctNames,
 } from './storyPools.js';
+import { HK2_TEMPLATES } from './hk2Templates.js';
 
 export const TERM_ORDER = ['gk1', 'ck1', 'gk2', 'ck2'];
 export const ALLOWED_TERMS_BY_EXAM = {
@@ -3396,6 +3397,7 @@ export const TEMPLATE_REGISTRY = [
       };
     },
   },
+  ...HK2_TEMPLATES,
 ];
 
 const TEMPLATE_BY_ID = new Map(TEMPLATE_REGISTRY.map((t) => [t.id, t]));

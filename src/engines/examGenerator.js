@@ -38,15 +38,17 @@ export const EXAM_TERMS = [
     id: 'gk2',
     name: 'Giữa Học kỳ 2',
     shortName: 'Giữa HK2',
-    scopeDesc: 'Bảng nhân/chia 2 & 5, biểu thức hỗn hợp, lời văn 2 bước, đồng hồ :15/:30/:45, lít, trồng cây, cưa gỗ, chia túi dư.',
-    badge: 'Nhân/chia 2–5 · Phạm vi ≤ 100',
+    scopeDesc:
+      'Bảng nhân/chia 2 & 5, tên thành phần, khối trụ/cầu/lập phương/hộp chữ nhật, đọc–viết–so sánh số đến 1000, đơn vị cm/dm/m/km (1000 m = 1 km). Chưa đặt tính 3 chữ số.',
+    badge: 'Nhân/chia 2–5 · Số đến 1000 · Chưa đặt tính 3 chữ số',
   },
   {
     id: 'ck2',
     name: 'Cuối Học kỳ 2',
     shortName: 'Cuối HK2',
-    scopeDesc: 'Số phạm vi 1000, cộng/trừ 3 chữ số, m/dm/cm, tính nhanh 4 số, lịch vắt tháng, dãy số quy luật, cân thăng bằng, hộp bi.',
-    badge: 'Tổng hợp cả năm · Phạm vi 1000',
+    scopeDesc:
+      'Tổng hợp cả năm: đặt tính 3 chữ số có nhớ/mượn, 1000 − xxx, lời văn 3 ngày, thời gian qua 12h trưa, đếm tứ giác, xác suất, tháp số, cân 2 đĩa.',
+    badge: 'Tổng hợp cả năm · Đặt tính phạm vi 1000',
   },
 ];
 
@@ -54,6 +56,11 @@ export const EXAM_TERM_MAP = Object.fromEntries(EXAM_TERMS.map((t) => [t.id, t])
 
 function randInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function lowerFirst(str) {
+  const s = String(str || '');
+  return s ? s.charAt(0).toLowerCase() + s.slice(1) : '';
 }
 
 function make4NumericOptions(ans, suffix = '') {
@@ -195,10 +202,24 @@ function buildExamQ5ColumnMath(term, usedSigs) {
       };
     }
 
-    // Cuối HK2: Đặt tính 3 chữ số (phạm vi 1000, có nhớ 1 hàng đơn vị)
-    op = Math.random() < 0.5 ? '+' : '-';
+    // Cuối HK2: Đặt tính 3 chữ số có nhớ/mượn, lệch hàng (3 chữ số - 2 chữ số), số 0 hàng chục, hoặc 1000 - xxx
+    const ck2Mode = pickItem(['3d-add', '3d-sub', '3d-minus-2d', '1000-minus']);
     carry = true;
-    if (op === '+') {
+    if (ck2Mode === '1000-minus') {
+      op = '-';
+      a = 1000;
+      b = randInt(118, 789);
+    } else if (ck2Mode === '3d-minus-2d') {
+      op = '-';
+      const h = randInt(3, 9);
+      const tA = randInt(2, 8);
+      const oA = randInt(0, 6);
+      const tB = randInt(1, tA - 1);
+      const oB = randInt(oA + 1, 9);
+      a = h * 100 + tA * 10 + oA;
+      b = tB * 10 + oB;
+    } else if (ck2Mode === '3d-add') {
+      op = '+';
       const o1 = randInt(4, 9);
       const o2 = randInt(10 - o1, 9);
       const t1 = randInt(1, 4);
@@ -208,6 +229,7 @@ function buildExamQ5ColumnMath(term, usedSigs) {
       a = h1 * 100 + t1 * 10 + o1;
       b = h2 * 100 + t2 * 10 + o2;
     } else {
+      op = '-';
       const o1 = randInt(0, 6);
       const o2 = randInt(o1 + 2, 9);
       const t2 = randInt(1, 4);
@@ -224,13 +246,20 @@ function buildExamQ5ColumnMath(term, usedSigs) {
       id: `ex-q5-${Date.now().toString(36)}-${randInt(10, 99)}`,
       subject: 'math',
       trackId: 'track-1',
-      topic: op === '+' ? 'Đặt tính cộng 3 chữ số' : 'Đặt tính trừ 3 chữ số',
+      topic:
+        ck2Mode === '1000-minus'
+          ? 'Đặt tính 1000 trừ số 3 chữ số'
+          : ck2Mode === '3d-minus-2d'
+            ? 'Đặt tính trừ 3 chữ số cho 2 chữ số'
+            : op === '+'
+              ? 'Đặt tính cộng 3 chữ số'
+              : 'Đặt tính trừ 3 chữ số',
       level: 3,
       termTag: 'ck2',
       part: 2,
       points: 1.0,
       kind: 'column-math',
-      prompt: `Đặt tính rồi tính phép tính số 3 chữ số: ${a} ${op} ${b} = ?`,
+      prompt: `Đặt tính rồi tính (viết thẳng cột từng hàng): ${a} ${op} ${b} = ?`,
       answer: String(ans),
       signature: sig,
       mathCheck: { a, b, op, expected: ans },
@@ -238,7 +267,7 @@ function buildExamQ5ColumnMath(term, usedSigs) {
       hints: [
         'Tính lần lượt từng cột từ phải sang trái: Đơn vị → Chục → Trăm.',
         `Đừng quên bấm đánh dấu ${op === '+' ? 'Nhớ 1' : 'Mượn 1'} khi qua 10 ở hàng đơn vị.`,
-        'Ghép đủ 3 chữ số hàng trăm, chục, đơn vị.',
+        'Ghép đủ các chữ số hàng trăm, chục, đơn vị.',
       ],
       explanation: `Đặt tính thẳng cột: ${a} ${op} ${b} = ${ans}.`,
     };
@@ -276,7 +305,7 @@ function buildExamQ8TwoStep(term, usedSigs) {
         part: 2,
         points: 2.0,
         kind: 'two-step',
-        prompt: `${ctx.l1} có ${v1} ${ctx.item}. ${ctx.l2} có ${more ? 'nhiều hơn' : 'ít hơn'} ${ctx.l1.toLowerCase()} ${diff} ${ctx.unit}. Hỏi cả hai có tất cả bao nhiêu ${ctx.item}?`,
+        prompt: `${ctx.l1} có ${v1} ${ctx.item}. ${ctx.l2} có ${more ? 'nhiều hơn' : 'ít hơn'} ${lowerFirst(ctx.l1)} ${diff} ${ctx.unit}. Hỏi cả hai có tất cả bao nhiêu ${ctx.item}?`,
         answer: String(total),
         unit: ctx.unit,
         signature: sig,
@@ -289,7 +318,7 @@ function buildExamQ8TwoStep(term, usedSigs) {
         },
         steps: [
           {
-            label: `Bước 1 — Số ${ctx.item} ở ${ctx.l2.toLowerCase()} là`,
+            label: `Bước 1 — Số ${ctx.item} ở ${lowerFirst(ctx.l2)} là`,
             answer: String(v2),
             unit: ctx.unit,
             points: 1.0,
@@ -304,12 +333,44 @@ function buildExamQ8TwoStep(term, usedSigs) {
           },
         ],
         hints: [
-          `Bước 1: Tìm số ${ctx.item} ở ${ctx.l2.toLowerCase()}.`,
+          `Bước 1: Tìm số ${ctx.item} ở ${lowerFirst(ctx.l2)}.`,
           `Bước 2: Cộng cả hai bên lại.`,
           `Kiểm tra lại cả 2 phép tính trước khi nộp nhé!`,
         ],
         explanation: `Bước 1: ${ctx.l2} có ${v1} ${op1} ${diff} = ${v2} (${ctx.unit}). Bước 2: Cả hai có ${v1} + ${v2} = ${total} (${ctx.unit}).`,
       };
+    }
+
+    if (term === 'gk2' && Math.random() < 0.45) {
+      // Giữa HK2: Lời văn 2 bước phép chia (đôi đũa / cắt dây nối đoạn)
+      const qDiv = generateByTemplateId('m3_b3_two_step_div_pairs', {
+        recentSignatures: [...usedSigs],
+      });
+      if (qDiv && Array.isArray(qDiv.steps) && qDiv.steps.length === 2) {
+        return {
+          ...qDiv,
+          id: `ex-q8-${Date.now().toString(36)}-${randInt(10, 99)}`,
+          part: 2,
+          points: 2.0,
+          kind: 'two-step',
+        };
+      }
+    }
+
+    if (term === 'ck2' && Math.random() < 0.45) {
+      // Cuối HK2: Lời văn 3 ngày tăng nối tiếp (chấm thành phần: B1 = Ngày 3, B2 = Cả 3 ngày)
+      const q3Day = generateByTemplateId('m3_b3_three_day_word_sum', {
+        recentSignatures: [...usedSigs],
+      });
+      if (q3Day && Array.isArray(q3Day.steps) && q3Day.steps.length === 2) {
+        return {
+          ...q3Day,
+          id: `ex-q8-${Date.now().toString(36)}-${randInt(10, 99)}`,
+          part: 2,
+          points: 2.0,
+          kind: 'two-step',
+        };
+      }
     }
 
     if (term === 'gk2' && Math.random() < 0.5) {
@@ -384,7 +445,7 @@ function buildExamQ8TwoStep(term, usedSigs) {
       part: 2,
       points: 2.0,
       kind: 'two-step',
-      prompt: `${ctx.l1} có ${v1} ${ctx.item}. ${ctx.l2} có ${more ? 'nhiều hơn' : 'ít hơn'} ${ctx.l1.toLowerCase()} ${diff} ${ctx.unit}. Hỏi cả hai có tất cả bao nhiêu ${ctx.item}?`,
+      prompt: `${ctx.l1} có ${v1} ${ctx.item}. ${ctx.l2} có ${more ? 'nhiều hơn' : 'ít hơn'} ${lowerFirst(ctx.l1)} ${diff} ${ctx.unit}. Hỏi cả hai có tất cả bao nhiêu ${ctx.item}?`,
       answer: String(total),
       unit: ctx.unit,
       signature: sig,
@@ -397,7 +458,7 @@ function buildExamQ8TwoStep(term, usedSigs) {
       },
       steps: [
         {
-          label: `Bước 1 — Số ${ctx.item} ở ${ctx.l2.toLowerCase()} là`,
+          label: `Bước 1 — Số ${ctx.item} ở ${lowerFirst(ctx.l2)} là`,
           answer: String(v2),
           unit: ctx.unit,
           points: 1.0,
@@ -412,7 +473,7 @@ function buildExamQ8TwoStep(term, usedSigs) {
         },
       ],
       hints: [
-        `Bước 1: Tìm số ${ctx.item} của ${ctx.l2.toLowerCase()}.`,
+        `Bước 1: Tìm số ${ctx.item} của ${lowerFirst(ctx.l2)}.`,
         `Bước 2: Cộng tổng cả hai bên lại.`,
         `Thử kiểm tra lại phép cộng/trừ có nhớ nhé!`,
       ],
@@ -449,27 +510,27 @@ const TERM_EXAM_MATRIX = {
   },
   gk2: {
     part1Slots: [
-      ['t3_l1_mul_2_5', 't3_l2_sum_to_mul'],
-      ['t4_l2_clock_add_15_30'],
-      ['t3_l1_div_2_5', 't3_l2_missing_factor'],
-      ['t3_l3_mixed_mul_addsub'],
+      ['m2_b1_mul_to_div_match', 'm2_b2_sum_to_mul_order', 't3_l1_mul_2_5'],
+      ['m1_b2_read_number_rules', 'm1_b2_sort_compare_table_ds', 'm1_b3_even_odd_prev_3d'],
+      ['m4_b2_solid_labeled_compare', 'm4_b2_solid_pattern', 'm4_b1_solid_count'],
+      ['m4_b2_estimate_real_unit', 't4_l2_clock_add_15_30', 't3_l3_mixed_mul_addsub'],
     ],
-    q6: ['t4_l3_water_cans', 't4_l3_polyline_fwd_rev', 't4_l3_counterweight_scale'],
-    q7: ['t3_l2_missing_factor', 't2_l3_same_tail_swap', 't3_l3_mixed_mul_addsub'],
-    q9: ['t3_l4_bag_remainder_ceil', 't4_l4_trees_both_ends', 't3_l3_div_then_sub'],
-    q10: ['t4_l4_saw_wood', 't3_l4_reverse_half_eat', 't1_l4_masked_digit'],
+    q6: ['m4_b2_unit_km_zero_trap', 't4_l3_water_cans', 'm3_b2_school_days_weeks', 'm3_b2_pairs_and_bundles'],
+    q7: ['m2_b2_find_dividend_divisor', 'm2_b3_component_word_twist', 't3_l3_mixed_mul_addsub'],
+    q9: ['m2_b3_component_word_twist', 'm1_b3_even_odd_prev_3d', 't3_l4_bag_remainder_ceil', 't4_l4_trees_both_ends'],
+    q10: ['m2_b4_two_digit_prod_diff', 'm1_b4_odd_even_from_3_cards', 't4_l4_saw_wood', 't3_l4_reverse_half_eat'],
   },
   ck2: {
     part1Slots: [
-      ['t1_l2_place_value_3digit', 't1_l2_build_minmax_3digit'],
-      ['t4_l3_day_after_k', 't4_l2_clock_add_15_30'],
-      ['t4_l1_m_dm', 't4_l2_m_minus_cm'],
-      ['t1_l2_round_tens_1000', 't2_l3_preserve_diff'],
+      ['m1_b2_place_value_shuffled', 'm1_b2_prev_next_twist', 't1_l2_place_value_3digit', 't1_l2_build_minmax_3digit'],
+      ['m4_b1_solid_count', 'm4_b2_probability_words', 't4_l3_day_after_k'],
+      ['m4_b2_compare_units_mul5', 'm4_b2_polyline_mixed_3units', 't4_l2_m_minus_cm'],
+      ['m4_b3_elapsed_time', 'm3_b4_weight_cap_leftover', 't2_l3_preserve_diff'],
     ],
-    q6: ['t4_l2_m_minus_cm', 't4_l3_calendar_cross_month', 't4_l3_polyline_fwd_rev'],
-    q7: ['t2_l3_quick_4_pairs', 't2_l3_group_subtract', 't2_l3_preserve_diff'],
-    q9: ['t1_l4_diff_minmax_with_zero', 't4_l4_sequence_pattern', 't2_l4_paired_series_sum', 't2_l4_alternating_diff'],
-    q10: ['t4_l4_balance_substitution', 't4_l4_pigeonhole_marbles', 't4_l4_trees_both_ends', 't3_l4_reverse_half_eat'],
+    q6: ['m4_b2_polyline_mixed_3units', 'm4_b3_elapsed_time', 'm4_b3_balance_both_sides', 't4_l3_calendar_cross_month'],
+    q7: ['m2_b2_two_box_sum', 't2_l3_quick_4_pairs', 't2_l3_group_subtract', 'm1_b3_diff_from_4_digits'],
+    q9: ['m2_b3_number_pyramid_add', 'm1_b3_diff_from_4_digits', 'm1_b4_even_odd_extreme_diff', 't4_l4_sequence_pattern'],
+    q10: ['m1_b4_max_min_digit_product', 'm2_b4_number_pyramid_sub', 'm2_b4_sum_shift', 'm4_b4_guaranteed_other_color', 'm4_b4_count_quad_variant', 't4_l4_balance_substitution'],
   },
 };
 

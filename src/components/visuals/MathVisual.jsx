@@ -5,10 +5,14 @@ import ClockSVG from './ClockSVG.jsx';
 import RulerSVG from './RulerSVG.jsx';
 import TriangleCountSVG from './TriangleCountSVG.jsx';
 import BalanceScaleSVG from './BalanceScaleSVG.jsx';
+import SolidShapesSVG from './SolidShapesSVG.jsx';
+import NumberPyramidSVG from './NumberPyramidSVG.jsx';
+import QuadrilateralCountSVG from './QuadrilateralCountSVG.jsx';
 
 /**
  * Bộ hiển thị minh họa Toán học SVG sắc nét 100% từ dữ liệu:
- * ten-frame, bar-model, clock, column-card, polyline, balance-scale, shape-count, triangle-count, ruler
+ * ten-frame, bar-model, clock, column-card, polyline, balance-scale,
+ * triangle-count, ruler, solid-shapes, number-pyramid, quad-count
  */
 export default function MathVisual({ visual, compact = false }) {
   if (!visual || !visual.type) return null;
@@ -54,6 +58,12 @@ export default function MathVisual({ visual, compact = false }) {
       );
     case 'ruler':
       return <RulerSVG {...visual} />;
+    case 'solid-shapes':
+      return <SolidShapesSVG {...visual} />;
+    case 'number-pyramid':
+      return <NumberPyramidSVG {...visual} />;
+    case 'quad-count':
+      return <QuadrilateralCountSVG {...visual} />;
     default:
       return null;
   }
@@ -66,7 +76,12 @@ function ColumnCardVisual({ a, b, op = '+', showAnswer = false, caption = '' }) 
   const dA = pad(a);
   const dB = pad(b);
   const dR = pad(ans);
-  const headers = maxDigits === 3 ? ['Trăm', 'Chục', 'Đ.vị'] : ['Chục', 'Đ.vị'];
+  const headers =
+    maxDigits === 4
+      ? ['Nghìn', 'Trăm', 'Chục', 'Đ.vị']
+      : maxDigits === 3
+        ? ['Trăm', 'Chục', 'Đ.vị']
+        : ['Chục', 'Đ.vị'];
 
   return (
     <div className="flex flex-col items-center gap-2">

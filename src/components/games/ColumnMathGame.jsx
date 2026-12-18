@@ -166,23 +166,32 @@ export default function ColumnMathGame({
   const expectedVal =
     typeof current.expected === 'number'
       ? current.expected
-      : current.op === '-'
-        ? current.a - current.b
-        : current.a + current.b;
+      : typeof current.answer === 'number'
+        ? current.answer
+        : current.op === '-'
+          ? current.a - current.b
+          : current.a + current.b;
   const cols = Math.max(String(current.a).length, String(current.b).length, String(expectedVal).length);
+  const answerCols = String(expectedVal).length;
+  const answerOffset = cols - answerCols;
   const needsCarry =
     current.needsCarry !== undefined
       ? Boolean(current.needsCarry)
-      : current.op === '+'
-        ? (current.a % 10) + (current.b % 10) >= 10
-        : current.a % 10 < current.b % 10;
+      : current.carry !== undefined
+        ? Boolean(current.carry)
+        : current.op === '+'
+          ? (current.a % 10) + (current.b % 10) >= 10 ||
+            Math.floor((current.a % 100) / 10) + Math.floor((current.b % 100) / 10) >= 10
+          : current.a % 10 < current.b % 10 ||
+            Math.floor((current.a % 100) / 10) < Math.floor((current.b % 100) / 10) ||
+            current.a >= 1000;
 
   const [digits, setDigits] = useState(() =>
-    examMode && Array.isArray(examValue?.digits) && examValue.digits.length === cols
+    examMode && Array.isArray(examValue?.digits) && examValue.digits.length === answerCols
       ? examValue.digits
-      : Array(cols).fill('')
+      : Array(answerCols).fill('')
   );
-  const [activeCol, setActiveCol] = useState(cols - 1);
+  const [activeCol, setActiveCol] = useState(answerCols - 1);
   const [carryMarked, setCarryMarked] = useState(() =>
     examMode ? Boolean(examValue?.carryMarked) : false
   );
@@ -197,16 +206,16 @@ export default function ColumnMathGame({
   useEffect(() => {
     if (examMode) {
       const nextDigits =
-        Array.isArray(examValue?.digits) && examValue.digits.length === cols
+        Array.isArray(examValue?.digits) && examValue.digits.length === answerCols
           ? examValue.digits
-          : Array(cols).fill('');
+          : Array(answerCols).fill('');
       setDigits(nextDigits);
       setCarryMarked(Boolean(examValue?.carryMarked));
-      setActiveCol(cols - 1);
+      setActiveCol(answerCols - 1);
       return;
     }
-    setDigits(Array(cols).fill(''));
-    setActiveCol(cols - 1);
+    setDigits(Array(answerCols).fill(''));
+    setActiveCol(answerCols - 1);
     setCarryMarked(false);
     setStatus('idle');
     setFeedback('');
@@ -214,7 +223,7 @@ export default function ColumnMathGame({
     setStarNote('');
     onQuestionChange?.(current);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [idx, current.id, examMode]);
+  }, [idx, current.id, current.a, current.b, examMode]);
 
   const emitExamUpdate = (nextDigits, nextCarry) => {
     if (!examMode || !onExamChange) return;
@@ -259,7 +268,12 @@ export default function ColumnMathGame({
   const padDigits = (n) => String(n).padStart(cols, ' ').split('');
   const dA = padDigits(current.a);
   const dB = padDigits(current.b);
-  const headers = cols === 3 ? ['Trăm', 'Chục', 'Đ.vị'] : ['Chục', 'Đ.vị'];
+  const headers =
+    cols === 4
+      ? ['Nghìn', 'Trăm', 'Chục', 'Đ.vị']
+      : cols === 3
+        ? ['Trăm', 'Chục', 'Đ.vị']
+        : ['Chục', 'Đ.vị'];
 
   const handleDigitPress = (d) => {
     if (!examMode && status === 'correct') return;
@@ -278,7 +292,7 @@ export default function ColumnMathGame({
     const next = [...digits];
     if (next[activeCol] !== '') {
       next[activeCol] = '';
-    } else if (activeCol < cols - 1) {
+    } else if (activeCol < answerCols - 1) {
       next[activeCol + 1] = '';
       setActiveCol(activeCol + 1);
     }
@@ -320,18 +334,18 @@ export default function ColumnMathGame({
       setCarryNudge('');
       onAnswerEvaluated?.(current, false);
       const expectedOnes = expectedVal % 10;
-      const givenOnes = Number(digits[cols - 1]);
+      const givenOnes = Number(digits[answerCols - 1]);
       if (givenOnes !== expectedOnes) {
         setFeedback('Kiểm tra lại Hàng đơn vị (cột bên phải) trước nhé!');
-        setActiveCol(cols - 1);
+        setActiveCol(answerCols - 1);
       } else if (needsCarry && !carryMarked) {
         setFeedback(
           `Hàng đơn vị đúng rồi! Bật nút "${current.op === '+' ? 'Nhớ 1' : 'Mượn 1'}" rồi tính lại Hàng chục nhé!`
         );
-        setActiveCol(cols - 2);
+        setActiveCol(Math.max(0, answerCols - 2));
       } else {
         setFeedback('Hàng đơn vị chuẩn rồi — kiểm tra lại Hàng chục hoặc Hàng trăm nhé!');
-        setActiveCol(cols - 2);
+        setActiveCol(Math.max(0, answerCols - 2));
       }
     }
   };
@@ -406,6 +420,9 @@ export default function ColumnMathGame({
         />
 
         <span />
+        {Array.from({ length: answerOffset }).map((_, spIdx) => (
+          <span key={`sp-${spIdx}`} />
+        ))}
         {digits.map((val, colIdx) => {
           const isSelected = activeCol === colIdx && (examMode || status !== 'correct');
           return (
@@ -451,9 +468,9 @@ export default function ColumnMathGame({
         disabled={!examMode && status === 'correct'}
         onClick={() => {
           playTap();
-          const blank = Array(cols).fill('');
+          const blank = Array(answerCols).fill('');
           setDigits(blank);
-          setActiveCol(cols - 1);
+          setActiveCol(answerCols - 1);
           emitExamUpdate(blank, carryMarked);
         }}
         className="min-h-[45px] rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-soft)] text-xs font-bold text-[var(--text-secondary)] active:scale-95"

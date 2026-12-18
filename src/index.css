@@ -160,7 +160,8 @@
 
   html,
   body,
-  #root {
+  #root,
+  .print-sheet {
     height: auto !important;
     overflow: visible !important;
     background: #ffffff !important;

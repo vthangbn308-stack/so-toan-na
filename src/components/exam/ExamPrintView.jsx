@@ -65,9 +65,12 @@ export default function ExamPrintView({ exam, onClose }) {
           </div>
         </div>
 
-        {/* Tờ đề A4 thực sự sẽ được in */}
+        {/* Tờ đề A4 thực sự sẽ được in (luôn dùng nền sáng chuẩn giấy in kể cả khi đang bật Đêm Sepia) */}
         <div className="print-sheet-scroll flex-1 soft-scroll p-4 sm:p-6 bg-[#EDEDEA]">
-          <article className="print-sheet mx-auto max-w-[794px] bg-white text-black border border-neutral-300 shadow-sm p-6 sm:p-8 space-y-5">
+          <article
+            data-theme="cream-sage"
+            className="print-sheet mx-auto max-w-[794px] bg-white text-black border border-neutral-300 shadow-sm p-6 sm:p-8 space-y-5"
+          >
             {/* Quốc hiệu / Tiêu đề đề kiểm tra */}
             <header className="border-b-2 border-black pb-3 space-y-2">
               <div className="flex flex-wrap items-start justify-between gap-2 text-xs font-bold">
@@ -162,6 +165,14 @@ export default function ExamPrintView({ exam, onClose }) {
                           <div className="border-b border-dotted border-neutral-500 h-6">
                             Đáp số: ....................................... {q.unit || ''}
                           </div>
+                        </div>
+                      ) : q.kind === 'mcq' && Array.isArray(q.options) ? (
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pl-4">
+                          {q.options.map((opt, oIdx) => (
+                            <div key={opt} className="font-semibold">
+                              <strong>{['A', 'B', 'C', 'D'][oIdx]}.</strong> {opt}
+                            </div>
+                          ))}
                         </div>
                       ) : (
                         <div className="pl-4 space-y-2">
