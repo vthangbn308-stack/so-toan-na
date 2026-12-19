@@ -18,13 +18,16 @@ import {
 } from '../src/engines/problemGenerator.js';
 import { readNumberVi } from '../src/engines/hk2Templates.js';
 import {
+  COLLINEAR_SEGMENT_ANSWERS,
+  LINE_TYPE_LABELS,
   QUAD_VARIANT_ANSWERS,
   SOLID_SHAPE_NAMES,
+  TRIANGLE_VARIANT_ANSWERS,
 } from '../src/components/visuals/visualConstants.js';
 
 const TRACKS = ['track-1', 'track-2', 'track-3', 'track-4'];
 const LEVELS = [1, 2, 3, 4];
-const TOTAL_TARGET = 1000;
+const TOTAL_TARGET = 1200;
 
 let shuffleBags = {};
 let recentSignatures = [];
@@ -442,6 +445,162 @@ function independentVerify(q) {
     }
   }
 
+  // 4. Kiểm tra độc lập 29 template mới HK1 (gk1 & ck1)
+  if (q.termTag === 'gk1') {
+    if (/(đồng hồ|\bgiờ\b|\btuần\b|\btháng\b)/i.test(q.prompt || '')) {
+      return `[gk1] Chứa kiến thức đồng hồ/lịch vượt phạm vi Giữa HK1 (${q.templateId}: ${q.prompt})`;
+    }
+    if (q.columnMeta) {
+      const { a, b, op, carry } = q.columnMeta;
+      const hasCarry = op === '+' ? (a % 10) + (b % 10) >= 10 : (a % 10) < (b % 10);
+      if (carry || (a >= 10 && b >= 10 && hasCarry)) {
+        return `[gk1] Chứa cộng/trừ 2 chữ số có nhớ/mượn (${q.templateId}: ${a} ${op} ${b})`;
+      }
+    }
+  }
+
+  if (q.templateId === 'm1_b2_read_2d_lam_mot') {
+    const m = q.prompt.match(/Số (\d+)/);
+    if (!m || readNumberVi(Number(m[1])) !== q.answer) {
+      return `Sai đọc số 2 chữ số (${q.prompt} -> ${q.answer})`;
+    }
+  }
+
+  if (q.templateId === 'm2_b2_arrow_chain_gk1' || q.templateId === 'm2_b2_arrow_chain_ck1') {
+    let cur = Number(q.visual?.start);
+    for (const st of q.visual?.steps || []) {
+      const sign = st.op[0];
+      const delta = Number(st.op.slice(1));
+      if (q.templateId === 'm2_b2_arrow_chain_gk1' && cur >= 10 && delta >= 10) {
+        const hasCarry = sign === '+' ? (cur % 10) + (delta % 10) >= 10 : (cur % 10) < (delta % 10);
+        if (hasCarry) return `[gk1] Chuỗi mũi tên có nhớ/mượn ở bước ${cur} ${st.op}`;
+      }
+      cur = sign === '+' ? cur + delta : cur - delta;
+      if (cur < 0 || cur > 100) return `Chuỗi mũi tên vượt [0..100]: cur=${cur}`;
+    }
+    if (cur !== Number(q.answer)) {
+      return `Sai chuỗi mũi tên: expected=${cur}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm1_b3_diff_2d_from_3_digits_zero') {
+    const m = q.prompt.match(/\[(\d)\],\s*\[(\d)\],\s*\[(\d)\]/);
+    if (!m) return `diff_2d_from_3_digits_zero thiếu 3 thẻ: ${q.prompt}`;
+    const ds = [Number(m[1]), Number(m[2]), Number(m[3])];
+    const nums = [];
+    for (let i = 0; i < 3; i++) {
+      if (ds[i] === 0) continue;
+      for (let j = 0; j < 3; j++) {
+        if (i !== j) nums.push(ds[i] * 10 + ds[j]);
+      }
+    }
+    const expected = Math.max(...nums) - Math.min(...nums);
+    if (Number(q.answer) !== expected) {
+      return `Sai hiệu 2 chữ số từ [${ds}]: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm1_b4_round_tens_range') {
+    const m = q.prompt.match(/(\d+)\s*<\s*\?\s*\+\s*(\d+)\s*<\s*(\d+)/);
+    if (!m) return `round_tens_range không khớp regex: ${q.prompt}`;
+    const low = Number(m[1]);
+    const a = Number(m[2]);
+    const high = Number(m[3]);
+    const sols = [];
+    for (let t = 10; t <= 90; t += 10) {
+      if (t + a > low && t + a < high) sols.push(t);
+    }
+    const wantMax = q.prompt.includes('LỚN NHẤT');
+    const expected = wantMax ? Math.max(...sols) : Math.min(...sols);
+    if (sols.length === 0 || Number(q.answer) !== expected) {
+      return `Sai round_tens_range (${low} < ?+${a} < ${high}): sols=[${sols}] ans=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm2_b3_reverse_two_ops_100') {
+    const mAdd = q.prompt.match(/cộng với (\d+) rồi trừ đi (\d+) thì được (\d+)/);
+    const mSub = q.prompt.match(/trừ đi (\d+) rồi cộng thêm (\d+) thì được (\d+)/);
+    const x = Number(q.answer);
+    if (mAdd) {
+      const mid = x + Number(mAdd[1]);
+      if (mid > 100 || mid - Number(mAdd[2]) !== Number(mAdd[3])) {
+        return `Sai đi ngược (+ rồi -): x=${x}, prompt=${q.prompt}`;
+      }
+    } else if (mSub) {
+      const mid = x - Number(mSub[1]);
+      if (mid < 0 || mid + Number(mSub[2]) !== Number(mSub[3])) {
+        return `Sai đi ngược (- rồi +): x=${x}, prompt=${q.prompt}`;
+      }
+    }
+  }
+
+  if (q.templateId === 'm2_b4_diff_change_trap') {
+    const m = q.prompt.match(/Hiệu của hai số là (\d+).*?(TĂNG số trừ|GIẢM số trừ|bớt ở số bị trừ)[^\d]+(\d+)/);
+    if (m) {
+      const d = Number(m[1]);
+      const kind = m[2];
+      const k = Number(m[3]);
+      const expected = kind === 'GIẢM số trừ' ? d + k : d - k;
+      if (Number(q.answer) !== expected) {
+        return `Sai biến đổi hiệu (${kind} ${k} từ ${d}): expected=${expected}, got=${q.answer}`;
+      }
+    }
+  }
+
+  if (q.templateId === 'm3_b4_give_to_equal_diff') {
+    const m = q.prompt.match(/đúng (\d+)/);
+    if (m && Number(q.answer) !== Number(m[1]) * 2) {
+      return `Sai cho nhau bằng nhau k=${m[1]}: got=${q.answer}`;
+    }
+    if (/×/.test(`${q.prompt} ${q.explanation}`)) {
+      return `m3_b4_give_to_equal_diff (ck1) không được dùng dấu nhân ×`;
+    }
+  }
+
+  if (q.templateId === 'm3_b4_saw_wood_time_add') {
+    const m = q.prompt.match(/thành (\d+) đoạn/);
+    if (m && Number(q.answer) !== (Number(m[1]) - 1) * 5) {
+      return `Sai cưa gỗ n=${m[1]}: expected=${(Number(m[1]) - 1) * 5}, got=${q.answer}`;
+    }
+    if (/×/.test(`${q.prompt} ${(q.hints || []).join(' ')} ${q.explanation}`)) {
+      return `m3_b4_saw_wood_time_add (ck1) không được dùng dấu nhân ×`;
+    }
+  }
+
+  if (q.templateId === 'm4_b4_lineup_both_ranks') {
+    const m = q.prompt.match(/thứ (\d+) tính từ đầu hàng và đứng thứ (\d+) tính từ cuối hàng/);
+    if (m && Number(q.answer) !== Number(m[1]) + Number(m[2]) - 1) {
+      return `Sai xếp hàng 2 đầu (${m[1]}, ${m[2]}): got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm4_b2_count_quad_strip_grid' || q.templateId === 'm4_b3_count_quad_left_diag') {
+    const expected = QUAD_VARIANT_ANSWERS[q.visual?.variant];
+    if (!expected || Number(q.answer) !== expected) {
+      return `Sai đếm tứ giác/HCN variant=${q.visual?.variant}: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm4_b3_count_tri_interior') {
+    const expected = TRIANGLE_VARIANT_ANSWERS[q.visual?.variant];
+    if (!expected || Number(q.answer) !== expected) {
+      return `Sai đếm tam giác interior-median: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
+  if (q.templateId === 'm4_b2_collinear_and_line_types') {
+    if (q.visual?.mode === 'segments') {
+      const expected = String(COLLINEAR_SEGMENT_ANSWERS[(q.visual.points || []).length]);
+      if (q.answer !== expected) return `Sai đếm đoạn thẳng: expected=${expected}, got=${q.answer}`;
+    } else if (q.visual?.mode === 'three-collinear') {
+      const expected = (q.visual.collinear || []).join(', ');
+      if (q.answer !== expected) return `Sai 3 điểm thẳng hàng: expected=${expected}, got=${q.answer}`;
+    } else if (q.visual?.mode === 'line-type') {
+      const expected = LINE_TYPE_LABELS[q.visual.lineType];
+      if (q.answer !== expected) return `Sai loại đường: expected=${expected}, got=${q.answer}`;
+    }
+  }
+
   // Kiểm tra phạm vi số Lớp 2
   if (q.kind === 'numpad') {
     const n = Number(q.answer);
@@ -537,7 +696,7 @@ for (const trackId of TRACKS) {
 const dupRate =
   slidingWindowChecks > 0 ? ((slidingWindowDups / slidingWindowChecks) * 100).toFixed(2) : '0.00';
 
-console.log('=== KẾT QUẢ KIỂM THỬ ENGINE SINH ĐỀ (1.000 CÂU — BAO GỒM 36 TEMPLATE HK2 MỚI) ===');
+console.log(`=== KẾT QUẢ KIỂM THỬ ENGINE SINH ĐỀ (${TOTAL_TARGET} CÂU — BAO GỒM HK1 & HK2) ===`);
 console.log(`Tổng câu đã sinh            : ${totalGenerated}`);
 console.log(`Tổng templateId khả dụng    : ${TEMPLATE_REGISTRY.length}`);
 console.log(`Số templateId được kích hoạt: ${templateHits.size}/${TEMPLATE_REGISTRY.length}`);
@@ -573,4 +732,4 @@ if (
   process.exit(1);
 }
 
-console.log(`PASS 100% — 0 lỗi trên 1.000 câu (${templateHits.size}/${TEMPLATE_REGISTRY.length} templateId)!`);
+console.log(`PASS 100% — 0 lỗi trên ${TOTAL_TARGET} câu (${templateHits.size}/${TEMPLATE_REGISTRY.length} templateId)!`);

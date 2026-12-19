@@ -97,7 +97,7 @@ const SIX_GAMES_META = [
  * - Tích hợp trọn bộ 6 dạng tương tác Toán + Bảng nháp ô ly Canvas 2D.
  */
 const PAGE_TEMPLATE_MAP = {
-  't1-p1': ['t1_l1_add_over10', 't1_l1_sub_over10'],
+  't1-p1': ['t1_l1_add_over10', 't1_l1_sub_over10', 'm1_b1_col_2d_no_carry', 'm1_b2_read_2d_lam_mot', 'm1_b2_round_tens_list', 'm1_b2_pair_equals_sum'],
   't1-p2': [
     't1_l2_add_carry_100',
     't1_l2_sub_borrow_100',
@@ -106,6 +106,10 @@ const PAGE_TEMPLATE_MAP = {
     't1_l3_spot_carry_trap',
     't1_l4_masked_digit',
     't1_l4_wrong_sign_reverse',
+    'm1_b2_col_100_minus_2d',
+    'm1_b2_compare_4_expr_100',
+    'm1_b3_diff_2d_from_3_digits_zero',
+    'm1_b4_round_tens_range',
   ],
   't1-p3': [
     't1_l2_round_tens_1000',
@@ -137,6 +141,10 @@ const PAGE_TEMPLATE_MAP = {
     'm2_b3_component_word_twist',
     'm2_b4_two_digit_prod_diff',
     'm2_b2_two_box_sum',
+    'm2_b2_arrow_chain_gk1',
+    'm2_b2_arrow_chain_ck1',
+    'm2_b2_chain_equal_two_sides',
+    'm2_b3_reverse_two_ops_100',
   ],
   't2-p2': [
     't2_l2_quick_3_round10',
@@ -149,6 +157,9 @@ const PAGE_TEMPLATE_MAP = {
     'm2_b3_number_pyramid_add',
     'm2_b4_number_pyramid_sub',
     'm2_b4_sum_shift',
+    'm2_b2_seq_const_step_gk1',
+    'm2_b3_sum_change_gk1',
+    'm2_b4_diff_change_trap',
   ],
   't3-p1': [
     't3_l1_mul_2_5',
@@ -173,6 +184,11 @@ const PAGE_TEMPLATE_MAP = {
     't3_l4_age_diff_constant',
     'm3_b3_three_day_word_sum',
     'm3_b4_weight_cap_leftover',
+    'm3_b1_unit_lit_kg_chain',
+    'm3_b2_word_no_carry_2step',
+    'm3_b2_tens_word_sub',
+    'm3_b4_give_to_equal_diff',
+    'm3_b4_saw_wood_time_add',
   ],
   't4-p1': [
     't4_l1_dm_cm',
@@ -193,6 +209,10 @@ const PAGE_TEMPLATE_MAP = {
     'm4_b2_polyline_mixed_3units',
     'm4_b2_compare_units_mul5',
     'm4_b3_elapsed_time',
+    'm4_b1_time_24h_and_facts',
+    'm4_b2_clock_plus_1h',
+    'm4_b2_calendar_prev_2weeks',
+    'm4_b2_polyline_4_segments',
   ],
   't4-p2': [
     't4_l4_sequence_pattern',
@@ -201,6 +221,7 @@ const PAGE_TEMPLATE_MAP = {
     't4_l4_queue_two_ways',
     'm4_b2_probability_words',
     'm4_b4_guaranteed_other_color',
+    'm4_b4_lineup_both_ranks',
   ],
   't4-p3': [
     't4_l3_counterweight_scale',
@@ -212,6 +233,10 @@ const PAGE_TEMPLATE_MAP = {
     'm4_b2_solid_pattern',
     'm4_b3_balance_both_sides',
     'm4_b4_count_quad_variant',
+    'm4_b2_count_quad_strip_grid',
+    'm4_b3_count_tri_interior',
+    'm4_b2_collinear_and_line_types',
+    'm4_b3_count_quad_left_diag',
   ],
 };
 

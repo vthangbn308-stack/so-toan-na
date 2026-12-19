@@ -22,6 +22,7 @@ import {
   pickItem,
   pickTwoDistinctNames,
 } from './storyPools.js';
+import { HK1_TEMPLATES } from './hk1Templates.js';
 import { HK2_TEMPLATES } from './hk2Templates.js';
 
 export const TERM_ORDER = ['gk1', 'ck1', 'gk2', 'ck2'];
@@ -3397,6 +3398,7 @@ export const TEMPLATE_REGISTRY = [
       };
     },
   },
+  ...HK1_TEMPLATES,
   ...HK2_TEMPLATES,
 ];
 

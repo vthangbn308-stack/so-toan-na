@@ -8,6 +8,8 @@ import BalanceScaleSVG from './BalanceScaleSVG.jsx';
 import SolidShapesSVG from './SolidShapesSVG.jsx';
 import NumberPyramidSVG from './NumberPyramidSVG.jsx';
 import QuadrilateralCountSVG from './QuadrilateralCountSVG.jsx';
+import ArrowChainSVG from './ArrowChainSVG.jsx';
+import CollinearSVG from './CollinearSVG.jsx';
 
 /**
  * Bộ hiển thị minh họa Toán học SVG sắc nét 100% từ dữ liệu:
@@ -51,8 +53,10 @@ export default function MathVisual({ visual, compact = false }) {
     case 'shape-count':
       return (
         <TriangleCountSVG
+          variant={visual.variant}
           parts={visual.parts || 3}
           showNumbers={visual.showNumbers !== false}
+          showLabels={visual.showLabels !== false}
           caption={visual.caption}
         />
       );
@@ -64,6 +68,10 @@ export default function MathVisual({ visual, compact = false }) {
       return <NumberPyramidSVG {...visual} />;
     case 'quad-count':
       return <QuadrilateralCountSVG {...visual} />;
+    case 'arrow-chain':
+      return <ArrowChainSVG {...visual} />;
+    case 'collinear':
+      return <CollinearSVG {...visual} />;
     default:
       return null;
   }
@@ -130,12 +138,21 @@ function ColumnCardVisual({ a, b, op = '+', showAnswer = false, caption = '' }) 
 }
 
 function PolylineVisual({ points = ['A', 'B', 'C', 'D'], lengths = [14, 25, 16], unit = 'cm' }) {
-  const coords = [
-    { x: 42, y: 96 },
-    { x: 148, y: 34 },
-    { x: 280, y: 88 },
-    { x: 396, y: 32 },
-  ];
+  const coords =
+    points.length >= 5
+      ? [
+          { x: 34, y: 94 },
+          { x: 128, y: 34 },
+          { x: 222, y: 90 },
+          { x: 316, y: 34 },
+          { x: 406, y: 90 },
+        ]
+      : [
+          { x: 42, y: 96 },
+          { x: 148, y: 34 },
+          { x: 280, y: 88 },
+          { x: 396, y: 32 },
+        ];
   return (
     <svg viewBox="0 0 440 124" className="w-full max-w-[430px] h-auto" role="img" aria-label="Hình đường gấp khúc">
       {lengths.map((len, i) => {

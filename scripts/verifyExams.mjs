@@ -50,14 +50,18 @@ const BANNED_CLICHES = [
 const EXPECTED_CURATED_IDS = [
   'gk1-de-1',
   'gk1-de-2',
+  'gk1-03',
+  'gk1-04',
   'ck1-de-1',
   'ck1-de-2',
+  'ck1-03',
+  'ck1-04',
   'gk2-de-1',
   'gk2-de-2',
-  'ck2-de-1',
-  'ck2-de-2',
   'gk2-03',
   'gk2-04',
+  'ck2-de-1',
+  'ck2-de-2',
   'ck2-03',
   'ck2-04',
 ];
@@ -124,9 +128,20 @@ function checkTermScope(q, examTerm, errors) {
     }
   }
 
-  // Kiểm tra Q5 Giữa HK1 không có nhớ
-  if (examTerm === 'gk1' && q.kind === 'column-math' && q.columnProblem?.carry) {
-    errors.push(`[gk1] ${q.id}: Q5 đặt tính Giữa HK1 không được có nhớ`);
+  // Kiểm tra Q5 Giữa HK1 không có nhớ / không mượn & không đồng hồ/lịch ở toàn bộ đề Giữa HK1
+  if (examTerm === 'gk1') {
+    if (/(đồng hồ|\bgiờ\b|\btuần\b|\btháng\b)/i.test(promptText)) {
+      errors.push(`[gk1] ${q.id}: chứa kiến thức đồng hồ/lịch vượt phạm vi Giữa HK1 ("${promptText}")`);
+    }
+    if (q.kind === 'column-math') {
+      const a = Number(q.columnProblem?.a ?? 0);
+      const b = Number(q.columnProblem?.b ?? 0);
+      const op = q.columnProblem?.op || '+';
+      const hasCarry = op === '+' ? (a % 10) + (b % 10) >= 10 : (a % 10) < (b % 10);
+      if (q.columnProblem?.carry || hasCarry) {
+        errors.push(`[gk1] ${q.id}: Q5 đặt tính Giữa HK1 không được có nhớ/mượn (${a} ${op} ${b})`);
+      }
+    }
   }
 }
 
@@ -201,11 +216,11 @@ function validateSingleExam(exam, { isCurated = false } = {}) {
   return errors;
 }
 
-// 1. Kiểm thử 12 Đề Tuyển Chọn (120 câu)
+// 1. Kiểm thử 16 Đề Tuyển Chọn (4 đề/kỳ × 4 kỳ = 160 câu)
 const curatedErrors = [];
 const curatedExams = examsPack.exams || [];
-if (curatedExams.length !== 12) {
-  curatedErrors.push(`Số Đề Tuyển Chọn = ${curatedExams.length} (yêu cầu đúng 12)`);
+if (curatedExams.length !== 16) {
+  curatedErrors.push(`Số Đề Tuyển Chọn = ${curatedExams.length} (yêu cầu đúng 16)`);
 }
 const curatedIds = new Set(curatedExams.map((e) => e.id));
 for (const reqId of EXPECTED_CURATED_IDS) {
@@ -351,7 +366,7 @@ if (!subFb.includes('Mượn 1') || subFb.includes('Nhớ 1')) {
   feedbackErrors.push(`Phép trừ Q5 (1000 - 209) phải nhắc riêng "Mượn 1": ${subFb}`);
 }
 
-console.log('=== KẾT QUẢ KIỂM THỬ PHÒNG THI THỬ (12 ĐỀ TUYỂN CHỌN + 20 ĐỀ SINH THỬ) ===');
+console.log('=== KẾT QUẢ KIỂM THỬ PHÒNG THI THỬ (16 ĐỀ TUYỂN CHỌN + 20 ĐỀ SINH THỬ) ===');
 console.log(`Đề Tuyển Chọn kiểm tra    : ${curatedExams.length} đề (${curatedExams.reduce((s, e) => s + e.questions.length, 0)} câu)`);
 console.log(`Lỗi Đề Tuyển Chọn         : ${curatedErrors.length}`);
 console.log(`Đề ngẫu nhiên sinh thử    : ${dynamicCount} đề (5 đề × 4 kỳ = ${dynamicCount * 10} câu)`);
@@ -369,4 +384,4 @@ if (allErrs.length > 0) {
   process.exit(1);
 }
 
-console.log('\nPASS 100% — Toàn bộ 12 Đề Tuyển Chọn (120 câu) + 20 đề sinh thử (200 câu) đạt chuẩn KNTT!');
+console.log('\nPASS 100% — Toàn bộ 16 Đề Tuyển Chọn (160 câu) + 20 đề sinh thử (200 câu) đạt chuẩn KNTT!');

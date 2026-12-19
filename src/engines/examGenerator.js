@@ -24,14 +24,16 @@ export const EXAM_TERMS = [
     id: 'gk1',
     name: 'Giữa Học kỳ 1',
     shortName: 'Giữa HK1',
-    scopeDesc: 'Cộng/trừ qua 10 phạm vi 20, cộng/trừ không nhớ phạm vi 100, dm–cm, thước lệch, xếp hàng, đếm tam giác.',
-    badge: 'Không nhân/chia · Phạm vi ≤ 100',
+    scopeDesc:
+      'Cộng/trừ qua 10 phạm vi 20, đặt tính không nhớ phạm vi 100, đọc số lăm/mốt, chuỗi mũi tên, dm–cm–kg–lít, đếm tam giác & lưới chữ nhật. Chưa có nhớ 2 chữ số, chưa đồng hồ/lịch.',
+    badge: 'Không nhớ 100 · Không đồng hồ/nhân chia',
   },
   {
     id: 'ck1',
     name: 'Cuối Học kỳ 1',
     shortName: 'Cuối HK1',
-    scopeDesc: 'Cộng/trừ có nhớ phạm vi 100, tìm ?, tính nhanh tròn chục, lời văn 2 bước, đồng hồ :00/:30, lịch, kg, đường gấp khúc.',
+    scopeDesc:
+      'Cộng/trừ có nhớ phạm vi 100 (gồm 100 − xx), chuỗi mũi tên, giờ 24h, đồng hồ +1 giờ, lịch 1–2 tuần trước, 3 điểm thẳng hàng, đếm đoạn thẳng, đường gấp khúc 4 đoạn ABCDE, tứ giác, biến đổi hiệu.',
     badge: 'Có nhớ 100 · Chưa nhân/chia',
   },
   {
@@ -151,23 +153,31 @@ function buildExamQ5ColumnMath(term, usedSigs) {
     }
 
     if (term === 'ck1' || term === 'gk2') {
-      // Cuối HK1 & Giữa HK2: 2 chữ số CÓ NHỚ / MƯỢN phạm vi 100
-      op = Math.random() < 0.5 ? '+' : '-';
-      carry = true;
-      if (op === '+') {
-        const o1 = randInt(4, 9);
-        const o2 = randInt(10 - o1, 9);
-        const t1 = randInt(2, 5);
-        const t2 = randInt(1, 8 - t1);
-        a = t1 * 10 + o1;
-        b = t2 * 10 + o2;
+      // Cuối HK1 & Giữa HK2: 2 chữ số CÓ NHỚ / MƯỢN phạm vi 100 (riêng ck1 có thêm nhánh 100 - xx)
+      if (term === 'ck1' && Math.random() < 0.25) {
+        op = '-';
+        carry = true;
+        a = 100;
+        b = randInt(12, 88);
+        if (b % 10 === 0) b += 3;
       } else {
-        const o1 = randInt(0, 6);
-        const o2 = randInt(o1 + 2, 9);
-        const t2 = randInt(1, 5);
-        const t1 = randInt(t2 + 2, 9);
-        a = t1 * 10 + o1;
-        b = t2 * 10 + o2;
+        op = Math.random() < 0.5 ? '+' : '-';
+        carry = true;
+        if (op === '+') {
+          const o1 = randInt(4, 9);
+          const o2 = randInt(10 - o1, 9);
+          const t1 = randInt(2, 5);
+          const t2 = randInt(1, 8 - t1);
+          a = t1 * 10 + o1;
+          b = t2 * 10 + o2;
+        } else {
+          const o1 = randInt(0, 6);
+          const o2 = randInt(o1 + 2, 9);
+          const t2 = randInt(1, 5);
+          const t1 = randInt(t2 + 2, 9);
+          a = t1 * 10 + o1;
+          b = t2 * 10 + o2;
+        }
       }
       const ans = op === '+' ? a + b : a - b;
       const sig = canonicalSignature(`ex_q5_${op}`, [a, b], op === '+');
@@ -282,6 +292,21 @@ function buildExamQ8TwoStep(term, usedSigs) {
   for (let i = 0; i < 25; i++) {
     const ctx = pickItem(TWO_STEP_CONTEXTS);
     if (term === 'gk1') {
+      // Nhánh mới Giữa HK1: bài toán 2 bước không nhớ / không mượn (nhiều hơn hoặc ít hơn rồi thêm)
+      if (Math.random() < 0.45) {
+        const qNc = generateByTemplateId('m3_b2_word_no_carry_2step', {
+          recentSignatures: [...usedSigs],
+        });
+        if (qNc && Array.isArray(qNc.steps) && qNc.steps.length === 2) {
+          return {
+            ...qNc,
+            id: `ex-q8-${Date.now().toString(36)}-${randInt(10, 99)}`,
+            part: 2,
+            points: 2.0,
+            kind: 'two-step',
+          };
+        }
+      }
       // Giữa HK1: 2 bước KHÔNG nhớ trong phạm vi 100 (cộng/trừ chữ số đơn vị không vượt 9)
       const more = Math.random() < 0.5;
       const t1 = randInt(2, 4);
@@ -339,6 +364,22 @@ function buildExamQ8TwoStep(term, usedSigs) {
         ],
         explanation: `Bước 1: ${ctx.l2} có ${v1} ${op1} ${diff} = ${v2} (${ctx.unit}). Bước 2: Cả hai có ${v1} + ${v2} = ${total} (${ctx.unit}).`,
       };
+    }
+
+    if (term === 'ck1' && Math.random() < 0.3) {
+      // Cuối HK1: Lập số lớn nhất & bé nhất 2 chữ số khác nhau có thẻ 0 rồi tính hiệu (chấm thành phần 2 bước)
+      const qDiff2d = generateByTemplateId('m1_b3_diff_2d_from_3_digits_zero', {
+        recentSignatures: [...usedSigs],
+      });
+      if (qDiff2d && Array.isArray(qDiff2d.steps) && qDiff2d.steps.length === 2) {
+        return {
+          ...qDiff2d,
+          id: `ex-q8-${Date.now().toString(36)}-${randInt(10, 99)}`,
+          part: 2,
+          points: 2.0,
+          kind: 'two-step',
+        };
+      }
     }
 
     if (term === 'gk2' && Math.random() < 0.45) {
@@ -486,27 +527,27 @@ function buildExamQ8TwoStep(term, usedSigs) {
 const TERM_EXAM_MATRIX = {
   gk1: {
     part1Slots: [
-      ['t1_l1_add_over10'],
-      ['t1_l1_sub_over10'],
-      ['t4_l2_ruler_offset'],
-      ['t4_l1_dm_cm', 't4_l2_dm_cm_compound'],
+      ['t1_l1_add_over10', 'm1_b1_col_2d_no_carry', 'm1_b2_read_2d_lam_mot'],
+      ['t1_l1_sub_over10', 'm1_b2_round_tens_list', 'm1_b2_pair_equals_sum'],
+      ['t4_l2_ruler_offset', 'm3_b1_unit_lit_kg_chain'],
+      ['t4_l1_dm_cm', 't4_l2_dm_cm_compound', 'm4_b2_count_quad_strip_grid'],
     ],
-    q6: ['t4_l2_dm_cm_compound', 't4_l2_ruler_offset'],
-    q7: ['t2_l1_missing_20'],
-    q9: ['t4_l4_triangle_count'],
-    q10: ['t4_l4_queue_two_ways'],
+    q6: ['m2_b2_arrow_chain_gk1', 't4_l2_dm_cm_compound', 't4_l2_ruler_offset'],
+    q7: ['t2_l1_missing_20', 'm2_b2_seq_const_step_gk1'],
+    q9: ['m4_b3_count_tri_interior', 't4_l4_triangle_count', 'm4_b2_count_quad_strip_grid'],
+    q10: ['m2_b3_sum_change_gk1', 't4_l4_queue_two_ways'],
   },
   ck1: {
     part1Slots: [
-      ['t2_l2_compare_expr'],
-      ['t4_l1_clock_basic'],
-      ['t4_l2_ruler_offset', 't4_l2_calendar_same_month'],
-      ['t1_l3_chain_sub', 't2_l2_quick_3_round10'],
+      ['m4_b1_time_24h_and_facts', 'm1_b2_compare_4_expr_100', 't2_l2_compare_expr'],
+      ['m4_b2_collinear_and_line_types', 'm4_b2_clock_plus_1h', 't4_l1_clock_basic'],
+      ['m4_b2_calendar_prev_2weeks', 'm4_b3_count_quad_left_diag', 't4_l2_calendar_same_month'],
+      ['m3_b2_tens_word_sub', 't1_l3_chain_sub', 't2_l2_quick_3_round10'],
     ],
-    q6: ['t4_l3_polyline_fwd_rev', 't4_l3_counterweight_scale', 't4_l2_calendar_same_month'],
-    q7: ['t2_l2_missing_100', 't2_l3_same_tail_swap', 't2_l3_missing_in_3sum'],
-    q9: ['t1_l4_masked_digit', 't2_l4_balance_equation', 't3_l3_transfer_new_diff'],
-    q10: ['t1_l4_wrong_sign_reverse', 't3_l4_transfer_equalize', 't3_l4_age_diff_constant', 't4_l4_queue_two_ways'],
+    q6: ['m2_b2_arrow_chain_ck1', 'm4_b2_polyline_4_segments', 't4_l3_polyline_fwd_rev', 't4_l3_counterweight_scale'],
+    q7: ['m2_b2_chain_equal_two_sides', 'm1_b2_col_100_minus_2d', 't2_l2_missing_100', 't2_l3_same_tail_swap'],
+    q9: ['m2_b3_reverse_two_ops_100', 'm2_b4_diff_change_trap', 't1_l4_masked_digit', 't2_l4_balance_equation'],
+    q10: ['m3_b4_give_to_equal_diff', 'm4_b4_lineup_both_ranks', 'm1_b4_round_tens_range', 'm3_b4_saw_wood_time_add', 't3_l4_age_diff_constant'],
   },
   gk2: {
     part1Slots: [
